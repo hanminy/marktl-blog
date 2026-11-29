@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>AI가 답을 맞히면, 수능 점수는 무엇을 증명할까?</title>
+  
+  
+  
+  
+  
+  
+  <style>
+    :root {
+      --paper: #f8f6ef;
+      --ink: #192e29;
+      --body: #30453e;
+      --muted: #50645c;
+      --green: #21594b;
+      --tint: #e6eee5;
+      --rust: #a04128;
+      --line: #c8d0c1;
+      --serif: "AppleMyungjo", "Apple SD Gothic Neo Myungjo", "Noto Serif CJK KR", "Noto Serif KR", "Batang", serif;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0; background: var(--paper); color: var(--body);
+      font: 1.25rem/1.8 var(--sans); word-break: keep-all; overflow-wrap: anywhere;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: .23em; }
+    a:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
+    h1, h2, h3, strong { color: var(--ink); }
+    h1, h2, blockquote { font-family: var(--serif); }
+    h1, h2 { text-wrap: balance; }
+    .wrap { width: min(100% - 3rem, 75rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .5rem 1rem; z-index: 2; }
+    .skip:focus { top: 1rem; }
+    .mast { border-top: .38rem solid var(--green); }
+    .mast .wrap, .foot .wrap {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.5rem;
+      align-items: baseline; padding-block: 1rem; font-size: .94rem;
+    }
+    .mast .wrap { border-bottom: 1px solid var(--line); }
+    .imprint { font-weight: 800; letter-spacing: .06em; color: var(--green); }
+    .mast time, .meta, .foot { color: var(--muted); }
+    .hero { padding-block: clamp(3rem, 7vw, 6.5rem) 2.4rem; }
+    .kicker, .rubric {
+      color: var(--rust); font-size: .87rem; font-weight: 800; letter-spacing: .09em;
+    }
+    h1 { max-width: 16em; font-size: clamp(2.65rem, 5.8vw, 5.65rem); line-height: 1.16; letter-spacing: -.065em; margin-block: .75rem 1.5rem; }
+    .deck { max-width: 42em; font-size: clamp(1.28rem, 2.2vw, 1.67rem); line-height: 1.65; }
+    .meta { margin-top: 1.6rem; font-size: .95rem; }
+    .opening, .spread { display: grid; gap: clamp(1.2rem, 3vw, 2.5rem); align-items: start; }
+    .opening { grid-template-columns: 1.45fr 1fr; padding-bottom: 3.5rem; }
+    .abstract { border-top: 3px solid var(--green); padding: 1.15rem 0 0; }
+    .abstract h2 { font-size: 1.75rem; margin-bottom: .65rem; }
+    img { display: block; width: 100%; height: auto; background: #e2e6dc; }
+    figcaption { margin-top: .55rem; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+    .stamp { font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap; color: var(--green); margin-right: .35rem; }
+    .findings { background: var(--ink); color: #f0f4eb; padding-block: clamp(2rem, 4.5vw, 3.5rem); }
+    .findings h2 { color: #fff8e8; font-size: 2rem; }
+    .findings dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.45rem; }
+    .findings dl div { border-top: 1px solid #80998c; padding-top: 1rem; }
+    .findings dt { color: #f4d598; font-weight: 750; margin-bottom: .4rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
+    .chapter { padding-block: clamp(2.8rem, 6vw, 5.5rem); border-bottom: 1px solid var(--line); }
+    .chapter h2 { font-size: clamp(2rem, 4.1vw, 3.35rem); letter-spacing: -.05em; line-height: 1.26; margin-block: .5rem 1.4rem; }
+    .text { max-width: 41em; }
+    .text p + p { margin-top: 1rem; }
+    .spread { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.8rem; }
+    .spread.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .evidence { margin-top: 1.8rem; max-width: 54rem; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 750; color: var(--ink); padding-bottom: .65rem; }
+    th, td { text-align: right; padding: .65rem .75rem; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--tint); color: var(--ink); font-size: 1rem; }
+    tbody th { font-weight: 600; }
+    tr > :first-child { text-align: left; }
+    .note { margin-top: .65rem; font-size: 1rem; color: var(--muted); line-height: 1.65; }
+    .pull { border-left: .3rem solid var(--rust); margin: 2rem 0; padding: .35rem 0 .35rem 1.4rem; }
+    blockquote { font-size: clamp(1.55rem, 3vw, 2.4rem); line-height: 1.45; color: var(--ink); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.6rem; }
+    .pair > div, .application { background: var(--tint); padding: clamp(1.1rem, 2.5vw, 2rem); }
+    .pair h3, .application h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+    .application { max-width: 45em; margin-top: 1.8rem; border-left: 3px solid var(--green); }
+    .sources { padding-block: 2.8rem; }
+    .sources h2, .ending h2 { font-size: clamp(1.8rem, 3.2vw, 2.65rem); line-height: 1.35; }
+    .sources dl { max-width: 52em; margin-top: 1.4rem; }
+    .sources dl > div { display: grid; grid-template-columns: 8.5em 1fr; gap: 1rem; border-top: 1px solid var(--line); padding-block: .9rem; }
+    .sources dt { font-weight: 750; color: var(--ink); }
+    .ending { background: #ebeddd; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+    .ending h2 { margin-block: .4rem 1rem; }
+    .ending p { max-width: 39em; }
+    .share { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid #afbbaa; }
+    .share span { display: block; font-size: .9rem; font-weight: 750; color: var(--green); margin-bottom: .35rem; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 2.5rem, 44rem); }
+      .opening, .pair, .spread, .spread.three, .findings dl { grid-template-columns: 1fr; }
+      .opening { gap: 1.7rem; padding-bottom: 2.2rem; }
+      .findings dl { gap: 1.15rem; }
+      .spread { gap: 1.35rem; }
+      .sources dl > div { grid-template-columns: 1fr; gap: .25rem; }
+      th, td { padding: .55rem .3rem; font-size: 1rem; }
+      thead th { font-size: .9rem; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 11pt; }
+      .wrap { width: 100%; }
+      nav, .skip, .foot { display: none; }
+      .chapter, .hero, .sources, .ending, .findings { padding-block: 1rem; }
+      .findings, .ending { background: white; color: black; }
+      .findings h2, .findings dt { color: black; }
+      figure, table, .application, .pull { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험">
+<meta property="og:description" content="막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험 영상 정보 채널 : sudoremove 게시일 : 2026 11 29 길이 : 29:11 링크 : https://www.youtube.com/watch?v=bcCORJutBxc 형식 : 두 진행자의 대담(라이브 방송 녹화). 한 진행자가 만든 토론용 웹 페이지 「AI 시대, 시험을 묻다」(9쪽: 사례 요약 → 시험 감독 → AI 허용 → 자격증 → 전문자격시험 ">
+<meta property="og:url" content="https://hanminy.github.io/marktl-blog/marktl/s/3r4pmu/">
+<meta property="og:image" content="https://hanminy.github.io/marktl-blog/marktl/s/3r4pmu/assets/bccorjutbxc-ts-00-00-06.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험">
+<meta name="twitter:description" content="막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험 영상 정보 채널 : sudoremove 게시일 : 2026 11 29 길이 : 29:11 링크 : https://www.youtube.com/watch?v=bcCORJutBxc 형식 : 두 진행자의 대담(라이브 방송 녹화). 한 진행자가 만든 토론용 웹 페이지 「AI 시대, 시험을 묻다」(9쪽: 사례 요약 → 시험 감독 → AI 허용 → 자격증 → 전문자격시험 ">
+<meta name="twitter:image" content="https://hanminy.github.io/marktl-blog/marktl/s/3r4pmu/assets/bccorjutbxc-ts-00-00-06.jpg">
+<link rel="canonical" href="https://hanminy.github.io/marktl-blog/marktl/yt-%EB%A7%89%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-%EB%A7%89%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%88%98%EB%8A%A5-%EC%82%AC%ED%83%9C%EB%A1%9C-%EB%B3%B8-ai-%EC%8B%9C%EB%8C%80%EC%9D%98-%EC%8B%9C%ED%97%98-%EC%9A%94%EC%95%BD/">
+</head>
+<body id="top">
+  <a class="skip" href="#article">본문으로 이동</a>
+  <header class="mast">
+    <div class="wrap">
+      <span class="imprint">교육과 사회</span>
+      <span>대담 분석 · <time datetime="2026-11-29">2026년 11월 29일</time></span>
+    </div>
+  </header>
+
+  <main id="article">
+    <article aria-labelledby="title">
+      <header class="wrap hero">
+        <p class="kicker">AI 시대의 시험</p>
+        <h1 id="title">AI가 답을 맞히면,<br>수능 점수는 무엇을 증명할까?</h1>
+        <p class="deck">같은 정답을 낸 두 학생이 있다. 한 학생은 혼자 풀었고, 다른 학생은 AI의 풀이를 읽고 맞는지 확인했다. 두 사람에게 같은 점수를 줄 수 있을까? 답은 그 점수로 누구를, 무슨 일을 위해 뽑으려는지에 달려 있다.</p>
+        <p class="meta">sudoremove의 29분 11초 대담을 바탕으로 쓴 리서치 리포트</p>
+      </header>
+
+      <div class="wrap opening">
+        <figure>
+          <img src="assets/bccorjutbxc-ts-00-00-06.jpg" alt="두 진행자가 앉은 스튜디오 화면 아래에 ‘수능, 이대로 지속 가능한가?’라는 질문이 떠 있다.">
+          <figcaption><span class="stamp">00:06</span> 대담의 출발점은 수능이었다. 같은 질문이 숙제와 채용 과제에 이르면 답이 달라진다.</figcaption>
+        </figure>
+        <section class="abstract" aria-labelledby="abstract">
+          <h2 id="abstract">초록</h2>
+          <p>시험 점수는 한 사람의 능력을 매번 직접 확인하는 비용을 줄여 준다. AI가 답안 작성에 참여하면 그 점수에는 응시자의 이해와 도구의 성능이 함께 반영된다. 대담은 감독의 한계에서 출발해, 혼자 이해한 내용과 도구를 써서 내린 판단을 각각 어디에서 평가해야 하는지 묻는다.</p>
+          <p class="note">자료 범위는 대담 화면과 한국어 자동 자막이다. 수능 사건의 경위와 적발 건수는 진행자가 전한 내용이며 독립적으로 확인되지 않았다.</p>
+        </section>
+      </div>
+
+      <section class="findings" aria-labelledby="findings">
+        <div class="wrap">
+          <h2 id="findings">핵심 발견</h2>
+          <dl>
+            <div><dt>적발 건수만으로는 감독 효과를 알기 어렵다</dt><dd>단속이 정교해져도, 부정행위 시도가 늘어도 적발은 증가할 수 있다. 발견하지 못한 시도의 수가 빠져 있기 때문이다.</dd></div>
+            <div><dt>같은 AI를 줘도 평가 목적은 남는다</dt><dd>독해 시험에서는 학생이 스스로 읽은 범위가 중요하다. 채용에서는 AI의 답을 검토하고 고치는 능력이 업무의 일부일 수 있다.</dd></div>
+            <div><dt>자격에는 책임을 맡기는 기능이 있다</dt><dd>신고서를 작성할 수 있는지와 신고가 잘못됐을 때 설명하고 피해를 보상할 수 있는지는 별개의 질문이다.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <nav class="wrap" aria-label="기사 목차">
+        <a href="#evidence">사건과 통계</a>
+        <a href="#exam">수능과 감독</a>
+        <a href="#license">자격과 책임</a>
+        <a href="#work">숙제와 채용</a>
+        <a href="#society">학위와 사회</a>
+        <a href="#sources">출처와 한계</a>
+      </nav>
+
+      <div class="wrap">
+        <section class="chapter" id="evidence" aria-labelledby="evidence-title">
+          <p class="rubric">사건과 통계</p>
+          <h2 id="evidence-title">111건이라는 숫자에서 알 수 있는 것</h2>
+          <div class="text">
+            <p>진행자의 설명에 따르면 수능에서 고득점을 받은 한 수험생이 AI 사용을 자수했다. 방송에서는 이번 수능의 전체 부정행위 적발 건수가 111건이었고 수험생에게 재난문자도 발송됐다고 전했다. <strong>이 가운데 몇 건이 AI와 관련됐는지는 대담에서 확인되지 않는다.</strong> 자수 경위와 사용 기기에 관한 이야기도 구두 설명에 머문다.</p>
+            <p>방송이 화면으로 제시한 자료는 다른 시험의 통계다. 국가전문자격시험 1차 합격률은 2025년에서 2026년 사이 7개 시험에서 올랐고 16개 시험에서 내렸다. 같은 기간에도 관세사와 행정사의 합격률은 서로 다른 방향으로 움직였다.</p>
+          </div>
+          <div class="evidence">
+            <table>
+              <caption>국가전문자격시험 1차 합격률 · 화면 표에서 발췌한 4개 시험</caption>
+              <thead><tr><th scope="col">시험</th><th scope="col">2025년</th><th scope="col">2026년</th><th scope="col">변화</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">세무사</th><td>22.56%</td><td>18.09%</td><td>−4.47%p</td></tr>
+                <tr><th scope="row">관세사</th><td>15.43%</td><td>28.16%</td><td>+12.73%p</td></tr>
+                <tr><th scope="row">경영지도사</th><td>47.01%</td><td>69.25%</td><td>+22.24%p</td></tr>
+                <tr><th scope="row">행정사</th><td>40.10%</td><td>25.46%</td><td>−14.64%p</td></tr>
+              </tbody>
+            </table>
+            <p class="note">화면상 출처는 한국산업인력공단, 기준일은 2026년 11월 21일. 변화는 2026년 합격률에서 2025년 합격률을 뺀 퍼센트포인트(%p)다.</p>
+          </div>
+          <div class="spread">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-01-45.jpg" alt="2022년부터 2026년까지 국가전문자격시험별 1차 합격률과 전년 대비 변화가 정리된 표."><figcaption><span class="stamp">01:45</span> 합격률의 방향은 비교할 수 있다. 개별 응시자의 AI 사용 여부는 표에 없다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-02-16.jpg" alt="자격시험 통계 소개에 이어 두 진행자가 기술과 제도의 변화 속도를 논하는 장면."><figcaption><span class="stamp">02:16</span> 두 진행자는 스스로를 ‘가속쟁이’라 부른다. 기술을 빨리 받아들이자는 관점이 이후 토론에도 이어진다.</figcaption></figure>
+          </div>
+          <aside class="application">
+            <h3>통계를 읽을 때 남는 한계</h3>
+            <p>진행자는 SBS가 통계적으로 유의미한 변화를 찾지 못했다고 전한다. 화면 표에는 검정 방법이나 응시자별 자료가 없다. 시험 난도와 응시자 구성도 해마다 달라질 수 있어, 상승·하락 시험 수만으로 AI 부정행위가 얼마나 퍼졌는지 추정하기 어렵다.</p>
+          </aside>
+        </section>
+
+        <section class="chapter" id="exam" aria-labelledby="exam-title">
+          <p class="rubric">수능과 감독</p>
+          <h2 id="exam-title">막을 수 있을까. 막는다면 무엇을 지킬까.</h2>
+          <div class="text">
+            <p>기기 제출과 현장 점검에는 두 가지 효과가 있다. 사용 기회를 줄이고 시도할 마음도 꺾을 수 있다. 반면 감독을 통과한 사례는 기록에 잡히지 않는다. 진행자들은 소형 기기가 다양해지고 집에서 치르는 시험까지 감독해야 한다면, 전국의 모든 시험장에서 AI 사용을 막기는 어렵다고 본다.</p>
+          </div>
+          <figure class="pull">
+            <blockquote>내년 적발이 두 배면 감독에 성공한 걸까?</blockquote>
+            <figcaption>시험 감독에 관한 토론 화면의 꼬리 질문 · 03:12</figcaption>
+          </figure>
+          <div class="spread">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-03-12.jpg" alt="시험 감독의 억제 효과와 미적발 사례를 함께 제시한 토론 페이지."><figcaption><span class="stamp">03:12</span> 적발 증가를 해석하려면 시도가 늘었는지, 발견할 확률이 높아졌는지 알아야 한다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-04-52.jpg" alt="기존 수험생을 고려한 시험 제도 전환 기간을 논의하는 두 진행자."><figcaption><span class="stamp">04:52</span> 한 진행자는 현행 시험을 준비한 수험생을 고려해 2~3년의 전환기를 두자고 제안한다.</figcaption></figure>
+          </div>
+          <div class="pair">
+            <div><h3>학생이 혼자 읽을 수 있는가</h3><p>AI가 지문과 선택지를 읽고 답을 골라 주면, 채점자는 학생이 어느 문장까지 이해했는지 알기 어렵다. 독립적인 독해력을 확인할 시험에는 도구 사용을 제한할 이유가 생긴다.</p></div>
+            <div><h3>학생이 도구의 답을 가려낼 수 있는가</h3><p>같은 모델을 받아도 무엇을 묻고 어느 답을 버리는지는 달라진다. 이 판단을 보려는 시험이라면 문항과 채점 기준에 답을 선택한 근거가 드러나야 한다.</p></div>
+          </div>
+          <div class="spread">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-06-40.jpg" alt="시험에서 AI를 허용할 때의 찬반 논거와 ‘모두 같은 AI를 받으면 공평할까?’라는 질문."><figcaption><span class="stamp">06:40</span> 같은 도구를 제공한다는 조건만으로 시험이 어떤 실력을 재는지 결정되지는 않는다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-07-30.jpg" alt="전국 공통의 선발 기준이 사라질 때 생길 평가 비용을 논하는 장면."><figcaption><span class="stamp">07:30</span> 대학과 기업이 지원자를 처음부터 평가해야 한다면 공통 점수가 줄여 주던 비용도 다시 든다.</figcaption></figure>
+          </div>
+          <aside class="application">
+            <h3>‘더 어려운 시험’에 필요한 조건</h3>
+            <p>수능은 많은 답안을 짧은 시간에 같은 기준으로 채점할 수 있다. 두 진행자는 이 장점을 인정하면서, 장기적으로는 출제자도 AI를 활용해 응시자 간 판단 차이가 드러나는 문제를 만들자고 제안한다. 다만 그 차이를 일관되게 채점하는 방법과 비용은 제시하지 않았다. 두 사람은 범위가 좁은 시험에서 먼저 변화가 일어날 것으로 본다.</p>
+          </aside>
+        </section>
+
+        <section class="chapter" id="license" aria-labelledby="license-title">
+          <p class="rubric">전문자격과 책임</p>
+          <h2 id="license-title">신고서가 틀렸을 때, 누구에게 전화할까?</h2>
+          <div class="text">
+            <p>세무 신고를 맡긴 사람에게는 두 번의 판단이 필요하다. 처음에는 누가 정확하게 신고할지 고른다. 가산세가 나오면 누가 오류를 설명하고 부담을 질지 확인한다. AI가 자격시험을 통과한다는 가정은 첫 번째 판단에 관한 단서다. 두 번째 판단에는 책임질 주체와 보상 조건이 필요하다.</p>
+            <p>그래서 토론은 질문을 한 단계 밀어붙인다. AI 업체가 가산세까지 부담한다면 의뢰인은 여전히 세무사의 서명을 원할까? 한 진행자는 단순 신고라면 가격과 보상 조건에 따라 선택이 달라질 수 있다고 본다. 직접 신체적 처치를 수행해야 하는 의료 면허에는 다른 요건이 남는다는 의견도 덧붙인다.</p>
+          </div>
+          <div class="spread three">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-09-38.jpg" alt="AI가 시험을 통과한 뒤에도 자격증이 필요한지 묻는 토론 페이지."><figcaption><span class="stamp">09:38</span> 자격은 의뢰인이 일을 맡기고 책임을 물을 사람을 고르는 기준이다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-11-55.jpg" alt="운전면허와 자율주행을 세무 서비스의 책임 문제에 빗대는 장면."><figcaption><span class="stamp">11:55</span> 자율주행 비유에서도 사고 위험과 사고 뒤의 책임은 각각 따져야 한다. 방송에서 언급한 사고율은 미검증 수치다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-13-20.jpg" alt="시청자 의견을 받아 AI가 작성한 세무 서류를 검토하는 시험을 논의하는 장면."><figcaption><span class="stamp">13:20</span> 시청자가 제안한 문항은 AI가 작성한 신고서나 계약서에서 오류를 찾아 고치는 과제다.</figcaption></figure>
+          </div>
+          <aside class="application">
+            <h3>오류 찾기 문항의 유효기간</h3>
+            <p>AI가 답안에 심어 둔 오류까지 스스로 찾아낸다면 ‘틀린 곳을 고치라’는 지시만으로는 지원자의 판단을 보기 어렵다. 대담이 남긴 설계 과제는 어떤 자료를 근거로 수정을 결정했고, 그 결정을 의뢰인에게 설명할 수 있는지 확인하는 일이다.</p>
+          </aside>
+        </section>
+
+        <section class="chapter" id="work" aria-labelledby="work-title">
+          <p class="rubric">학교와 일터</p>
+          <h2 id="work-title">숙제의 주인은 학생이고, 채용 과제의 독자는 동료다</h2>
+          <div class="text">
+            <p>혼자 풀다가 막힌 학생에게 AI는 질문을 되받아 주는 해설지가 된다. 체스에서 한 수를 먼저 둔 뒤 엔진으로 복기하면, 자신이 놓친 수와 그 결과를 살펴볼 수 있다. 다음 수를 두기 전에 매번 엔진의 답을 옮겨 적으면 같은 승리 기록도 다른 의미를 갖는다. 점수에만 보상이 걸릴 때 생기는 이 차이를 진행자들은 ‘리워드 해킹’으로 설명한다.</p>
+            <p>채용 과제에서는 순서가 바뀐다. 입사 뒤 AI를 쓰는 직무라면 지원자가 그 도구로 어떤 결과를 만드는지 보는 데 이유가 있다. 다만 완성된 과제 한 편에는 지원자가 직접 내린 결정이 잘 드러나지 않는다. 면접에서 조건 하나를 바꾸고 결과를 다시 고쳐 보게 하자는 제안은 그 빈틈을 겨냥한다.</p>
+          </div>
+          <div class="spread three">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-14-40.jpg" alt="학교 숙제에서 AI 사용을 금지하는 지시의 효과를 논의하는 장면."><figcaption><span class="stamp">14:40</span> 해설지의 답을 옮겨 적는 일은 AI 이전에도 가능했다. 학습용 숙제에는 풀이를 다시 물을 수 있다는 이점이 있다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-17-55.jpg" alt="체스 엔진으로 수를 복기하는 학습과 교사의 역할을 설명하는 장면."><figcaption><span class="stamp">17:55</span> 진행자들은 체스 교사의 역할에서 지식 전달보다 연습을 지속하도록 돕는 일이 커질 것으로 본다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-18-51.jpg" alt="채용 과제의 AI 허용 여부와 면접 중 수정 과제를 다룬 토론 화면."><figcaption><span class="stamp">18:51</span> 입사 첫날부터 AI를 쓰는 직무라면, 채용 때 도구를 끄는 이유도 평가자가 설명할 수 있어야 한다.</figcaption></figure>
+          </div>
+          <aside class="application">
+            <h3>연구실이나 채용 면접에 옮겨 본다면</h3>
+            <p>지원자가 제출한 분석에서 전제 하나를 바꿔 본다. “이 표본이 절반으로 줄면 어떤 결론부터 다시 확인하겠습니까?” 수정한 결과와 함께 유지한 판단, 철회한 판단, 그 근거를 듣는다. 대담의 제안을 적용한 예시이며, 채점의 일관성과 진행 비용은 별도로 검증할 항목이다.</p>
+          </aside>
+        </section>
+
+        <section class="chapter" id="society" aria-labelledby="society-title">
+          <p class="rubric">학위와 사회</p>
+          <h2 id="society-title">선발 기준을 바꾸면, 기회는 누구에게 가는가</h2>
+          <div class="text">
+            <p>대담 후반에는 점수의 쓰임이 보상의 분배로 이어진다. 한 팀이 AI로 두 배를 생산한다면 늘어난 몫은 임금과 이윤, 가격 인하 가운데 어디로 갈까? 진행자들은 부가 소수 기업과 인력에 집중되는 상황을 가정하고 기본소득(UBI)을 논한다. 이는 시험 통계에서 도출한 결과가 아니라 생산성의 이익을 누가 배분할지에 관한 사고실험이다.</p>
+            <p>민주주의를 두고도 양쪽 가능성이 나온다. 시민은 AI 참모와 함께 예산안을 직접 검토할 수 있다. 정당 역시 유권자마다 다른 메시지를 만드는 비용을 줄일 수 있다. 같은 도구가 누구의 발언권을 더 키울지는 접근 권한과 사용 규칙에 달렸다는 문제 제기다.</p>
+          </div>
+          <div class="spread three">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-20-55.jpg" alt="한 진행자가 손짓으로 부의 격차와 기본소득의 문턱을 설명하는 장면."><figcaption><span class="stamp">20:55</span> AI 산업의 부가 일부에 집중되는 시나리오. 방송에서 예로 든 기업가치와 인원 수는 독립적으로 확인되지 않았다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-22-37.jpg" alt="교육과 자격, 민주주의, 자본주의를 나란히 놓은 마지막 토론 페이지."><figcaption><span class="stamp">22:37</span> 마지막 화면은 학위가 증명하는 것, 시민의 발언권, 생산성 이익의 귀속을 나란히 묻는다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-23-21.jpg" alt="자본과 정치적 영향력이 소수에게 집중되는 상황을 논의하는 두 진행자."><figcaption><span class="stamp">23:21</span> 평균적인 풍요가 늘어도 자본과 정치적 영향력의 격차가 커질 수 있다는 우려가 나온다.</figcaption></figure>
+          </div>
+          <div class="spread">
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-24-30.jpg" alt="AI 시대에 기본기를 기를지 새로 생긴 일에 뛰어들지 서로의 선택을 이야기하는 장면."><figcaption><span class="stamp">24:30</span> 한쪽은 PyTorch에서 JAX로 옮겨 가도 통하는 기본기를, 다른 쪽은 새로 생긴 일을 일찍 시도하는 경험을 강조한다.</figcaption></figure>
+            <figure><img loading="lazy" src="assets/bccorjutbxc-ts-00-28-10.jpg" alt="학위가 주는 신호와 대학에서 만나는 사람들의 가치를 논하는 마지막 대담 장면."><figcaption><span class="stamp">28:10</span> 새 학위가 보내는 신호가 흐려지면, 익숙한 방식으로 평가받은 과거 학위의 가치가 한동안 커질 수 있다는 반론도 있다.</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="sources" id="sources" aria-labelledby="sources-title">
+          <h2 id="sources-title">출처와 읽는 범위</h2>
+          <dl>
+            <div><dt>원자료</dt><dd>sudoremove의 라이브 대담 녹화. 제공된 노트에 기재된 게시일은 2026년 11월 29일이며 재생 시간은 29분 11초다. 두 진행자가 직접 만든 9쪽 토론 자료의 찬반 논거와 후속 질문을 따라간다. <a>YouTube에서 원본 대담 보기</a></dd></div>
+            <div><dt>화면 근거</dt><dd>합격률 수치는 01:45 화면의 표를 옮겼다. 한국산업인력공단 원자료나 SBS의 분석 절차와 대조하지 않았다. 본문의 장면 시각은 영상 시작을 기준으로 한 분·초 표기다.</dd></div>
+            <div><dt>발언과 해석</dt><dd>자수 경위, 적발 111건, 재난문자, 시험 기간 중 모델 제공자의 기능 제한, 웨이모 사고율과 Anthropic 기업가치는 진행자의 설명이다. 산업·정치에 관한 전망과 평가 과제의 적용 예시는 실증 결과와 구분해 읽을 필요가 있다.</dd></div>
+            <div><dt>자막과 이미지</dt><dd>수동 자막이 없어 한국어 자동 생성 자막(ko-orig)을 사용한 노트에 기초했다. 겹쳐 말한 구간은 화자를 특정하기 어렵다. 불확실한 고유명사는 해석에서 제외했고, 발언은 요지 중심으로 정리했다. 노트에 따르면 수록한 18장은 쿠키 없이 받은 1080p 영상에서 추출했다.</dd></div>
+            <div><dt>관점의 한계</dt><dd>진행자들은 AI 도입에 적극적이다. 감독 강화와 도구 제한의 이점은 비교적 짧게 다뤘다. AI를 허용한 전국 단위 시험의 공정성, 재현성, 비용은 열린 문제로 남는다.</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <footer class="ending">
+        <div class="wrap">
+          <p class="rubric">끝으로</p>
+          <h2>다음 시험지를 만들기 전에</h2>
+          <p>다음에 내줄 숙제나 채용 과제 하나를 떠올려 보자. 답안을 받은 뒤 그 사람에게 어떤 일을 믿고 맡기고 싶은가? 혼자 지문을 읽는 일인지, AI가 낸 오류를 발견하는 일인지, 결정을 설명하고 책임지는 일인지 한 문장으로 써 보면 도구를 어디까지 허용할지도 선명해진다.</p>
+          <p class="share"><span>함께 토론할 질문</span>모두가 같은 AI를 쓰고 같은 정답을 냈다. 평가자인 나는 무엇을 한 가지 더 보고 싶은가?</p>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <footer class="foot"><div class="wrap"><span>교육과 사회 · AI 시대의 시험</span><a href="#top">처음으로 ↑</a></div></footer>
+</body>
+</html>

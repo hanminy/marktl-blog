@@ -1,7 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T12:19:27.775Z",
+  "updatedAt": "2026-11-29T12:09:25.822Z",
   "items": [
+    {
+      "artifactType": "research-report",
+      "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-%EB%A7%89%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-%EB%A7%89%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%88%98%EB%8A%A5-%EC%82%AC%ED%83%9C%EB%A1%9C-%EB%B3%B8-ai-%EC%8B%9C%EB%8C%80%EC%9D%98-%EC%8B%9C%ED%97%98-%EC%9A%94%EC%95%BD/",
+      "excerpt": "막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험 영상 정보 채널 : sudoremove 게시일 : 2026 11 29 길이 : 29:11 링크 : https://www.youtube.com/watch?v=bcCORJutBxc 형식 : 두 진행자의 대담(라이브 방송 녹화). 한 진행자가 만든 토론용 웹 페이지 「AI 시대, 시험을 묻다」(9쪽: 사례 요약 → 시험 감독 → AI 허용 → 자격증 → 전문자격시험 ",
+      "shortId": "3r4pmu",
+      "slug": "yt-막을-수-있을까-막아야-할까-수능-사태로-본-ai-시대의-시험-요약",
+      "sourcePath": "02_research/AI/Sudoremove/yt_막을 수 있을까, 막아야 할까 - 수능 사태로 본 AI 시대의 시험_요약.md",
+      "tags": [
+        "youtube",
+        "연구자료",
+        "AI교육",
+        "평가",
+        "수능",
+        "AI와사회"
+      ],
+      "title": "막을 수 있을까, 막아야 할까: 수능 사태로 본 AI 시대의 시험",
+      "updatedAt": "2026-11-29T12:09:25.822Z",
+      "url": "https://hanminy.github.io/marktl-blog/marktl/s/3r4pmu/"
+    },
     {
       "artifactType": "research-report",
       "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-%EB%A1%9C%EB%B4%87-%ED%95%99%ED%9A%8C%EB%8F%84-llm%EC%9D%B4-%EC%A7%91%EC%96%B4%EC%82%BC%EC%BC%B0%EB%8B%A4-corl-2026-%EB%A6%AC%EB%B7%B0-%EC%9A%94%EC%95%BD/",
