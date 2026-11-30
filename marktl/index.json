@@ -1,7 +1,28 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T12:09:25.822Z",
+  "updatedAt": "2026-11-30T12:17:57.572Z",
   "items": [
+    {
+      "artifactType": "research-report",
+      "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-ep-125-2030%EB%85%84-%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81%EC%9D%80-%EA%B3%84%EC%86%8D%EB%90%A0%EA%B9%8C-%EC%A0%84%EB%A0%A5-%EC%B9%A9-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9E%90%EB%B3%B8-%EC%88%AB%EC%9E%90-%EA%B2%80%EC%A6%9D-%EC%9A%94%EC%95%BD/",
+      "excerpt": "EP 125. 2030년, 스케일링은 계속될까? 전력·칩·데이터·자본 숫자 검증 영상 정보 채널 : AI Frontier Korea (노정석) 게시일 : 2026 11 29 길이 : 1시간 5분 12초 (3,912초) 출연 : 노정석, 박종현 / 편집: 김유진 녹화 시점 : 2026년 11월 28일(토) 아침 (도입부 발언 기준) 링크 : https://www.youtube.com/watch?v=ZEL0Oq xnPI <div ",
+      "shortId": "v6i0bx",
+      "slug": "yt-ep-125-2030년-스케일링은-계속될까-전력-칩-데이터-자본-숫자-검증-요약",
+      "sourcePath": "02_research/AI/노정석/yt_EP 125. 2030년, 스케일링은 계속될까 - 전력·칩·데이터·자본 숫자 검증_요약.md",
+      "tags": [
+        "youtube",
+        "연구자료",
+        "scaling",
+        "Epoch-AI",
+        "데이터센터",
+        "전력",
+        "RL",
+        "에이전트경제"
+      ],
+      "title": "EP 125. 2030년, 스케일링은 계속될까? 전력·칩·데이터·자본 숫자 검증",
+      "updatedAt": "2026-11-30T12:17:57.572Z",
+      "url": "https://hanminy.github.io/marktl-blog/marktl/s/v6i0bx/"
+    },
     {
       "artifactType": "research-report",
       "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-%EB%A7%89%EC%9D%84-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C-%EB%A7%89%EC%95%84%EC%95%BC-%ED%95%A0%EA%B9%8C-%EC%88%98%EB%8A%A5-%EC%82%AC%ED%83%9C%EB%A1%9C-%EB%B3%B8-ai-%EC%8B%9C%EB%8C%80%EC%9D%98-%EC%8B%9C%ED%97%98-%EC%9A%94%EC%95%BD/",
