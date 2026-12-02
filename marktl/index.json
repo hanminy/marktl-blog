@@ -1,7 +1,26 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T12:27:04.466Z",
+  "updatedAt": "2026-12-02T12:10:39.803Z",
   "items": [
+    {
+      "artifactType": "research-report",
+      "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-2026-%ED%94%84%EB%A6%AC%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%98%84%ED%99%A9-%ED%98%BC%EC%9E%90%EC%84%9C%EB%8F%84-%EA%B0%80%EB%8A%A5%ED%95%9C-gpt-4-5%EA%B8%89-%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%AA%A8%EB%8D%B8-%EC%9A%94%EC%95%BD/",
+      "excerpt": "2026 프리트레이닝 현황, 혼자서도 가능한 GPT 4.5급 베이스 모델 영상 정보 채널 : sudoremove 게시일 : 2026 12 02 길이 : 29:56 링크 : https://www.youtube.com/watch?v=7FQTJerp1qU 영문 제목 : Building a GPT 4.5 Level Base Model Alone: The 2026 State of Pre training 형식 : 두 진행자의 대담. 한 ",
+      "shortId": "1kz88ly",
+      "slug": "yt-2026-프리트레이닝-현황-혼자서도-가능한-gpt-4-5급-베이스-모델-요약",
+      "sourcePath": "02_research/AI/Sudoremove/yt_2026 프리트레이닝 현황, 혼자서도 가능한 GPT-4.5급 베이스 모델_요약.md",
+      "tags": [
+        "youtube",
+        "연구자료",
+        "LLM",
+        "프리트레이닝",
+        "포스트트레이닝",
+        "퍼플렉시티"
+      ],
+      "title": "2026 프리트레이닝 현황, 혼자서도 가능한 GPT-4.5급 베이스 모델",
+      "updatedAt": "2026-12-02T12:10:39.803Z",
+      "url": "https://hanminy.github.io/marktl-blog/marktl/s/1kz88ly/"
+    },
     {
       "artifactType": "research-report",
       "canonicalUrl": "https://hanminy.github.io/marktl-blog/marktl/yt-ep-125-2030%EB%85%84-%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81%EC%9D%80-%EA%B3%84%EC%86%8D%EB%90%A0%EA%B9%8C-%EC%A0%84%EB%A0%A5-%EC%B9%A9-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9E%90%EB%B3%B8-%EC%88%AB%EC%9E%90-%EA%B2%80%EC%A6%9D-%EC%9A%94%EC%95%BD/",

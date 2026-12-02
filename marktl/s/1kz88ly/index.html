@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>연구자 한 명의 ‘GPT-4.5급’ 베이스 모델, 무엇을 측정했나</title>
+  
+  
+  
+  
+  
+  
+  
+  <style>
+    :root {
+      --paper: #f8f6f0;
+      --ink: #192b27;
+      --muted: #4e6059;
+      --pine: #154f45;
+      --deep: #103d35;
+      --mint: #dcece1;
+      --rust: #923f28;
+      --rule: #c8d0c5;
+      --white: #fffefa;
+      --serif: "Iowan Old Style", "Noto Serif KR", "AppleMyungjo", "Batang", "바탕", Georgia, serif;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.25rem/1.85 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--pine); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #b66b32; outline-offset: 4px; }
+    .skip { position: absolute; top: -6rem; left: 1rem; z-index: 2; padding: .5rem 1rem; background: white; }
+    .skip:focus { top: 1rem; }
+    .shell { width: min(76rem, 100% - 4rem); margin-inline: auto; }
+    .mast { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .9rem; letter-spacing: .035em; }
+    .mast strong { color: var(--pine); }
+    .hero { padding: clamp(3.5rem, 8vw, 7rem) 0 2.8rem; }
+    .kicker, .eyebrow { margin: 0 0 1rem; color: var(--rust); font-size: .86rem; font-weight: 750; letter-spacing: .08em; }
+    h1, h2, h3, p, figure, blockquote { margin: 0; }
+    h1, h2, .pull p { font-family: var(--serif); }
+    h1 { max-width: 18em; font-size: clamp(2.55rem, 5.4vw, 5rem); line-height: 1.2; letter-spacing: -.065em; text-wrap: balance; }
+    .deck { max-width: 49rem; margin: 1.5rem 0; font-size: clamp(1.25rem, 2vw, 1.52rem); line-height: 1.7; color: var(--muted); }
+    .byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.25rem; font-size: .94rem; color: var(--muted); }
+    .byline a { font-weight: 700; }
+    .abstract { background: var(--deep); color: #f7faf3; padding: clamp(1.6rem, 4vw, 3.5rem); border-radius: .45rem; }
+    .abstract .eyebrow { color: #bedbc2; }
+    .abstract > p:last-of-type { max-width: 52rem; font-size: clamp(1.22rem, 2.1vw, 1.55rem); line-height: 1.75; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 0; }
+    .metrics div { border-top: 1px solid #66877a; padding-top: .75rem; }
+    .metrics dt { font-size: .95rem; color: #d9e8dc; }
+    .metrics dd { margin: .2rem 0 0; font: 650 clamp(1.45rem, 3vw, 2.7rem)/1.4 var(--sans); letter-spacing: -.05em; }
+    .layout { display: grid; grid-template-columns: 11.5rem minmax(0, 55rem); justify-content: space-between; gap: clamp(2rem, 5vw, 6rem); margin-top: 3.5rem; }
+    .rail nav { position: sticky; top: 2rem; border-top: 3px solid var(--pine); padding-top: 1rem; }
+    .rail h2 { font: 750 1rem var(--sans); margin-bottom: .8rem; }
+    .rail a { display: block; padding: .45rem 0; font-size: .95rem; line-height: 1.5; color: var(--muted); text-decoration: none; }
+    .rail a:hover { text-decoration: underline; }
+    .body { min-width: 0; }
+    .section { padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+    .section:first-child { padding-top: 0; border-top: 0; }
+    h2 { font-size: clamp(1.85rem, 3.3vw, 2.9rem); line-height: 1.35; letter-spacing: -.055em; text-wrap: balance; }
+    h3 { margin: 2.15rem 0 .75rem; font-size: clamp(1.32rem, 2vw, 1.62rem); line-height: 1.5; letter-spacing: -.035em; }
+    .body p { margin-top: 1rem; }
+    .body .eyebrow { margin-top: 0; margin-bottom: .55rem; }
+    strong { font-weight: 750; }
+    .findings { list-style: none; padding: 0; margin: 1.3rem 0 0; }
+    .findings li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
+    .findings strong { color: var(--pine); }
+    .small, .body .note, figcaption, caption, .source-list { color: var(--muted); }
+    .small, .body .note { font-size: 1rem; line-height: 1.7; }
+    .frame { margin: 1.6rem 0; }
+    .frame img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #e6e8e1; border-radius: .3rem; }
+    figcaption { margin-top: .55rem; font-size: .95rem; line-height: 1.65; }
+    .stamp { display: inline-block; color: var(--pine); font: 700 .86rem/1.5 ui-monospace, monospace; margin-right: .45rem; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+    .gallery .frame { margin: 0; }
+    .scroll { overflow-x: auto; margin: 1.5rem 0 1rem; border-top: 2px solid var(--pine); }
+    table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 1.06rem; line-height: 1.65; font-variant-numeric: tabular-nums; }
+    caption { padding: .65rem .8rem; text-align: left; font-weight: 650; font-size: .95rem; background: #edf0e8; }
+    th, td { padding: .72rem .85rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+    thead th { color: var(--pine); font-size: .94rem; }
+    tbody th { font-weight: 600; }
+    .num { text-align: right; white-space: nowrap; }
+    .highlight { background: #e7f0e7; }
+    .callout, .formula, .share { margin: 1.65rem 0; padding: 1.2rem 1.5rem; }
+    .callout { background: #f2e9db; border-left: 3px solid var(--rust); }
+    .formula { background: var(--white); border: 1px solid var(--rule); }
+    .formula h3, .share h3 { margin: 0; }
+    .equation { font: 1.26rem/1.9 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+    .pull { margin: 2.25rem 0; padding: 1.5rem 0 1.5rem 1.5rem; border-left: 4px solid var(--pine); }
+    .pull p { margin: 0; font-size: clamp(1.55rem, 2.8vw, 2.1rem); line-height: 1.55; color: var(--pine); letter-spacing: -.04em; }
+    .pull footer { margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+    .path { padding-left: 1.6rem; margin: 1.4rem 0; }
+    .path li { padding: 0 0 .85rem .35rem; }
+    .path li::marker { color: var(--rust); font-weight: 750; }
+    .source-list { padding-left: 1.4rem; font-size: 1.08rem; }
+    .source-list li { padding: .35rem 0; }
+    .share { background: var(--mint); border-radius: .3rem; }
+    .share p { user-select: all; }
+    .end { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); margin-top: 1rem; padding: 1.5rem 0 3rem; font-size: .95rem; color: var(--muted); }
+    @media (max-width: 58rem) {
+      .layout { display: block; margin-top: 2rem; }
+      .rail nav { position: static; margin-bottom: 2.5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
+      .rail a { display: inline-block; margin-right: 1.1rem; }
+    }
+    @media (max-width: 40rem) {
+      .shell { width: calc(100% - 2.25rem); }
+      .mast { font-size: .8rem; }
+      .hero { padding-top: 2.8rem; }
+      .metrics { grid-template-columns: 1fr; gap: .5rem; margin-top: 1.2rem; }
+      .metrics div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+      .metrics dd { margin: 0; }
+      .findings li, .gallery { grid-template-columns: 1fr; }
+      .findings li { gap: .25rem; }
+      .section { padding: 2.6rem 0; }
+      .scroll table { min-width: 32rem; }
+      .end { flex-wrap: wrap; }
+    }
+    @media print {
+      body { font-size: 11pt; background: white; }
+      .shell { width: 100%; }
+      .layout { display: block; }
+      .rail, .skip, .end a { display: none; }
+      .abstract { color: var(--ink); background: white; border: 1px solid var(--rule); }
+      .abstract .eyebrow, .metrics dt { color: var(--muted); }
+      .section { padding: 1.2rem 0; }
+      .scroll { overflow: visible; }
+      .frame, tr, .formula, .pull { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 프리트레이닝 현황, 혼자서도 가능한 GPT-4.5급 베이스 모델">
+<meta property="og:description" content="2026 프리트레이닝 현황, 혼자서도 가능한 GPT 4.5급 베이스 모델 영상 정보 채널 : sudoremove 게시일 : 2026 12 02 길이 : 29:56 링크 : https://www.youtube.com/watch?v=7FQTJerp1qU 영문 제목 : Building a GPT 4.5 Level Base Model Alone: The 2026 State of Pre training 형식 : 두 진행자의 대담. 한 ">
+<meta property="og:url" content="https://hanminy.github.io/marktl-blog/marktl/s/1kz88ly/">
+<meta property="og:image" content="https://hanminy.github.io/marktl-blog/marktl/s/1kz88ly/assets/7fqtjerp1qu-ts-00-01-55.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 프리트레이닝 현황, 혼자서도 가능한 GPT-4.5급 베이스 모델">
+<meta name="twitter:description" content="2026 프리트레이닝 현황, 혼자서도 가능한 GPT 4.5급 베이스 모델 영상 정보 채널 : sudoremove 게시일 : 2026 12 02 길이 : 29:56 링크 : https://www.youtube.com/watch?v=7FQTJerp1qU 영문 제목 : Building a GPT 4.5 Level Base Model Alone: The 2026 State of Pre training 형식 : 두 진행자의 대담. 한 ">
+<meta name="twitter:image" content="https://hanminy.github.io/marktl-blog/marktl/s/1kz88ly/assets/7fqtjerp1qu-ts-00-01-55.jpg">
+<link rel="canonical" href="https://hanminy.github.io/marktl-blog/marktl/yt-2026-%ED%94%84%EB%A6%AC%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%98%84%ED%99%A9-%ED%98%BC%EC%9E%90%EC%84%9C%EB%8F%84-%EA%B0%80%EB%8A%A5%ED%95%9C-gpt-4-5%EA%B8%89-%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EB%AA%A8%EB%8D%B8-%EC%9A%94%EC%95%BD/">
+</head>
+<body id="top">
+  <a class="skip" href="#findings">본문으로 건너뛰기</a>
+  <main class="shell">
+    <div class="mast"><strong>연구 리포트</strong><span>언어 모델 · 2026년 12월 2일</span></div>
+    <article>
+      <header class="hero">
+        <p class="kicker">2026 프리트레이닝 현황</p>
+        <h1>연구자 한 명의 ‘GPT-4.5급’ 베이스 모델, 무엇을 측정했나</h1>
+        <p class="deck">Mirendil이 학습한 모델의 성적표에는 서로 다른 숫자 두 개가 있다. 하나는 처음 보는 코드에서 잰 예측 오차이고, 다른 하나는 GPT-4.5와 비교하려고 환산한 값이다. 그 사이의 거리가 ‘혼자서 가능해진 일’의 범위를 알려 준다.</p>
+        <div class="byline"><span>원자료 <strong>sudoremove</strong> 대담</span><span>29분 56초</span><a>원본 영상 보기 ↗</a></div>
+      </header>
+
+      <section class="abstract" aria-labelledby="abstract-title">
+        <h2 class="eyebrow" id="abstract-title">초록</h2>
+        <p>Mirendil은 숙련된 연구자 한 명이 AI 에이전트와 함께 코딩 베이스 모델을 학습했다고 보고했다. 회사가 공개한 코드 예측 성적을 다른 평가 눈금으로 옮기면 약 1년 9개월 전 프론티어인 GPT-4.5 부근에 놓인다. 대담은 이 사례에서 두 가지 변화를 읽는다. 사전학습 실험은 소수 인력으로 운영할 만큼 예측 가능해졌고, 학습한 능력을 실제 과제에서 끌어내는 데 쓰는 컴퓨트는 커졌다.</p>
+        <dl class="metrics">
+          <div><dt>학습을 지휘한 연구자</dt><dd>1명</dd></div>
+          <div><dt>프로젝트 기간</dt><dd>3.5개월</dd></div>
+          <div><dt>컴퓨트 비용</dt><dd>1,000만 달러 미만</dd></div>
+        </dl>
+      </section>
+
+      <div class="layout">
+        <aside class="rail">
+          <nav aria-label="기사 목차">
+            <h2>기사 안에서</h2>
+            <a href="#findings">핵심 결과</a>
+            <a href="#mirendil">한 사람이 만든 모델</a>
+            <a href="#recipe">예측 가능한 학습</a>
+            <a href="#measures">세 가지 평가 눈금</a>
+            <a href="#ranking">순위가 갈리는 지점</a>
+            <a href="#compute">GPU 시간의 이동</a>
+            <a href="#sources">자료와 판독 주석</a>
+            <a href="#implications">연구팀에 남는 질문</a>
+          </nav>
+        </aside>
+
+        <div class="body">
+          <section class="section" id="findings">
+            <h2>핵심 결과</h2>
+            <ul class="findings">
+              <li><strong>직접 잰 성능</strong><span>외부 코드 저장소 7곳에서 Mirendil-Base의 평균은 <b>0.222 BPB</b>. 같은 코드에 Kimi-K3는 0.193 BPB를 기록했다. 낮을수록 실제 코드에 높은 확률을 준 모델이다.</span></li>
+              <li><strong>환산한 성능</strong><span>Mirendil의 추정 로그 퍼플렉시티는 <b>0.878~0.884</b>. 영상이 제시한 GPT-4.5의 실측값은 0.876이다. 두 수치를 연결하는 데 공통 모델 네 개를 사용했다.</span></li>
+              <li><strong>자원 배분</strong><span>영상에 인용된 두 회사의 2026년 4분기 추정에서 <b>사전학습은 컴퓨트의 7%, 포스트트레이닝·강화학습은 55%</b>를 차지한다. 개별 모델의 GPU 시간에서도 비슷한 변화가 보인다.</span></li>
+            </ul>
+            <p class="note">이 기사는 두 진행자가 웹 노트를 화면에 띄우고 설명한 대담을 재구성했다. 수치의 출처는 영상 화면과 자막이며, 기업·연구자의 원문 대조 여부와 화면 판독상 차이는 <a href="#sources">자료 주석</a>에 정리했다.</p>
+          </section>
+
+          <section class="section" id="mirendil">
+            <p class="eyebrow">코드로 확인한 성능</p>
+            <h2>일곱 저장소에서 시작된 ‘GPT-4.5급’이라는 표현</h2>
+            <p>빈 저장소에서 시작해 공개 데이터로 파라미터 1,000억~5,000억 개 규모의 모델을 학습했다는 것이 Mirendil의 설명이다. 회사에 따르면 에이전트가 코드의 99%를 작성했다. 진행자는 비용을 약 150억 원의 GPU 대여료로 설명하며, 큰 학습을 시작하기 전 스케일링 법칙을 확인한 소규모 실험까지 포함한다고 덧붙였다.</p>
+
+            <figure class="frame">
+              <img src="assets/7fqtjerp1qu-ts-00-01-55.jpg" alt="Mirendil의 인력·기간·컴퓨트 요약과 역대 프론티어 기록을 함께 표시한 그래프">
+              <figcaption><span class="stamp">01:55</span>검은 계단은 당시까지의 최고 기록, 파란 별은 Mirendil의 추정 위치다. 세로축의 로그 퍼플렉시티는 아래로 갈수록 좋다.</figcaption>
+            </figure>
+
+            <h3>같은 코드에 얼마나 높은 확률을 주었나</h3>
+            <p>가장 직접적인 근거는 각 모델이 학습된 뒤 공개된 저장소 7곳의 코드다. 평가자는 모델이 실제 코드에 부여한 확률을 바이트당 비트 수(BPB)로 환산했다. Mirendil은 <code>json-render</code>에서 Kimi-K3와 0.127로 동률이었고, 나머지 여섯 곳에서는 Kimi-K3의 오차가 더 작았다.</p>
+
+            <div class="scroll" tabindex="0" role="region" aria-label="코드 예측 평가표">
+              <table>
+                <caption>코드 예측 오차와 모델 규모 · 두 BPB 열 모두 낮을수록 우수</caption>
+                <thead><tr><th scope="col">모델</th><th scope="col" class="num">외부 7곳 평균</th><th scope="col" class="num">자체 저장소¹</th><th scope="col" class="num">전체 / 활성²</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Kimi-K3</th><td class="num">0.193</td><td class="num">0.2387</td><td class="num">2.8T / 104B</td></tr>
+                  <tr class="highlight"><th scope="row">Mirendil-Base</th><td class="num">0.222</td><td class="num">0.2803</td><td class="num">100~500B / 미상</td></tr>
+                  <tr><th scope="row">GLM-5.3</th><td class="num">0.242</td><td class="num">0.2926</td><td class="num">753B / 40B</td></tr>
+                  <tr><th scope="row">DeepSeek-V4-Pro-Base</th><td class="num">0.243</td><td class="num">0.3013</td><td class="num">1.6T / 49B</td></tr>
+                  <tr><th scope="row">Nemotron-550B-Base</th><td class="num">0.247</td><td class="num">0.2918</td><td class="num">550B / 55B</td></tr>
+                  <tr><th scope="row">Inkling</th><td class="num">—</td><td class="num">0.3467</td><td class="num">975B / 41B</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">¹ Mirendil 자체 저장소에서 학습에 쓰지 않은 코드. 학습 도중의 Base-Large는 진행률 80%에서 0.2177, Base-XL은 19%에서 0.2181이었다.　² 비교 모델 5종은 MoE 구조. 전체는 보유 파라미터 수, 활성은 토큰 처리에 동원되는 수다. B는 10억, T는 1조를 뜻한다.</p>
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-07-00.jpg" alt="Mirendil Figure 2의 외부 코드 저장소별 BPB 비교"><figcaption><span class="stamp">07:00</span>외부 저장소 평가. Kimi-K3와 GLM-5.3은 포스트트레이닝을 마친 모델로, 화면 설명에 따르면 이 단계에서 BPB가 다소 나빠질 수 있다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-07-15.jpg" alt="Mirendil 자체 저장소 평가와 비교 모델별 전체·활성 파라미터"><figcaption><span class="stamp">07:15</span>자체 저장소 평가. 진행 중인 두 대형 모델의 수치는 해당 시점의 체크포인트 성적이다.</figcaption></figure>
+            </div>
+
+            <h3>네 개의 공통 모델로 두 눈금을 연결하다</h3>
+            <p>영상 속 노트는 Mirendil의 코드 BPB와 anpaure의 점수가 모두 있는 모델 네 개로 직선을 맞췄다. 여기에 Mirendil-Base의 BPB를 대입해 얻은 AI 보조 추정치가 <strong>0.878~0.884</strong>다. OpenAI가 내부 평가에서 직접 측정했다는 GPT-4.5의 <strong>0.876</strong>과의 근접성이 제목의 근거다.</p>
+            <div class="callout"><strong>비교가 성립하는 범위</strong><br>출발점은 코드의 다음 내용을 예측하는 능력이다. 일반 글로 평가 도메인을 바꾸면 환산 관계도 달라질 수 있다. 영상에서 소개한 포스트트레이닝 버전의 에이전트 코딩 성적은 중위권이었다. 제품의 대화 품질이나 장시간 코딩 과제에서의 동등성은 별도의 검증 대상이다.</div>
+
+            <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-08-20.jpg" alt="사람의 전문성과 컴퓨트·데이터·판단의 병목을 설명하는 Mirendil 발표 발췌"><figcaption><span class="stamp">08:20</span>Mirendil이 직접 붙인 조건. 실무를 에이전트가 맡을수록 연구자의 판단, 데이터, 컴퓨트가 병목이 된다고 설명한다.</figcaption></figure>
+          </section>
+
+          <section class="section" id="recipe">
+            <p class="eyebrow">학습을 재현하는 조건</p>
+            <h2>한 사람이 지휘하려면, 작은 실험에서 큰 학습이 보여야 한다</h2>
+            <p>어떤 데이터를 얼마나 넣을지, 규모를 키우면 손실이 어디까지 내려갈지, 손실이 갑자기 튀었을 때 무엇부터 점검할지. 대담에서 말하는 ‘레시피’에는 이 세 판단이 담겨 있다. 데이터 배합의 변화를 실제로 보여 주는 예가 Hugging Face가 2025년 7월 공개한 3B 모델 SmolLM3다.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="SmolLM3 데이터 배합표">
+              <table>
+                <caption>SmolLM3 학습 단계별 토큰 수와 데이터 배합</caption>
+                <thead><tr><th scope="col">단계</th><th scope="col" class="num">토큰</th><th scope="col" class="num">웹</th><th scope="col" class="num">코드</th><th scope="col" class="num">수학</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Ⅰ · 기본 학습</th><td class="num">8T</td><td class="num">85%</td><td class="num">12%</td><td class="num">3%</td></tr>
+                  <tr><th scope="row">Ⅱ · 고품질 데이터 확대</th><td class="num">2T</td><td class="num">75%</td><td class="num">15%</td><td class="num">10%</td></tr>
+                  <tr><th scope="row">Ⅲ · 학습률 감소</th><td class="num">1.1T</td><td class="num">63%</td><td class="num">24%</td><td class="num">13%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>마지막 단계에서 코드와 수학을 합친 비중은 37%로, 첫 단계의 15%보다 두 배 이상 높다. 진행자는 이런 후반 학습을 미드 트레이닝 또는 어닐링으로 부른다. 긴 문맥을 다루는 훈련이나 추론 데이터 투입도 이때 이뤄질 수 있어, 대담에서는 여기까지를 넓은 의미의 프리트레이닝에 포함했다.</p>
+
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-03-40.jpg" alt="SmolLM3의 세 학습 단계에서 웹·코드·수학 데이터 비중이 바뀌는 표"><figcaption><span class="stamp">03:40</span>SmolLM3의 배합표. 웹 데이터 비중은 단계마다 85%, 75%, 63%로 낮아진다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-11-45.jpg" alt="Kimi K2가 15.5조 토큰을 학습하는 동안 기록한 스텝별 손실 곡선"><figcaption><span class="stamp">11:45</span>Kimi K2 기술 보고서 Figure 3. 평활·샘플링을 하지 않은 손실이 약 2.0에서 1.3 아래로 내려간다. 10T 이후의 경사 변화는 학습률 감소 구간이다.</figcaption></figure>
+            </div>
+
+            <h3>예측 가능한 손실, 빨라지는 진단</h3>
+            <p>화면에 인용된 Gemini 3 사전학습 리드 Sebastian Borgeaud는 규모를 늘리면 성능이 꽤 예측 가능하게 좋아진다고 설명한다. Ilya Sutskever는 사전학습을 특정한 스케일링 레시피로 회고했다. Kimi K2 팀은 MuonClip을 사용해 15.5조 토큰을 손실 급등 없이 학습했다고 보고했다. 대형 학습을 중간 체크포인트부터 다시 돌려야 했던 경험에 비춰 보면, 매끈한 곡선은 그 자체로 운영상의 성과다.</p>
+            <p>전 xAI 사전학습 연구자 Yikang Shen이 든 사례에서는 사람이 1~2주 걸리던 손실 급등 분석을 에이전트가 약 한 시간 만에 진단하고 수정했다. 커널 처리량처럼 판정 기준이 명확한 작업, 몇 분에서 한 시간 안에 병렬로 돌릴 수 있는 작은 모델 실험이 먼저 자동화됐다. 줄어든 시간은 주로 학습 전후의 준비와 진단에서 나왔다.</p>
+
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-08-50.jpg" alt="사전학습의 규모 확장과 안정성을 설명하는 네 연구팀·연구자 발언"><figcaption><span class="stamp">08:50</span>OpenAI GPT-4.5 팀은 유효 컴퓨트 관점에서 GPT-4 대비 10배라는 목표에 도달했다고 평가했다. 팀의 회고에 쓰인 표현이다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-11-21.jpg" alt="Yikang Shen, Mark Chen, Jakub Pachocki의 에이전트 연구 활용 발언"><figcaption><span class="stamp">11:21</span>Mark Chen은 범위가 정해진 실험을 맡기는 용도를 들었다. Jakub Pachocki는 당시 가속의 상당 부분을 장기 연구와 컴퓨트의 기여로 봤다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-12-22.jpg" alt="에이전트가 커널 성능 점검과 소형 모델 실험 준비를 맡는 과정"><figcaption><span class="stamp">12:22</span>Shen이 설명한 자동화의 순서. 진행자는 로봇 연구에서 에이전트에 환경 구축을 맡기는 사례와 연결했다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-16-27.jpg" alt="Mirendil과 OpenAI 팀, Yikang Shen이 제시한 연구 인력·기간·컴퓨트 비교"><figcaption><span class="stamp">16:27</span>OpenAI 팀의 GPT-4 재현 추산은 5~10명. Shen이 제시한 탐색 연구 조건은 10명, 1년, GPU 수천 장이다. 재현과 탐색에는 서로 다른 일정이 붙는다.</figcaption></figure>
+            </div>
+
+            <blockquote class="pull">
+              <p>“A person with expertise built it with AI tools.”</p>
+              <footer>Mirendil 발표 중 영상 화면에 인용된 문장의 일부. 에이전트가 작성한 코드의 비율과 실험을 설계한 사람의 역할을 함께 읽을 대목이다.</footer>
+            </blockquote>
+            <p>진행자들은 이를 반도체 공정에 비유한다. 세대를 거치며 수율과 운영 경험이 쌓이면 이전 세대의 결과를 더 작은 팀이 재현할 수 있다. 2025년 4월 OpenAI 대담에서 나온 GPT-4 재현 인력 추산과 약 1년 7개월 뒤의 Mirendil 사례를 연결한 이유다. 동시에 그동안 선두 모델의 기록도 움직였다.</p>
+          </section>
+
+          <section class="section" id="measures">
+            <p class="eyebrow">측정 방법</p>
+            <h2>내부 코드의 예측 오차를 외부에서 어떻게 읽을까</h2>
+            <p>베이스 모델은 이어질 토큰마다 확률을 부여한다. 실제로 등장한 토큰에 51%를 준 모델과 99%를 준 모델은 둘 다 첫 선택을 맞힐 수 있지만, 예측 오차에는 차이가 난다. 퍼플렉시티에는 이 확신의 정도가 반영된다.</p>
+
+            <div class="formula">
+              <h3>로그 퍼플렉시티와 BPB</h3>
+              <p class="equation" aria-label="로그 퍼플렉시티는 실제 각 토큰의 조건부 로그 확률 합에 마이너스를 붙이고 토큰 수로 나눈 값">log PPL = −(1/N) ∑<sub>i=1</sub><sup>N</sup> log p(x<sub>i</sub> | x<sub>&lt;i</sub>)</p>
+              <p class="equation" aria-label="BPB는 실제 토큰열의 음의 밑이 2인 로그 확률 합을 원문의 바이트 수로 나눈 값">BPB = −(1/B) ∑<sub>i=1</sub><sup>N</sup> log<sub>2</sub> p(x<sub>i</sub> | x<sub>&lt;i</sub>)</p>
+              <p class="note"><i>N</i>은 토큰 수, <i>B</i>는 같은 원문의 바이트 수다. 자연로그를 쓰면 log PPL은 토큰당 평균 음의 로그우도이고 PPL은 그 지수값이다. BPB는 분모를 바이트로 통일해 토크나이저가 다른 모델의 비교를 돕는다. 두 지표 모두 평가 텍스트에 따라 달라진다. 수식은 이해를 위해 덧붙였다.</p>
+            </div>
+
+            <h3>첫 번째 눈금 · OpenAI의 내부 실측</h3>
+            <p>영상은 GPT-3.5부터 같은 내부 코드로 측정한 베이스 모델의 로그 퍼플렉시티 차트를 소개한다. 2025년 2월 GPT-4.5에서 값이 크게 내려갔고, GPT-4.1/o3에서 다시 올라갔다가 2026년에 가파르게 하락했다. 진행자는 GPT-4.5의 이용 경험에 대한 당시 평가와 베이스 성적 간 차이를 포스트트레이닝의 성숙도로 해석했다.</p>
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-10-08.jpg" alt="GPT-4.5에서 프론티어의 로그 퍼플렉시티가 크게 낮아진 구간"><figcaption><span class="stamp">10:08</span>GPT-4.5의 표시값은 0.876. 이 지점은 Mirendil 환산값을 해석하는 기준이 된다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-13-25.jpg" alt="OpenAI 베이스 모델의 로그 퍼플렉시티와 능력 설명을 겹쳐 그린 도표"><figcaption><span class="stamp">13:25</span>점선은 모델에서 특정 능력이 관찰된 부근에 붙인 설명이다. 개별 능력이 나타날 보편적 임계값으로 검증된 수치는 아니다.</figcaption></figure>
+            </div>
+
+            <div class="scroll" tabindex="0" role="region" aria-label="OpenAI 화면의 능력선 판독표">
+              <table>
+                <caption>영상 화면에서 판독한 능력선 · 값은 근삿값</caption>
+                <thead><tr><th scope="col">도표에 적힌 능력</th><th scope="col" class="num">log PPL</th><th scope="col">부근 모델</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">유창한 대화</th><td class="num">0.99</td><td>GPT-3.5</td></tr>
+                  <tr><th scope="row">답하기 전 숙고의 이점</th><td class="num">0.91</td><td>GPT-4</td></tr>
+                  <tr><th scope="row">유용한 코딩 능력</th><td class="num">0.87</td><td>GPT-5.3-Codex / 5.4</td></tr>
+                  <tr><th scope="row">사이버보안 전문가</th><td class="num">0.83</td><td>GPT-5.6 Sol</td></tr>
+                  <tr><th scope="row">밀레니엄 수학 난제 해결¹</th><td class="num">0.76</td><td>GPT-6.2 Astra</td></tr>
+                  <tr><th scope="row">물음표로 표시한 구간</th><td class="num">0.70 이하</td><td>표시 모델 없음. 내부 모델 점은 약 0.73</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">¹ 도표의 영문 능력 설명을 옮겼다. 대담에는 리만 가설도 언급되지만, 제공된 노트에는 풀이의 내용이나 수학적 검증 자료가 없다.</p>
+
+            <h3>안전 한도 제안에서 공개 비교까지, 닷새</h3>
+            <ol class="path">
+              <li><strong>11월 22일 · OpenAI.</strong> 영상에 따르면 Pachocki는 AI 행동을 이해하고 감시하는 능력을 갖출 때까지 공통 한도를 두자고 제안했다. 추가로 큰 능력 변화가 예상되는 구간으로 로그 퍼플렉시티 0.68~0.70을 들었다.</li>
+              <li><strong>11월 24일 · Mercor.</strong> Jason Wei와 Edward Hu는 API로 실행할 수 있는 객관식 평가를 사용했다. 평가가 목표가 되면 지표의 설명력이 약해진다는 굿하트의 법칙을 단서로 달았다.</li>
+              <li><strong>11월 27일 · anpaure.</strong> 개인 연구자가 새 글의 다음 조각을 고르는 능력을 평가했다. OpenAI 모델의 공개값을 기준으로 다른 랩의 결과까지 같은 눈금에 배치했다.</li>
+            </ol>
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-15-42.jpg" alt="사고 과정 모니터링의 한계를 논한 An Alien Mind 발췌"><figcaption><span class="stamp">15:42</span>함께 소개된 글 「An Alien Mind」는 추론이 사람·도구와의 상호작용에 섞이고, 모델이 생각을 말로 풀지 않아도 더 많은 일을 할 수 있어 사고 과정 감시가 어려워진다고 설명한다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-16-48.jpg" alt="OpenAI의 공통 한도 제안에서 Mercor와 anpaure 평가로 이어지는 날짜별 흐름"><figcaption><span class="stamp">16:48</span>외부 연구자는 OpenAI 내부 평가 코드를 사용할 수 없다. 세 눈금이 생겨난 배경이다.</figcaption></figure>
+            </div>
+
+            <h3>두 번째 눈금 · Mercor의 지식 객관식</h3>
+            <p>Mercor는 API의 추론을 끄거나 최소화하고 MMLU-Pro, GPQA-Diamond, MedXpertQA 텍스트·멀티모달 두 종, BrowseComp-MCQ, SimpleQA-MCQ를 실행했다. 여섯 정답률의 단순 평균이 최종 점수다. 한 차례 평가 비용은 화면 기준 약 7달러. 점수는 백분율로 유지한다.</p>
+            <p>OpenAI 공개값과 짝을 지을 수 있는 아홉 점에서 스피어만 순위 상관계수는 <strong>ρ = −0.98</strong>이었다. 객관식 평균이 높을수록 내부 로그 퍼플렉시티가 낮은 경향이 강했다는 뜻이다. 개별 모델의 로그 퍼플렉시티를 백분율에서 산출한 결과는 아니다.</p>
+
+            <h3>세 번째 눈금 · anpaure의 다음 구절 고르기</h3>
+            <p>anpaure는 2026년 11월 처음 공개된 글 954개를 중간에서 잘랐다. 약 여섯 단어 길이의 실제 다음 구절 하나에 Mistral Small 24B가 만든 가짜 일곱 개를 섞고, 모델이 추론 없이 자연스러운 순서로 나열하게 했다. 실제 구절이 가짜 구절 하나보다 앞설 확률은 무작위 선택에서 0.5다.</p>
+            <p>그 확률을 OpenAI 베이스 모델 10개의 실측 눈금에 맞춰 로그 퍼플렉시티를 추정했다. 열 개 중 하나씩 제외하고 맞히는 검증에서 화면에 제시된 오차는 <strong>0.85%</strong>. 보정에 사용하지 않은 Gemma 4 26B의 실측값과 비교한 오차는 <strong>1.86%</strong>였다.</p>
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-18-12.jpg" alt="Mercor의 여섯 객관식 벤치마크와 OpenAI 공개값 사이의 순위 상관"><figcaption><span class="stamp">18:12</span>Mercor의 관측 단위는 정답이다. API가 토큰별 확률을 제공하지 않아도 채점할 수 있다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-18-21.jpg" alt="실제 구절 하나와 가짜 일곱 개로 구성한 anpaure의 순위 평가"><figcaption><span class="stamp">18:21</span>anpaure의 관측 단위는 구절 사이의 순서다. 실제 구절에 얼마나 높은 순위를 주는지 본다.</figcaption></figure>
+            </div>
+            <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-18-42.jpg" alt="두 대리 평가의 비용·보정 결과·포스트트레이닝 관련 가정을 비교한 화면"><figcaption><span class="stamp">18:42</span>공통 전제는 포스트트레이닝을 거쳐도 모델 간 순서가 크게 바뀌지 않는다는 것이다. 이 순서 관계의 확인 범위는 OpenAI 모델이며, 다른 랩의 베이스 값에는 추정이 개입한다.</figcaption></figure>
+          </section>
+
+          <section class="section" id="ranking">
+            <p class="eyebrow">평가 결과의 해석</p>
+            <h2>선두는 같았다. 중위권에서는 질문이 순위를 바꿨다</h2>
+            <p>영상의 두 평가에서 Claude Fable 5.2는 Mercor 평균 90.4%, anpaure 추정 로그 퍼플렉시티 0.749로 선두였다. 그 아래에서는 질문의 형식이 영향을 미쳤다. 객관식 지식 평가에 비해 자연어의 다음 구절을 고를 때 Claude Opus 4.5·4.6·4.8·5의 상대 순위가 올라갔고 GPT-5 계열은 내려갔다.</p>
+
+            <div class="scroll" tabindex="0" role="region" aria-label="Mercor 상위 모델과 anpaure 추정값">
+              <table>
+                <caption>영상에 소개된 Mercor 상위 7개 모델 · 같은 모델의 anpaure 값이 노트에 있는 경우 병기</caption>
+                <thead><tr><th scope="col">모델</th><th scope="col" class="num">객관식 평균 ↑</th><th scope="col" class="num">추정 log PPL ↓</th></tr></thead>
+                <tbody>
+                  <tr class="highlight"><th scope="row">Claude Fable 5.2</th><td class="num">90.4%</td><td class="num">0.749</td></tr>
+                  <tr><th scope="row">Gemini 4 Neon</th><td class="num">85.8%</td><td class="num">—</td></tr>
+                  <tr><th scope="row">GPT-6.2 Astra</th><td class="num">85.5%</td><td class="num">—</td></tr>
+                  <tr><th scope="row">GPT-6 Astra</th><td class="num">84.6%</td><td class="num">0.783</td></tr>
+                  <tr><th scope="row">Gemini 4 Carbon</th><td class="num">84.3%</td><td class="num">—</td></tr>
+                  <tr><th scope="row">Gemini 4 Argon</th><td class="num">83.8%</td><td class="num">0.760</td></tr>
+                  <tr><th scope="row">Claude Opus 5.5</th><td class="num">83.6%</td><td class="num">0.781</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Mercor에서 Opus 5는 71.0%, Opus 4.8은 65.3%, GPT-4o는 42.8%였다. anpaure에서 Opus 5는 0.819로 Opus 4.x 계열과 비슷한 위치다. 진행자들은 이 차이를 두고, 지식을 객관식에서 꺼내는 능력과 자연스러운 문장을 이어 가는 능력이 모델마다 다른 비율로 드러난다고 해석했다.</p>
+
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-16-35.jpg" alt="프론티어 모델과 오픈 웨이트 선두를 요약한 진행자의 노트"><figcaption><span class="stamp">16:35</span>오픈 웨이트 모델의 위치는 anpaure 기준이다. 영상에 소개된 Mercor 평가에는 오픈 모델이 포함되지 않았다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-19-30.jpg" alt="Claude Fable 5.2가 90.4%로 선두인 Mercor 객관식 순위"><figcaption><span class="stamp">19:30</span>Mercor 평균에서 Gemini 4 Neon과 GPT-6.2 Astra의 차이는 0.3%포인트다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-20-20.jpg" alt="오픈 웨이트 모델과 폐쇄 모델의 출시 시점별 anpaure 점수"><figcaption><span class="stamp">20:20</span>Kimi K3의 0.847은 Gemini 2.5 Pro의 0.849 부근이다. 오픈 웨이트 선두 Kimi K3.1 Pro는 0.832로 표시된다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-21-10.jpg" alt="Mercor와 anpaure에서 모델별 상대 순위가 달라지는 비교 화면"><figcaption><span class="stamp">21:10</span>같은 모델을 두 방식으로 정렬한 결과. 중위권에서 평가 형식에 따른 차이가 잘 드러난다.</figcaption></figure>
+            </div>
+            <p>진행자들은 이 눈금에서 오픈 모델이 1년 이상 뒤처져 보이고, 제품 벤치마크에서는 포스트트레이닝이 그 격차를 일부 메웠다고 해석했다. 파라미터 수와 가용 컴퓨트, 반도체 수출 통제의 영향도 가설로 제시했다. 공개된 점수로 관찰할 수 있는 것은 모델 간 간격까지다. 각 원인이 얼마만큼 기여했는지는 이 평가에서 분리해 측정하지 않았다.</p>
+
+            <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-29-43.jpg" alt="기록을 갱신한 16개 모델의 출시 시점과 로그 퍼플렉시티 추세선"><figcaption><span class="stamp">29:43</span>henry(@arithmoquine)가 다시 그린 그래프. 기록을 경신한 모델 16개의 추세는 연간 로그 퍼플렉시티 −0.045(PPL 약 ×0.96/년, R² = 0.95). 빈 원에는 베이스 체크포인트 또는 눈금 밖 외삽값이 포함된다.</figcaption></figure>
+            <p class="note">마지막 질의응답에서는 Kimi와 Gemma 4를 공개 베이스의 예로 들면서, 직접 비교할 수 있는 베이스 체크포인트가 줄고 있다는 체감을 나눴다. 비공개 이유를 디스틸레이션과 연결한 말은 근거가 제시되지 않은 추측이다.</p>
+          </section>
+
+          <section class="section" id="compute">
+            <p class="eyebrow">컴퓨트와 데이터</p>
+            <h2>GPU 시간은 학습한 지식을 쓰게 만드는 쪽으로 이동했다</h2>
+            <p>사전학습이 지식을 모델의 가중치에 압축하는 과정이라면, 포스트트레이닝은 특정 상황에서 좋은 답을 내는 경로가 선택되도록 훈련하는 과정이다. 강화학습(RL)에서는 모델이 과제를 시도하고 결과에 따라 보상을 받는다. 답안을 여러 번 생성해 평가하는 일에도 GPU 시간이 든다.</p>
+
+            <div class="scroll" tabindex="0" role="region" aria-label="분기별 컴퓨트 배분표">
+              <table>
+                <caption>Anthropic·OpenAI 합산 워크로드 비중 · 영상에서 SemiAnalysis 자료로 소개</caption>
+                <thead><tr><th scope="col">시점</th><th scope="col" class="num">사전학습</th><th scope="col" class="num">포스트트레이닝 / RL</th><th scope="col" class="num">추론</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2024년 2분기</th><td class="num">63%</td><td class="num">5%</td><td class="num">32%</td></tr>
+                  <tr><th scope="row">2025년 2분기</th><td class="num">50%</td><td class="num">14%</td><td class="num">36%</td></tr>
+                  <tr><th scope="row">2025년 4분기</th><td class="num">32%</td><td class="num">36%</td><td class="num">32%</td></tr>
+                  <tr><th scope="row">2026년 2분기</th><td class="num">13%</td><td class="num">50%</td><td class="num">37%</td></tr>
+                  <tr class="highlight"><th scope="row">2026년 4분기 추정</th><td class="num">7%</td><td class="num">55%</td><td class="num">38%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>표에서 먼저 볼 지점은 2025년 4분기다. 이미 포스트트레이닝·RL의 비중이 사전학습을 넘어섰다. 반면 추론은 제시된 시점마다 32~38% 범위에 있다. 진행자는 추론 사용량이 크게 늘면서 비중이 유지됐다면 연구개발 컴퓨트의 절대량도 함께 커졌을 것으로 읽었다. 표 자체가 보여 주는 값은 전체 대비 비중이다.</p>
+
+            <h3>같은 모델 안에서 비교한 GPU 시간</h3>
+            <div class="scroll" tabindex="0" role="region" aria-label="모델별 사전학습과 강화학습 GPU 시간">
+              <table>
+                <caption>Nathan Lambert의 Cornell 강연 장표 · M은 100만 GPU·시간</caption>
+                <thead><tr><th scope="col">모델 · 공개 시점</th><th scope="col" class="num">사전학습</th><th scope="col" class="num">RL</th><th scope="col" class="num">RL / 사전학습</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">DeepSeek R1 · 2025.01</th><td class="num">2.66M</td><td class="num">0.14M</td><td class="num">약 5%</td></tr>
+                  <tr><th scope="row">Beam · 2026.10</th><td class="num">4.1M 미만</td><td class="num">약 7.1M</td><td class="num">1.7배 초과</td></tr>
+                  <tr><th scope="row">Inkling 2 Small · 2026.11</th><td class="num">약 0.11M¹</td><td class="num">약 0.44M</td><td class="num">약 4배¹</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">¹ Thinking Machines가 사전학습 기간만 공개해 GPU 수를 가정한 추정치다. RL은 샘플링에 시간을 많이 쓰므로 GPU 시간으로 계산한 비중보다 실제 부동소수점 연산 횟수(FLOPs) 비중이 작을 수 있다.</p>
+            <div class="gallery">
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-22-45.jpg" alt="Anthropic과 OpenAI의 워크로드별 컴퓨트 비중을 분기별로 나눈 그래프"><figcaption><span class="stamp">22:45</span>원도표의 2026년 3·4분기는 추정 구간(E). 분기 전체 컴퓨트가 분모다.</figcaption></figure>
+              <figure class="frame"><img loading="lazy" src="assets/7fqtjerp1qu-ts-00-24-30.jpg" alt="DeepSeek R1, Beam, Inkling 2 Small의 학습 단계별 GPU 시간 비교"><figcaption><span class="stamp">24:30</span>모델별 비교에서는 각 모델의 사전학습 GPU 시간이 비율의 분모다. 관련 사례는 파인튜닝 가능한 오픈 웨이트 모델 Inkling 2 Small이다.</figcaption></figure>
+            </div>
+
+            <h3>그 시간에 풀릴 문제를 누가 만드는가</h3>
+            <p>대담 후반(23:15~28:53)의 관심사는 RL 환경과 전문가 데이터다. 진행자들이 든 과제의 적정 난이도는 <strong>해당 에이전트의 성공률이 40~50%인 수준</strong>이다. 이미 매번 맞히는 문제에서는 개선 신호가 적고, 한 번도 성공하지 못하면 어떤 시도에 보상을 줄지 찾기 어렵다. 같은 문제도 모델이 좋아지면 학습 가치가 달라진다.</p>
+            <p>Mercor, AfterQuery, Surge 같은 데이터 업체가 거론된다. 진행자들은 특정 데이터로 RL을 수행한 뒤 성능 향상을 보여 주는 판매 방식과, 고객인 랩과 직접 경쟁하지 않는 분업 구조를 설명했다. Jason Wei의 Mercor 합류와 한 진행자가 준비 중인 영상 선호도 평가용 데이터·벤치마크도 이 맥락에서 언급됐다.</p>
+            <p class="note"><strong>시장 정보의 근거 수준.</strong> 문제·정답 한 쌍이 2,000달러를 넘는 사례, 한 업체의 연간 반복 매출(ARR) 30억 달러, 효과가 작을 때의 환불 조건은 진행자가 전한 이야기다. 영상에는 가격표·계약서·공시 출처가 제시되지 않았다.</p>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="eyebrow">출처와 검증 범위</p>
+            <h2>화면에서 읽은 값과 발언이 달랐던 부분</h2>
+            <ul class="source-list">
+              <li><strong>원자료.</strong> sudoremove, 2026년 12월 2일, 29분 56초. 영문 제목은 <cite lang="en">Building a GPT-4.5-Level Base Model Alone: The 2026 State of Pre-training</cite>. 본문의 24개 화면에 원본 시각을 표기했다. <a>대담 전체 보기 ↗</a></li>
+              <li><strong>전사.</strong> 수동 자막이 없어 한국어 자동 자막(ko-orig)을 사용한 노트에 근거했다. Mirendil, Mercor, anpaure, RL, Inkling 등 고유명사는 화면 자료와 영상 설명을 따라 바로잡았다.</li>
+              <li><strong>수치.</strong> Mirendil의 인력·기간·비용은 자체 보고다. 평가와 시장 수치는 진행자의 정리 노트와 인용 장표에서 옮겼으며, Mirendil·OpenAI·Mercor·anpaure의 원문을 별도로 대조하지 않았다. 본문에서 ‘실측’은 해당 출처의 측정 방식을 뜻한다.</li>
+            </ul>
+            <div class="scroll" tabindex="0" role="region" aria-label="영상 발언과 화면 자료 대조표">
+              <table>
+                <caption>판독 주석 · 시각은 영상 재생 위치</caption>
+                <thead><tr><th scope="col">시각</th><th scope="col">발언 또는 장면 제목</th><th scope="col">기사에 반영한 근거</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">06:45</th><td>퍼플렉시티가 손실의 역처럼 느껴진다는 설명</td><td>토큰당 교차 엔트로피를 자연로그로 계산하면 그 값이 log PPL이며, 둘 다 낮을수록 좋다.</td></tr>
+                  <tr><th scope="row">11:31</th><td>Kimi K3의 손실 곡선으로 언급</td><td>화면의 출처는 Kimi <strong>K2</strong> 기술 보고서 Figure 3이다.</td></tr>
+                  <tr><th scope="row">13:47</th><td>GPT-5.5~5.6 Sol 부근에서 코딩 에이전트가 유용해졌다는 체감</td><td>도표의 ‘Useful coder’ 선은 GPT-5.3-Codex / 5.4 부근이다.</td></tr>
+                  <tr><th scope="row">16:31</th><td>Mercor와 anpaure가 오픈 모델을 측정했다는 설명</td><td>제시된 오픈 모델 비교는 anpaure 평가다.</td></tr>
+                  <tr><th scope="row">22:45</th><td>노트의 장면 제목은 사전학습 67% → 7%</td><td>옮겨 적은 표의 2024년 2분기 값은 <strong>63%</strong>. 기사에서는 시점이 명시된 표의 값을 사용했다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">anpaure의 모델 수도 화면에 따라 105개, 116개, 점 개수 기준 110개로 다르다. 집계 시점이나 포함 기준이 어떻게 달라졌는지는 대담에서 설명하지 않았다.</p>
+          </section>
+
+          <section class="section" id="implications">
+            <p class="eyebrow">시사점</p>
+            <h2>작은 연구팀의 첫 질문은 “무엇을 잘 예측해야 하는가”</h2>
+            <p>Mirendil 사례에서 옮겨 갈 만한 부분은 목표와 평가의 짝이다. 코드를 학습했고, 학습 뒤 공개된 저장소를 골랐으며, 같은 바이트를 얼마나 효율적으로 예측했는지 비교했다. 도메인에 맞는 베이스 모델을 검토하는 팀이라면 이 순서로 필요한 데이터와 예산을 가늠할 수 있다.</p>
+            <p>최종 목표가 여러 파일을 고쳐 테스트를 통과하는 코딩 에이전트라면 성공 기준도 달라진다. 저장소 BPB와 함께 과제 완료율을 재야 한다. 공개 베이스에 포스트트레이닝을 더할지, 사전학습부터 시작할지 판단하려면 두 접근을 같은 과제와 보상 조건에 놓아야 한다. 이는 대담의 수치를 소규모 연구팀의 선택에 적용한 해석이다.</p>
+            <p>‘GPT-4.5급’이라는 표현을 만났을 때 확인할 것은 세 가지다. 어떤 데이터에서 직접 잰 값인가. 비교 대상과 같은 눈금인가. 내 사용자가 성공이라고 부를 일까지 평가했는가. 이 사례에서는 일곱 저장소의 코드, 네 모델을 이용한 환산, 별도로 측정한 에이전트 코딩 성적이 각각의 답이다.</p>
+            <aside class="share" aria-labelledby="share-title">
+              <h3 id="share-title">공유용 요약</h3>
+              <p>Mirendil은 연구자 1명이 3.5개월 동안 코딩 베이스 모델을 학습했다고 보고했다. 외부 저장소 7곳의 평균은 0.222 BPB. ‘GPT-4.5급’은 이 코드 예측 성적을 다른 눈금으로 환산한 추정이며, 실제 에이전트 코딩 성적은 중위권이었다.</p>
+            </aside>
+          </section>
+        </div>
+      </div>
+    </article>
+    <footer class="end"><span>2026 프리트레이닝 현황 · 연구 리포트</span><a href="#top">처음으로 ↑</a></footer>
+  </main>
+</body>
+</html>
