@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <title>32GB 다음의 선택 — Mac Studio M5 Ultra, DGX Spark, RTX PRO 6000</title>
+  <style>
+    :root {
+      --paper: #fbfaf5;
+      --white: #fffef9;
+      --ink: #192923;
+      --muted: #52645c;
+      --pine: #163e36;
+      --leaf: #21634e;
+      --sage: #e7eee4;
+      --lime: #d7ef99;
+      --rule: #cbd3c7;
+      --ochre: #835024;
+      --serif: "Iowan Old Style", "AppleMyungjo", "Noto Serif CJK KR", "NanumMyeongjo", "Batang", serif;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 1.25rem/1.78 var(--sans); letter-spacing: -.025em;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    a { color: var(--leaf); text-decoration-thickness: .08em; text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid #b86b17; outline-offset: 4px; }
+    .skip { position: absolute; left: .75rem; top: -8rem; z-index: 2; background: white; padding: .5rem 1rem; }
+    .skip:focus { top: .75rem; }
+    .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    .mast { color: var(--white); background: var(--pine); padding: 1.5rem 0 clamp(3rem, 7vw, 6.5rem); }
+    .byline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid #6b877a; font-size: .94rem; color: #e1e9dc; }
+    .category { margin: clamp(2.8rem, 7vw, 6rem) 0 .7rem; font-weight: 750; color: var(--lime); }
+    h1, h2, blockquote { font-family: var(--serif); }
+    h1 { margin: 0; font-size: clamp(2.8rem, 7.5vw, 6.3rem); line-height: 1.13; letter-spacing: -.075em; }
+    .deck { max-width: 47rem; margin: 1.5rem 0 0; color: #edf2e9; font-size: clamp(1.24rem, 2.2vw, 1.65rem); line-height: 1.65; }
+    nav { border-bottom: 1px solid var(--rule); }
+    nav .wrap { display: flex; flex-wrap: wrap; column-gap: 1.7rem; padding-block: .8rem; }
+    nav a { padding: .25rem 0; font-size: 1rem; font-weight: 700; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .chapter { padding-block: clamp(2.8rem, 6vw, 5rem); border-bottom: 1px solid var(--rule); }
+    .kicker { margin: 0 0 .45rem; color: var(--leaf); font-size: .94rem; font-weight: 800; letter-spacing: .045em; }
+    h2 { max-width: 54rem; font-size: clamp(2rem, 4.1vw, 3.45rem); line-height: 1.27; letter-spacing: -.06em; margin: 0 0 1.45rem; }
+    h3 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); line-height: 1.4; margin: 2.8rem 0 .75rem; letter-spacing: -.045em; }
+    p, ul, dl { max-width: 49rem; margin: .8rem 0; }
+    ul { padding-left: 1.3em; }
+    li + li { margin-top: .5rem; }
+    .intro { font-size: clamp(1.3rem, 2.15vw, 1.6rem); line-height: 1.7; }
+    .findings, .pair { display: grid; gap: 1.25rem; margin-top: 1.7rem; }
+    .findings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .finding { padding: 1.25rem 0; border-top: 3px solid var(--leaf); }
+    .finding h3 { margin: 0; font-size: 1.12rem; }
+    .measure { display: block; font: 650 clamp(2.2rem, 4vw, 3.4rem)/1.3 var(--serif); color: var(--pine); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .measure small { font: 650 1rem var(--sans); }
+    .finding p { margin-bottom: 0; }
+    figure { margin: 1.8rem 0 0; min-width: 0; }
+    .pair figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: .35rem; background: var(--sage); }
+    figcaption, .note { color: var(--muted); font-size: 1.01rem; line-height: 1.65; }
+    figcaption { padding-top: .6rem; }
+    .ts { display: inline-block; font-family: ui-monospace, monospace; font-size: .88rem; color: var(--leaf); font-weight: 700; margin-right: .4em; }
+    .table-box { margin: 1.4rem 0; overflow-x: auto; border: 1px solid var(--rule); border-radius: .4rem; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 1.08rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; padding: 1rem; font-weight: 750; color: var(--pine); }
+    th, td { vertical-align: top; padding: .75rem 1rem; border-top: 1px solid var(--rule); }
+    thead th { background: var(--sage); color: var(--pine); }
+    tbody th { font-weight: 650; }
+    .num td { text-align: right; white-space: nowrap; }
+    .num thead th:not(:first-child) { text-align: right; }
+    .wide { min-width: 41rem; }
+    .callout { margin: 1.65rem 0; padding: 1.1rem 1.4rem; border-left: .25rem solid var(--leaf); background: var(--sage); }
+    .callout p { margin: 0; }
+    .caution { border-color: var(--ochre); background: #f5ecdc; }
+    blockquote { margin: 2rem 0; padding: clamp(1.4rem, 4vw, 3rem); background: var(--pine); color: var(--white); font-size: clamp(1.6rem, 3.4vw, 2.7rem); line-height: 1.5; letter-spacing: -.05em; }
+    blockquote p { margin: 0; }
+    blockquote cite { display: block; margin-top: .8rem; color: #d3e5cf; font: normal 1rem/1.5 var(--sans); letter-spacing: 0; }
+    .decision { max-width: none; }
+    .decision div { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.4fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+    dt { font-weight: 750; color: var(--pine); }
+    dd { margin: 0; }
+    .source { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+    footer { padding: 1.5rem 0 3rem; font-size: 1rem; }
+    @media (max-width: 46rem) {
+      .wrap { width: min(100% - 2.2rem, 68rem); }
+      .findings, .pair, .decision div { grid-template-columns: 1fr; }
+      .findings, .decision div { gap: .35rem; }
+      .pair { gap: 1.5rem; }
+      .finding { padding: 1rem 0; }
+      th, td { padding: .65rem .75rem; }
+      nav .wrap { column-gap: 1.1rem; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .wrap { width: 100%; }
+      .mast, blockquote { background: white; color: black; padding: 1rem 0; }
+      .mast *, blockquote cite { color: black; }
+      .category { margin-top: 1rem; }
+      h1 { font-size: 32pt; } h2 { font-size: 22pt; }
+      nav, .skip, footer { display: none; }
+      .chapter { padding: 1.2rem 0; }
+      .table-box { overflow: visible; }
+      table.wide { min-width: 0; }
+      table { font-size: 9pt; }
+      th, td { padding: .35rem; }
+      figure, tr, .finding { break-inside: avoid; }
+      h2, h3, caption { break-after: avoid; }
+    }
+  </style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mac Studio M5 Ultra vs DGX Spark">
+<meta property="og:description" content="Mac Studio M5 Ultra vs DGX Spark 영상 정보 채널 : sudoremove 게시일 : 2026 12 03 길이 : 27:52 링크 : https://www.youtube.com/watch?v=n2KwVqoj6qQ 영문 제목 : Which Local AI Machine Should You Buy? Mac Studio M5 Ultra vs. DGX Spark vs. RTX PRO 6000 형식 : 두 진행자">
+<meta property="og:url" content="https://hanminy.github.io/marktl-blog/marktl/s/9p4usd/">
+<meta property="og:image" content="https://hanminy.github.io/marktl-blog/marktl/s/9p4usd/assets/n2kwvqoj6qq-ts-00-00-11.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac Studio M5 Ultra vs DGX Spark">
+<meta name="twitter:description" content="Mac Studio M5 Ultra vs DGX Spark 영상 정보 채널 : sudoremove 게시일 : 2026 12 03 길이 : 27:52 링크 : https://www.youtube.com/watch?v=n2KwVqoj6qQ 영문 제목 : Which Local AI Machine Should You Buy? Mac Studio M5 Ultra vs. DGX Spark vs. RTX PRO 6000 형식 : 두 진행자">
+<meta name="twitter:image" content="https://hanminy.github.io/marktl-blog/marktl/s/9p4usd/assets/n2kwvqoj6qq-ts-00-00-11.jpg">
+<link rel="canonical" href="https://hanminy.github.io/marktl-blog/marktl/yt-mac-studio-m5-ultra-vs-dgx-spark-%EC%9A%94%EC%95%BD/">
+</head>
+<body>
+<a class="skip" href="#abstract">본문으로 건너뛰기</a>
+<main>
+<article aria-labelledby="title">
+  <header class="mast" id="top">
+    <div class="wrap">
+      <div class="byline"><span>로컬 AI 하드웨어 · 리서치 리포트</span><time datetime="2026-12-03">2026년 12월 3일</time></div>
+      <p class="category">Mac Studio M5 Ultra × DGX Spark × RTX PRO 6000</p>
+      <h1 id="title">32GB 다음의 선택</h1>
+      <p class="deck">혼자 GLM의 답을 읽을 때는 Mac이 빨랐다. 에이전트 여덟 개가 동시에 답을 받으면 Spark와의 격차가 줄었다. 그런데 정작 원하는 작업, 5초짜리 영상 생성에서는 책상 위의 RTX 5090이 두 후보를 앞섰다.</p>
+    </div>
+  </header>
+  <nav aria-label="기사 목차"><div class="wrap">
+    <a href="#abstract">핵심 결과</a><a href="#price">구매 조건</a><a href="#llm">LLM 추론</a><a href="#memory">메모리</a><a href="#video">영상 생성</a><a href="#decision">선택 기준</a><a href="#sources">자료 노트</a>
+  </div></nav>
+
+  <div class="wrap">
+    <section class="chapter" id="abstract">
+      <p class="kicker">초록</p>
+      <h2>더 큰 모델을 올리는 일과 더 빨리 끝내는 일</h2>
+      <p class="intro">sudoremove의 진행자가 바꾸고 싶은 것은 RTX 5090의 속도보다 32GB라는 한계였다. 320B 언어 모델을 4비트로 구동하거나, 짧게 잘라야 했던 영상을 한 번에 만들 수 있다면 새 장비는 어떤 일을 더 해 줄까?</p>
+      <p>영상 속 구매 노트는 이 질문을 세 가지 시간으로 나눠 읽을 때 선명해진다. 한 사람이 답을 읽는 속도, 여러 요청을 모두 처리하는 속도, 클립 하나가 완성되기까지의 시간이다.</p>
+      <div class="findings">
+        <div class="finding"><h3>LLM 한 세션 · Mac 80코어</h3><span class="measure">94 <small>tok/s</small></span><p>GLM-5.3-Flash 4비트, 짧은 입력 기준. Spark 2대는 37 tok/s. 더 저렴한 Mac 64코어는 64~71 tok/s.</p></div>
+        <div class="finding"><h3>동시 8건 · Spark 2대</h3><span class="measure">76~131 <small>tok/s</small></span><p>짧거나 캐시된 입력의 합계 처리량. Mac의 86~109 tok/s와 범위가 겹친다. 개별 사용자가 읽는 속도는 이보다 낮다.</p></div>
+        <div class="finding"><h3>H3 5초 클립 · 기존 RTX 5090</h3><span class="measure">35~52 <small>초</small></span><p>768p 증류 설정에서 Mac은 142초, Spark 2대는 292초. 이 작업의 대기 시간을 줄이려면 96GB 카드가 더 직접적인 후보다.</p></div>
+      </div>
+      <p class="note">수치는 영상 화면의 구매 노트에 인용된 값이다. 여러 테스터와 실행 환경이 섞여 있으며, 진행자가 세 장비를 직접 측정한 결과는 아니다.</p>
+    </section>
+
+    <section class="chapter" id="price">
+      <p class="kicker">구매 조건</p>
+      <h2>1,629만 원의 Mac과 94 tok/s의 Mac은 구성이 다르다</h2>
+      <p>출발점은 약 1년 전 500만 원에 구입했다는 RTX 5090이다. 진행자는 32GB로 운용할 만한 4비트 LLM의 상한을 약 50B로 봤다. 비교 대상으로 삼은 GLM-5.3-Flash는 320B MoE 모델로, 구매 노트가 잡은 4비트 구동 메모리는 약 180~200GB다.</p>
+      <div class="table-box" role="region" aria-label="구성별 구매 가격" tabindex="0">
+        <table class="wide">
+          <caption>한국 판매가 · 구매 노트의 2026년 11월 30일 기록</caption>
+          <thead><tr><th scope="col">구성</th><th scope="col">가격</th><th scope="col">가격에 포함된 조건</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac Studio M5 Ultra 256GB</th><td>1,629만 원</td><td>64코어 GPU. 80코어는 1,850만 원. 화면상 출고 11~12주</td></tr>
+            <tr><th scope="row">DGX Spark 계열 128GB × 2</th><td>1,916만 원</td><td>ASUS Ascent GX10 두 대와 연결 케이블. 화면상 당일 출고</td></tr>
+            <tr><th scope="row">RTX PRO 6000 96GB × 1</th><td>3,147만 원</td><td>시스템 RAM 64GB 완본체. 카드 두 장 구성은 7,100만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-00-11.jpg" alt="기존 RTX 5090의 32GB 한계와 비교할 언어·영상 모델을 소개한 구매 노트"><figcaption><span class="ts">00:11</span> 기준 장비는 이미 보유한 5090. 새 장비의 가치는 여기에 추가되는 작업으로 따져야 한다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-02-55.jpg" alt="Mac Studio, GX10 두 대, RTX PRO 6000 완본체의 국내 가격 비교" loading="lazy"><figcaption><span class="ts">02:55</span> 256GB Mac 기본 비교가는 1,629만 원. 같은 용량의 이전 세대는 899만 원이었다.</figcaption></figure>
+      </div>
+      <blockquote><p>“LLM은 Mac Studio 256GB. 영상을 지금보다 좋게 만드는 건 96GB 카드뿐.”</p><cite>영상 03:57에 제시된 구매 노트의 결론</cite></blockquote>
+      <p>여기서 ‘좋게’의 의미가 중요하다. 카드가 바꾸는 것은 생성 시간과 한 번에 처리할 수 있는 길이다. 같은 모델과 설정에서 메모리 용량만 늘린다고 화질이 올라간다는 뜻으로 읽기는 어렵다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-03-57.jpg" alt="LLM용 Mac과 영상용 96GB 카드를 구분한 구매 노트의 결론" loading="lazy"><figcaption><span class="ts">03:57</span> Mac이나 Spark를 사더라도 현재의 H3·LTX 작업에서는 5090을 계속 주력으로 쓴다는 전제.</figcaption></figure>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-04-45.jpg" alt="Mac 256GB와 GX10 두 대의 가격, 출고, 추론 및 영상 성능표" loading="lazy"><figcaption><span class="ts">04:45</span> Mac 64코어와 80코어의 가격과 처리량을 각각 짝지어야 한다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-05-02.jpg" alt="영상 우선 후보인 RTX PRO 6000 한 장 및 두 장 구성" loading="lazy"><figcaption><span class="ts">05:02</span> 96GB 한 장은 영상에서 유리하지만 GLM을 올릴 때는 정밀도 선택이 달라진다.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="llm">
+      <p class="kicker">근거 1 · 언어 모델</p>
+      <h2>첫 단어를 기다리는 시간, 다음 단어를 읽는 속도</h2>
+      <p>새 문서 128K 토큰을 통째로 넣는 사람과 짧은 질문을 연달아 던지는 사람은 서로 다른 병목을 만난다. <strong>첫 토큰까지의 시간(TTFT)</strong>에는 입력을 처음 처리하는 프리필이 포함된다. 답이 시작된 뒤에는 토큰을 차례로 생성하는 <strong>디코드 속도(tok/s)</strong>가 읽는 리듬을 정한다. 일반적으로 프리필은 연산 성능, 단일 요청 디코드는 메모리 대역폭의 영향을 크게 받는다.</p>
+      <div class="table-box" role="region" aria-label="GLM 단일 요청 성능" tabindex="0">
+        <table class="wide num">
+          <caption>GLM-5.3-Flash · 생성 속도와 긴 새 입력의 첫 응답</caption>
+          <thead><tr><th scope="col">장비와 가중치 형식</th><th scope="col">생성 속도</th><th scope="col">약 128K 입력 TTFT</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PRO 6000 × 2 · 4비트, 추측 디코딩</th><td>165 tok/s</td><td>30초</td></tr>
+            <tr><th scope="row">PRO 6000 × 1 · 2비트</th><td>96 tok/s</td><td>49초</td></tr>
+            <tr><th scope="row">Mac 256GB · 80코어, MLX 4비트</th><td>94 tok/s</td><td>66초</td></tr>
+            <tr><th scope="row">Mac 256GB · 64코어, MLX 4비트</th><td>64~71 tok/s</td><td>약 70초¹</td></tr>
+            <tr><th scope="row">PRO 6000 × 1 + RAM 253GB · 4비트급</th><td>49 tok/s</td><td>자료 없음</td></tr>
+            <tr><th scope="row">Spark × 2 · EXL3 4bpw</th><td>37 tok/s</td><td>75초</td></tr>
+            <tr><th scope="row">Spark × 1 · 2비트</th><td>21~30 tok/s</td><td>약 150초¹</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">¹ 구매 노트의 계산값. PRO 6000 한 장의 3비트급 생성 속도는 81 tok/s. 서로 다른 비트 수에서 얻은 처리량에는 출력 품질 차이가 반영되지 않는다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-06-30.jpg" alt="GLM 단일 요청의 디코드 속도와 긴 입력의 첫 응답 시간 비교" loading="lazy"><figcaption><span class="ts">06:30</span> Mac 80코어는 Spark 두 대보다 짧은 입력의 답을 약 2.5배 빠르게 생성하지만, 긴 입력을 처음 읽을 때의 차이는 9초다.</figcaption></figure>
+
+      <h3>같은 Mac에서 엔진을 바꿔 보면</h3>
+      <p>구매 노트가 Tom’s Hardware의 11월 10일 비교로 소개한 표는 같은 테스터의 결과를 나란히 놓는다. 131K 입력에서 Mac의 첫 응답은 MLX로 66초, llama.cpp로 239초였다. 두 값 사이에 Spark의 75초가 들어온다.</p>
+      <div class="table-box" role="region" aria-label="입력 길이별 추론 엔진 비교" tabindex="0">
+        <table class="wide num">
+          <caption>각 칸은 첫 토큰까지의 시간(초) / 이후 디코드 속도(tok/s)</caption>
+          <thead><tr><th scope="col">입력 깊이</th><th scope="col">Mac 80코어<br>MLX 4비트</th><th scope="col">Spark × 2<br>EXL3 4bpw</th><th scope="col">Mac 80코어<br>llama.cpp Q4</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>1.1 / 94</td><td>1.3 / 37</td><td>3.3 / 46</td></tr>
+            <tr><th scope="row">32K</th><td>17 / 96</td><td>20 / 38</td><td>61 / 44</td></tr>
+            <tr><th scope="row">131K</th><td>66 / 97</td><td>75 / 38</td><td>239 / 37</td></tr>
+            <tr><th scope="row">262K</th><td>137 / 90</td><td>154 / 63</td><td>485 / 35</td></tr>
+            <tr><th scope="row">524K</th><td>295 / 79</td><td>327 / 42</td><td>미실행</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Spark의 262K 디코드만 63 tok/s로 뛰는 이유는 화면에 설명되지 않는다. 다른 테스터인 Elite Test Engineering의 디코드 범위는 Mac 48~57, Spark 27~31 tok/s였다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-07-40.jpg" alt="입력 깊이 0에서 524K까지 MLX, EXL3, llama.cpp의 첫 토큰 시간과 디코드를 기록한 표" loading="lazy"><figcaption><span class="ts">07:40</span> 엔진 선택 하나로도 같은 하드웨어의 순위가 바뀐다.</figcaption></figure>
+
+      <h3>DeepSeek를 네 대에 나누면 결과가 뒤집힌다</h3>
+      <p>Seapy(@seapy)의 비교에서는 512GB Mac 한 대와 128GB GX10 네 대에 <strong>DeepSeek V4.1 Flash 원본 가중치</strong>를 올렸다. Mac은 mlx-serve, GX10은 vLLM 기반 spark-ds41f 분산 구성을 사용했다. 미국 가격은 8TB 저장장치를 포함한 Mac이 25,799달러, GX10 네 대가 24,000달러였다.</p>
+      <div class="table-box" role="region" aria-label="DeepSeek 원본 가중치 처리량" tabindex="0">
+        <table class="wide num">
+          <caption>DeepSeek V4.1 Flash · 처리량(tok/s), 동시 요청은 합계</caption>
+          <thead><tr><th scope="col">작업</th><th scope="col">Mac 512GB × 1</th><th scope="col">GX10 × 4</th><th scope="col">GX10 배율</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">텍스트 · 1건</th><td>52.6</td><td>73.4</td><td>1.4배</td></tr>
+            <tr><th scope="row">코드 · 1건</th><td>83.7</td><td>122</td><td>1.5배</td></tr>
+            <tr><th scope="row">텍스트 · 동시 16건</th><td>137</td><td>330</td><td>2.4배</td></tr>
+            <tr><th scope="row">코드 · 동시 16건</th><td>148</td><td>847</td><td>5.7배</td></tr>
+            <tr><th scope="row">프리필 · 128K</th><td>3,325</td><td>7,522</td><td>2.3배</td></tr>
+            <tr><th scope="row">프리필 · 980K</th><td>1,787</td><td>5,505</td><td>3.1배</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-09-30.jpg" alt="Seapy가 설명한 512GB Mac과 GX10 네 대의 DeepSeek 실행 환경" loading="lazy"><figcaption><span class="ts">09:30</span> Seapy는 Spark용 실행 레시피의 개선 속도와 Mac 한 대로 개발·서빙을 겸하는 편의성을 각각 장점으로 들었다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-09-58.jpg" alt="DeepSeek 원본 모델의 단일 요청, 동시 요청 및 프리필 처리량 표" loading="lazy"><figcaption><span class="ts">09:58</span> 가장 큰 차이는 코드 요청 16건에서 나왔다. 847 tok/s는 서버 전체 처리량이다.</figcaption></figure>
+      </div>
+      <aside class="callout"><p><strong>두 실험이 말해 주는 범위.</strong> GLM 비교에서 DeepSeek 비교로 넘어갈 때 모델, 정밀도, Mac 용량, Spark 대수, 엔진이 모두 바뀌었다. 네 대의 연산·메모리 대역폭과 서빙 최적화는 가능한 설명이지만, 어느 요인이 역전을 만들었는지는 분리할 수 없다.</p></aside>
+
+      <h3>양자화와 배치가 바꾸는 것</h3>
+      <p>GLM에 한정하면 Spark 네 대의 NVFP4·vLLM 구성도 단일 요청에서 45~56 tok/s였다. Mac 64코어의 64~71 tok/s에 못 미친다. 반면 PRO 6000 두 장의 NVFP4 구성은 추측 디코딩을 켰을 때 165 tok/s, 껐을 때 90 tok/s였다.</p>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-11-06.jpg" alt="GLM의 장비별 가중치 형식과 실행 엔진 비교" loading="lazy"><figcaption><span class="ts">11:06</span> Spark 두 대의 TensorFold·EXL3 결과는 37 tok/s. 제작자 수치는 구매 노트 안에서도 60과 62로 다르게 적혔다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-11-24.jpg" alt="양자화 비트 수에 따른 토큰 일치율과 256GB에서 실행 가능한 모델 비교" loading="lazy"><figcaption><span class="ts">11:24</span> 원본과 같은 토큰을 고른 비율은 6비트 95%, 4비트 92%, 3비트 82~86%, 2비트 78%. 이를 과제 정답률로 환산할 근거는 제시되지 않았다.</figcaption></figure>
+      </div>
+      <p>모델을 바꾸는 방법도 있다. 화면의 종합 지수는 GLM과 Qwen3.8-Flash-Next가 28, MiniMax M3.1 Flash가 29였다. 반면 1M 입력을 읽는 시간은 Qwen 8비트가 5.3분, GLM이 13분이었다. 지수 32인 DeepSeek V4.1 Flash는 구매 노트 기준 256GB에서 2비트로 제한됐다.</p>
+      <p>에이전트 여러 개가 서버 하나에 요청을 보내면 비교 단위는 합계 처리량으로 바뀐다. GLM의 짧거나 캐시된 입력 8건에서 Mac은 86~109, Spark 두 대는 76~131, PRO 6000 두 장은 304~760 tok/s를 기록했다. 가중치는 공유하고 요청별 KV 캐시는 따로 유지한다. vLLM의 PagedAttention은 이 캐시를 페이지 단위로 관리한다. 새 입력이 길면 프리필 부담은 여전히 남는다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-14-50.jpg" alt="동시 여덟 요청에서 장비별 합계 처리량을 비교한 화면" loading="lazy"><figcaption><span class="ts">14:50</span> 연구실 공용 서버라면 합계 처리량과 함께 각 요청의 첫 응답 대기도 살펴야 한다.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="memory">
+      <p class="kicker">근거 2 · 메모리 예산</p>
+      <h2>256GB에서 가중치를 빼면 무엇이 남을까</h2>
+      <p>긴 문서를 읽거나 여러 세션을 유지할 때 필요한 공간은 가중치를 올린 다음에 결정된다. Mac의 256GB와 Spark 두 대의 합계 256GB는 이 단계에서 다르게 작동한다. Mac에는 GPU 사용 상한이 있고, Spark에서는 각 노드에 할당한 가중치와 캐시가 그 노드의 메모리에 들어가야 한다.</p>
+      <div class="table-box" role="region" aria-label="가중치 적재 후 장비별 남는 메모리" tabindex="0">
+        <table class="wide">
+          <caption>GLM 적재 시 메모리 예산 · 화면에 표시된 GiB 기준</caption>
+          <thead><tr><th scope="col">장비</th><th scope="col">실행에 쓸 수 있는 용량</th><th scope="col">가중치</th><th scope="col">컨텍스트·캐시 여유</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac 256GB</th><td>220~240GiB<br>GPU 상한 조정 후</td><td>4비트 170~177GiB</td><td>43~70GiB</td></tr>
+            <tr><th scope="row">Spark × 2</th><td>노드당 95~105GiB</td><td>4비트 합계 164~166GiB</td><td>노드당 KV 12.5GiB + 캐시 3.6GiB</td></tr>
+            <tr><th scope="row">PRO 6000 × 2</th><td>카드당 약 94GiB</td><td>4비트 합계 166~179GiB</td><td>카드당 5.5~7GiB</td></tr>
+            <tr><th scope="row">PRO 6000 × 1</th><td>약 94GiB</td><td>2비트 67.5GiB + 시스템 RAM 6GiB</td><td>19GiB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-17-08.jpg" alt="OS와 GPU 상한, 모델 가중치, KV 캐시를 구분한 장비별 메모리 표" loading="lazy"><figcaption><span class="ts">17:08</span> 구매 노트에서 Mac의 기본 GPU 상한은 약 75%(192GiB). 표의 220~240GiB는 이 상한을 올린 조건이다.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="video">
+      <p class="kicker">근거 3 · 영상 생성</p>
+      <h2>영상이 목적이라면, 기준점은 이미 가진 5090이다</h2>
+      <p class="intro">진행자가 기다릴 수 있다고 한 것은 렌더링 시간이었다. 포기하고 싶지 않은 것은 원본 모델의 빛과 움직임, 그리고 원하는 길이의 클립이었다. 이 기준에서는 5초짜리 속도표만으로 구매 결정을 내리기 어렵다.</p>
+      <div class="table-box" role="region" aria-label="5초 클립 생성 시간" tabindex="0">
+        <table class="wide num">
+          <caption>완성까지 걸린 시간 · 열마다 모델과 해상도가 다름</caption>
+          <thead><tr><th scope="col">장비</th><th scope="col">H3 · 768p, 5초<br>증류 4~8스텝</th><th scope="col">LTX-2.5 · 1280×704, 5초</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RTX 5090</th><td>35~52초</td><td>29초</td></tr>
+            <tr><th scope="row">Mac 256GB</th><td>142초</td><td>80코어·최적화 팩 30초<br>64코어·기본 ComfyUI 92초</td></tr>
+            <tr><th scope="row">Spark × 2</th><td>292초</td><td>74~80초</td></tr>
+            <tr><th scope="row">PRO 6000 × 1</th><td>33~37초</td><td>17초</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>H3 원본 BF16 50스텝도 5090에서 블록 오프로드를 쓰면 5초 클립을 약 15분에 완성했다. 구매 노트의 PRO 6000 두 장은 285초, DGX Station은 117~126초였다. Spark 두 대의 1,650초 기록은 FP8 조건이다. <strong>실행 가능 여부와 완성 시간, 사용 정밀도</strong>를 함께 봐야 하는 대목이다.</p>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-18-06.jpg" alt="MiniMax H3의 증류 및 원본 설정별 장비 생성 시간" loading="lazy"><figcaption><span class="ts">18:06</span> 긴 클립 자료에는 5090의 15초 영상 518초, Mac의 8초 영상 364~709초, Spark의 720p 20스텝 23분이 섞여 있다. 동일한 10초 작업의 순위로 읽을 수 없다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-18-18.jpg" alt="H3에서 메모리 용량이 바꾸는 클립 길이와 실행 조건" loading="lazy"><figcaption><span class="ts">18:18</span> 구매 노트가 제시한 96GB의 이점은 H3 10~15초 클립을 패치 없이 한 번에 처리하는 여유다.</figcaption></figure>
+      </div>
+      <aside class="callout caution"><p><strong>공개 작업의 라이선스 조건.</strong> 영상 화면에는 H3 공개 가중치 라이선스의 적용 지역에서 대한민국이 제외된다고 적혀 있다. LTX-2.5는 한국에서 공개용으로 쓸 수 있는 후보로 소개됐다. 두 설명 모두 원문 대조 전의 기록이므로, 실제 배포 판단에는 사용할 가중치 버전의 라이선스 확인이 필요하다.</p></aside>
+
+      <h3>LTX의 29초와 30초 사이</h3>
+      <p>LTX-2.5에서는 최적화 팩을 쓴 80코어 Mac이 30초로 5090의 29초에 근접했다. 기본 ComfyUI를 쓴 64코어 Mac은 92초였다. 두 Mac의 GPU 코어 수와 소프트웨어가 동시에 달라서, 약 세 배의 시간 차이 중 어느 만큼이 코어 수의 효과인지는 알 수 없다. Spark 한 대는 96~102초였다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-19-46.jpg" alt="LTX-2.5의 5초 영상 생성 시간을 GPU와 최적화 구성별로 비교한 화면" loading="lazy"><figcaption><span class="ts">19:46</span> 예상 대기 시간을 잡으려면 모델명과 함께 실제로 쓸 실행 환경까지 맞춰야 한다.</figcaption></figure>
+
+      <h3>화질을 판단하려면 무엇을 줄였는지부터</h3>
+      <p>H3 블라인드 투표의 기준은 <strong>28스텝 원본</strong>이었다. 총 59,064표에서 원본과의 선호가 같아지는 지점은 50%다. 커뮤니티 6스텝 LoRA는 54~55%, LightX2V 8스텝은 51%, FastH3 8스텝 V2는 47%였다. FastH3 v1 4스텝은 38%, 기본 4스텝 Turbo LoRA는 37%, 3스텝은 30%로 내려갔다. 이 투표가 비교한 변수는 스텝 축소 방식이다.</p>
+      <p>LTX-2.5의 양자화 실험은 별도의 척도를 쓴다. LPIPS가 낮을수록 기준 영상과 지각적으로 가깝다. 같은 BF16을 다시 실행했을 때의 차이 0.265를 기준으로 Q8은 0.242, 공식 INT8은 0.265, Q6은 0.274였다. Q4는 0.352, FP8은 0.366, Q2는 0.567로 차이가 커졌다. 이 수치는 시청자 선호율과 직접 비교할 수 없다.</p>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-20-10.jpg" alt="H3 스텝 축소 방식별 블라인드 선호율과 LTX 양자화별 LPIPS 수치" loading="lazy"><figcaption><span class="ts">20:10</span> 왼쪽은 사람이 선택한 비율, 오른쪽은 기준 영상과의 거리다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-20-50.jpg" alt="H3 33B 원본과 세 경량 모델에서 초록 연기와 얼굴 조명이 달라지는 예시" loading="lazy"><figcaption><span class="ts">20:50</span> 모두 50스텝인 원본·HyperFlow H3 Flash·H3-Tiny 비교. 진행자가 짚은 차이는 얼굴에 비친 불빛의 색이 장면 안에서 유지되는지였다.</figcaption></figure>
+      </div>
+      <div class="table-box" role="region" aria-label="H3 메모리 절감 기법과 영향" tabindex="0">
+        <table class="wide">
+          <caption>구매 전에 5090에서 바꿀 수 있는 설정 · 구매 노트의 H3 사례</caption>
+          <thead><tr><th scope="col">기법</th><th scope="col">얻는 것</th><th scope="col">화면에 기록된 대가 또는 한계</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pruned 파일</th><td>66GB → 40GB</td><td>보고된 오차 1.45 × 10<sup>−5</sup>. 화면은 사실상 무손실로 평가</td></tr>
+            <tr><th scope="row">Trim·Tiny</th><td>50개 블록 중 8개 제거</td><td>복잡한 장면의 세부 묘사가 줄 수 있음</td></tr>
+            <tr><th scope="row">텍스트 인코더 양자화</th><td>51.5GB → 27GB → 15.7GB</td><td>프롬프트 해석이 달라질 수 있음</td></tr>
+            <tr><th scope="row">가중치 스트리밍·블록 스왑</th><td>시스템 RAM으로 VRAM 일부 대체</td><td>출력을 유지하며 시간이 늘어남. Mac·Spark의 통합 메모리에서는 같은 이득이 없음</td></tr>
+            <tr><th scope="row">청크 어텐션</th><td>5090에서 H3 15초 클립 완료</td><td>화면 설명상 같은 결과를 유지하며 메모리 부족 해소</td></tr>
+            <tr><th scope="row">경량 디코더</th><td>H3 디코드 104초 → 1초</td><td>머리카락·천·배경의 질감이 흐려짐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-20-57.jpg" alt="메모리 절감 기법별 용량 이득, 실행 시간과 화질 변화 표" loading="lazy"><figcaption><span class="ts">20:57</span> 104초에서 1초로 줄어든 구간은 마지막 디코드 단계다. 클립 전체의 생성 시간과 구별해야 한다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-21-12.jpg" alt="H3, Wan 2.2, MAGI-2 Preview의 양자화·증류 품질 근거를 비교한 화면" loading="lazy"><figcaption><span class="ts">21:12</span> Wan 2.2의 4스텝 LoRA 사례에서는 품질 판정이 유지됐지만 움직임은 0.88에서 0.44px/프레임으로 줄었다.</figcaption></figure>
+      </div>
+      <p>화면에 인용된 별도 H3 블라인드 비교에서는 BF16과 4비트 NVFP4를 가려내지 못했다. MAGI-2 Preview의 품질 근거는 제시되지 않았다. 진행자는 Wan 3와 Seedance의 가중치가 공개되지 않은 점도 짚었다. 미래 모델에 대비해 장비를 산다면, 그 모델이 공개되고 해당 장비에서 실행될 것이라는 가정까지 가격에 포함하는 셈이다.</p>
+    </section>
+
+    <section class="chapter" id="decision">
+      <p class="kicker">시사점 · 구매와 운영</p>
+      <h2>새 장비에 맡길 작업 하나를 고른다면</h2>
+      <dl class="decision">
+        <div><dt>개인용 GLM·개발 머신</dt><dd>256GB Mac은 비교 구성 중 가장 낮은 가격에 GLM 4비트를 올리고, MLX 단일 세션 응답도 빠르다. 64코어 구성의 기대치는 64~71 tok/s다. 개발과 로컬 추론을 한 대에서 해결하려는 경우에 잘 맞는다.</dd></div>
+        <div><dt>공용 LLM·CUDA 실험</dt><dd>GX10 두 대는 동시 요청에서 Mac과 처리량 범위가 겹치며, 네 대로 확장할 여지가 있다. MAGI-2 Preview, PAN 2, Kandinsky 6 Pro, Cosmos 3 Super는 화면 기준 Mac 실행 경로가 없었다. Spark는 Arm 기반이어서 일부 휠과 컨테이너 이미지를 직접 빌드해야 한다.</dd></div>
+        <div><dt>긴 영상·LoRA 학습</dt><dd>96GB PRO 6000은 긴 클립과 80GB급 학습 설정을 실행하는 후보다. Spark도 영상 LoRA를 수행했지만 같은 실험의 스텝당 시간은 21.3초로 5090의 6.6초보다 약 3.2배 길었다. 현재 작업이 32GB에 들어간다면 기존 장비의 경쟁력이 크다.</dd></div>
+      </dl>
+      <h3>확장 비용은 두 번째 구매에서 드러난다</h3>
+      <p>영상의 네 대 구성은 GX10 두 대를 더 사는 데 약 1,900만 원, 200GbE 스위치에 265만 원을 잡았다. 당시 확인한 국내 스위치 두 모델은 품절이었고 작은 모델에서는 네 대가 오히려 느린 사례도 있었다. Mac은 구입한 장비의 내장 메모리를 늘릴 수 없지만, Mac을 추가해 Thunderbolt 5 RDMA로 연결하는 방식은 있다. 네 대에서 2.6~3.0배라는 값은 Apple 자체 수치다.</p>
+      <p>기다릴지에 대한 판단에는 가격 불안이 섞였다. 영상에 표시된 한국 가격은 M3 Ultra에서 M5 Ultra로 오며 256GB가 899만 원에서 1,629만 원, 512GB가 1,484만 원에서 3,805만 원으로 올랐다. 메모리 대역폭은 819GB/s에서 1.2TB/s로 늘었다. 과거 가격은 화면 기록이지만, 향후 6~12개월 동안 기다릴 만한 장비가 없다는 주장은 진행자의 전망이다. M7 Ultra와 RTX 6090에 관한 언급도 미확정이다.</p>
+      <figure><img src="assets/n2kwvqoj6qq-ts-00-22-53.jpg" alt="Mac Studio 두 세대의 256GB·512GB 국내 가격 및 메모리 대역폭 변화" loading="lazy"><figcaption><span class="ts">22:53</span> 512GB의 가격 상승폭이 특히 컸다. 지난 세대의 가격 곡선만으로 다음 구매 시점의 가격을 예측할 수는 없다.</figcaption></figure>
+      <div class="pair">
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-24-04.jpg" alt="GLM, CUDA 영상 모델, LoRA, 확장과 관리 부담을 종합한 최종 비교표" loading="lazy"><figcaption><span class="ts">24:04</span> 진행자는 다음 주에 두 후보 중 하나를 살 예정이며 Mac에 마음이 기운다고 말했다. 실제 구매 결과는 영상에 없다.</figcaption></figure>
+        <figure><img src="assets/n2kwvqoj6qq-ts-00-24-10.jpg" alt="다중 노드 확장 비용, CUDA 호환성, 영상 파인튜닝 시간을 정리한 화면" loading="lazy"><figcaption><span class="ts">24:10</span> 노드 추가, 소프트웨어 호환성, 스텝당 학습 시간은 각각 별도로 확인할 운영 조건이다.</figcaption></figure>
+      </div>
+      <h3>구독 대신 장비를 살 이유</h3>
+      <p>진행자들은 월 200달러 구독의 사용 가치를 공식 API 비용의 30~40배로 어림했다. 사용량과 과금 내역을 대조한 손익 계산은 제시하지 않았다. 이 대담에서 로컬 장비를 지지하는 근거는 민감한 데이터를 내부에서 처리하고, 모델 선택권을 갖고, 외부 서비스의 가격이나 접근 조건이 달라져도 작업을 이어가려는 데 있었다. 전력·소음·발열·중고가는 비교에서 빠졌다.</p>
+    </section>
+
+    <section class="chapter" id="sources">
+      <p class="kicker">자료 노트</p>
+      <h2>수치의 출처와 해석의 경계</h2>
+      <p><strong>원자료.</strong> sudoremove의 27분 52초 대담 영상. 2026년 12월 3일 게시. 두 진행자 중 구매를 검토하는 진행자가 에이전트로 조사한 웹 구매 노트를 띄워 설명한다. 영문 제목은 <span lang="en">Which Local AI Machine Should You Buy? Mac Studio M5 Ultra vs. DGX Spark vs. RTX PRO 6000</span>이다. <a>YouTube에서 원본 영상 보기</a></p>
+      <p><strong>전사와 검증 범위.</strong> 원 노트는 수동 자막이 없어 한국어 자동 자막(ko-orig)을 사용하고, 44BITS·MAGI·양자화 등의 오인식을 화면과 영상 설명으로 보정했다. 가격과 벤치마크는 화면에 제시된 2차 자료다. Tom’s Hardware, Elite Test Engineering, Seapy의 원문 및 라이선스는 별도로 대조하지 않았다.</p>
+      <div class="table-box" role="region" aria-label="발언과 화면 자료의 차이" tabindex="0">
+        <table class="wide">
+          <caption>발언과 화면이 어긋나는 다섯 지점</caption>
+          <thead><tr><th scope="col">시점</th><th scope="col">대담 중 표현</th><th scope="col">화면에서 확인되는 조건</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">02:55</th><td>512GB Mac 약 3,500만 원</td><td>22:53 가격표에는 3,805만 원</td></tr>
+            <tr><th scope="row">17:30</th><td>5090으로 H3 원본 구동 불가</td><td>블록 오프로드 사용 시 약 15분에 5초 클립 생성</td></tr>
+            <tr><th scope="row">23:45</th><td>Mac 구매 후 확장 불가</td><td>내장 메모리는 고정. 별도 Mac을 연결하는 방식은 가능</td></tr>
+            <tr><th scope="row">23:55</th><td>Spark 여덟 대도 가능할 듯</td><td>소개된 NVIDIA 도구는 네 대까지. 이어진 대화에서 정정</td></tr>
+            <tr><th scope="row">24:15</th><td>Mac 배송 한두 달</td><td>구매 노트의 출고 표기는 11~12주</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>대담 후반부.</strong> 25:10~27:40에는 두 진행자가 Hermes나 OpenCode 대신 Claude와 Codex로 각자 필요한 에이전트 실행 환경을 만들었다고 설명한다. Claude Code의 헤드리스 실행(<code>claude -p</code>)도 언급됐다. 진행자는 장비를 받은 뒤 직접 사용한 결과를 다루겠다고 예고했다.</p>
+      <div class="source">
+        <h3>구매 전에 남길 한 줄</h3>
+        <p class="intro">“내 장비에서 지금 끝내지 못하는 작업은 무엇인가?”</p>
+        <p>답이 긴 문서라면 모델·정밀도·입력 길이를 적고 첫 토큰까지의 시간을 재면 된다. 공용 서버라면 실제 동시 요청 수에서 합계 처리량과 개별 대기를 함께 기록하면 된다. 영상이라면 원하는 해상도·길이·스텝으로 클립 한 편을 끝까지 만들어 보자. 이 대담에서 가장 설득력 있는 구매 기준은 그 한 편, 혹은 그 한 세션에서 드러난 한계다.</p>
+      </div>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="wrap"><a href="#top">기사 처음으로 ↑</a></footer>
+</body>
+</html>
