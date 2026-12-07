@@ -1,25 +1,290 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EP 126. RSA가 뚫린다면? 암호 파훼 루머, 퍼플렉시티와 프론티어 속도 조절</title>
+<title>RSA가 뚫린다면? 암호 파훼 루머가 드러낸 '계산적 안전성'과 프론티어 속도 조절 논쟁 | EP 126 리서치 리포트</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style>
-      body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #202124; background: #faf7f2; }
-      main { max-width: 900px; margin: 0 auto; padding: 56px 36px 80px; box-sizing: border-box; }
-      article { background: #fffdf8; border: 1px solid #e6ddcf; padding: 44px; }
-      h1 { font-size: 44px; line-height: 1.05; margin-top: 0; }
-      h2 { margin-top: 42px; border-top: 1px solid #dfd5c8; padding-top: 24px; }
-      p, li { font-size: 18px; line-height: 1.75; }
-      a { color: #8b3a2b; }
-      pre { overflow: auto; padding: 18px; background: #25211d; color: #f7efe4; border-radius: 6px; }
-      table { width: 100%; border-collapse: collapse; margin: 22px 0; background: #fff; }
-      th, td { border-bottom: 1px solid #e6ddcf; padding: 10px 12px; }
-      img { max-width: 100%; height: auto; display: block; margin: 24px auto; }
-      .frontmatter { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f1eadf; padding: 14px; color: #5f574f; }
-      .callout { border: 1px solid #d8b98c; background: #fff6e5; padding: 16px 18px; margin: 24px 0; }
-      .callout-title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
-    </style>
+:root{
+  --paper:#f7f4ee;
+  --paper-2:#efeae0;
+  --card:#ffffff;
+  --ink:#1c1a17;
+  --ink-2:#4a453d;
+  --ink-3:#7a7368;
+  --rule:#ddd5c7;
+  --accent:#b3361f;
+  --accent-soft:#f6e3dc;
+  --indigo:#273b6e;
+  --indigo-soft:#e3e8f4;
+  --gold:#a77a12;
+  --gold-soft:#f7edd2;
+  --green:#2f6b4a;
+  --green-soft:#e1efe6;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --mono:"SFMono-Regular","JetBrains Mono","D2Coding",Consolas,"Liberation Mono",monospace;
+  --measure:44rem;
+  --wide:70rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15140f;--paper-2:#1d1b16;--card:#22201a;
+    --ink:#ece6da;--ink-2:#c6beaf;--ink-3:#958c7d;--rule:#3a362d;
+    --accent:#e7765c;--accent-soft:#3a221b;
+    --indigo:#9fb2e6;--indigo-soft:#1f2639;
+    --gold:#e0b44a;--gold-soft:#332a14;
+    --green:#7cc39b;--green-soft:#17291f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.85;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--indigo);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+img{max-width:100%;height:auto;display:block}
+code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;padding:.05em .38em;white-space:nowrap}
+strong{font-weight:700;color:var(--ink)}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.measure{max-width:var(--measure);margin-left:auto;margin-right:auto}
+
+/* ---------- Masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.masthead .wrap{display:flex;justify-content:space-between;gap:1rem;padding-top:.9rem;padding-bottom:.9rem;flex-wrap:wrap}
+.masthead b{color:var(--ink);letter-spacing:.14em}
+
+/* ---------- Hero ---------- */
+.hero{padding:4.5rem 0 2.5rem}
+.kicker{display:inline-flex;gap:.6rem;align-items:center;font-size:.82rem;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.kicker::before{content:"";width:2.2rem;height:2px;background:var(--accent)}
+.hero h1{
+  font-family:var(--serif);font-weight:800;
+  font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.22;letter-spacing:-.02em;
+  margin:1.1rem 0 1.3rem;max-width:22ch;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.dek{font-family:var(--serif);font-size:clamp(1.12rem,2vw,1.38rem);line-height:1.75;color:var(--ink-2);max-width:42rem;margin:0}
+.byline{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:2rem;font-size:.9rem;color:var(--ink-3)}
+.byline span{display:inline-flex;align-items:center;gap:.4rem}
+.byline span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rule)}
+.byline span:first-child::before{display:none}
+.hero-figure{margin:2.6rem 0 0}
+.hero-figure img{width:100%;border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.hero-figure figcaption{font-size:.85rem;color:var(--ink-3);margin-top:.7rem}
+
+/* ---------- Tags ---------- */
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.6rem;padding:0;list-style:none}
+.tags li{font-size:.78rem;padding:.25rem .7rem;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2);background:var(--card)}
+
+/* ---------- Abstract ---------- */
+.abstract{
+  margin:3.5rem auto 0;max-width:52rem;background:var(--card);border:1px solid var(--rule);
+  border-radius:16px;padding:2.2rem 2.4rem;position:relative;
+}
+.abstract::before{content:"ABSTRACT · 초록";position:absolute;top:-.75rem;left:2rem;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;padding:.25rem .7rem;border-radius:4px}
+.abstract p{margin:.6rem 0 0;font-family:var(--serif);font-size:1.08rem;line-height:1.9;color:var(--ink-2)}
+.abstract p:first-child{margin-top:0}
+
+/* ---------- TOC ---------- */
+.toc{margin:3.5rem auto 0;max-width:52rem}
+.toc h2{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 1rem;font-weight:700}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.toc a{display:flex;gap:.8rem;align-items:baseline;padding:.85rem 1rem;border:1px solid var(--rule);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;line-height:1.45}
+.toc a:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(0,0,0,.3);color:var(--ink)}
+.toc a b{font-family:var(--serif);color:var(--accent);font-size:1.1rem;min-width:1.6rem}
+.toc a small{display:block;color:var(--ink-3);font-size:.78rem;margin-top:.15rem}
+
+/* ---------- Key findings ---------- */
+.findings{margin-top:5rem;padding:4rem 0;background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme:dark){.findings{background:#0d0c09;color:var(--ink)}}
+.findings .label{color:#f0a48f}
+.findings h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.4rem 0 2.2rem;line-height:1.3;color:inherit}
+.grid-findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
+.finding{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.4rem 1.4rem 1.5rem;background:rgba(255,255,255,.03);transition:background .2s ease,border-color .2s ease}
+.finding:hover{background:rgba(255,255,255,.07);border-color:rgba(240,164,143,.5)}
+.finding .n{font-family:var(--serif);font-size:2rem;font-weight:800;color:#f0a48f;line-height:1}
+.finding h3{font-size:1.06rem;margin:.7rem 0 .45rem;line-height:1.45;color:inherit}
+.finding p{margin:0;font-size:.93rem;line-height:1.75;opacity:.82}
+
+/* ---------- Sections ---------- */
+.part{padding:5rem 0 1rem;border-top:1px solid var(--rule)}
+.part:first-of-type{border-top:0}
+.part-head{max-width:var(--measure);margin:0 auto 2.5rem}
+.label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.part-head h2{font-family:var(--serif);font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.28;letter-spacing:-.015em;margin:.5rem 0 1rem}
+.part-head .lede{font-family:var(--serif);font-size:1.15rem;color:var(--ink-2);margin:0;line-height:1.85}
+.prose p{margin:0 0 1.15rem}
+.prose{max-width:var(--measure);margin:0 auto}
+
+/* ---------- Scene ---------- */
+.scene{max-width:var(--measure);margin:0 auto 3.4rem}
+.scene h3{font-family:var(--serif);font-size:1.35rem;line-height:1.45;margin:0 0 1rem;display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.ts{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--indigo);background:var(--indigo-soft);padding:.18rem .55rem;border-radius:5px;letter-spacing:.02em;flex-shrink:0}
+.scene figure{margin:0 0 1.2rem}
+.scene figure img{width:100%;border-radius:10px;border:1px solid var(--rule);background:var(--paper-2)}
+.scene figcaption{font-size:.83rem;color:var(--ink-3);margin-top:.55rem;line-height:1.6}
+.scene p{margin:0 0 1rem}
+.scene.wide{max-width:58rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:58rem;margin:0 auto 3.4rem}
+.pair .scene{margin:0;max-width:none}
+.pair .scene h3{font-size:1.12rem}
+@media (max-width:760px){.pair{grid-template-columns:1fr;gap:3rem}}
+
+/* ---------- Pull quote ---------- */
+.pull{max-width:52rem;margin:3.5rem auto 4rem;padding:0 1rem;text-align:center}
+.pull blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.55;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.pull blockquote::before{content:"“";display:block;font-size:4.5rem;line-height:.6;color:var(--accent);margin-bottom:.6rem}
+.pull cite{display:block;margin-top:1.1rem;font-style:normal;font-size:.9rem;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- Callouts ---------- */
+.callout{max-width:var(--measure);margin:0 auto 2.5rem;border-radius:12px;padding:1.3rem 1.5rem;border-left:4px solid var(--indigo);background:var(--indigo-soft)}
+.callout.warn{border-color:var(--accent);background:var(--accent-soft)}
+.callout.gold{border-color:var(--gold);background:var(--gold-soft)}
+.callout.green{border-color:var(--green);background:var(--green-soft)}
+.callout .ct{font-weight:700;font-size:.85rem;letter-spacing:.06em;margin:0 0 .4rem;display:block}
+.callout p{margin:0 0 .5rem;font-size:.97rem}
+.callout p:last-child{margin-bottom:0}
+.callout ul{margin:.3rem 0 0;padding-left:1.2rem;font-size:.95rem}
+.callout li{margin:.3rem 0}
+
+/* ---------- Tables ---------- */
+.table-wrap{max-width:58rem;margin:0 auto 3rem;overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.6}
+caption{caption-side:top;text-align:left;padding:1rem 1.2rem .2rem;font-weight:700;font-size:.95rem}
+caption small{display:block;font-weight:400;color:var(--ink-3);font-size:.82rem}
+th,td{padding:.75rem 1.1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);background:var(--paper-2);white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody tr:hover{background:var(--paper)}
+tbody th{font-weight:700;white-space:nowrap}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:999px}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.no{background:var(--accent-soft);color:var(--accent)}
+.pill.q{background:var(--gold-soft);color:var(--gold)}
+
+/* ---------- CSS diagrams ---------- */
+.diagram{max-width:58rem;margin:0 auto 3rem;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.6rem 1.6rem 1.4rem}
+.diagram h4{margin:0 0 .2rem;font-size:1rem}
+.diagram .sub{margin:0 0 1.3rem;font-size:.85rem;color:var(--ink-3)}
+.bars{display:grid;gap:.9rem}
+.bar-row{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;font-size:.9rem}
+.bar-track{height:2rem;background:var(--paper-2);border-radius:6px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 .7rem;color:#fff;font-weight:700;font-size:.82rem;white-space:nowrap}
+.bar-fill.rsa{width:100%;background:linear-gradient(90deg,var(--indigo),#4b62a3)}
+.bar-fill.ec{width:8.33%;min-width:4.6rem;background:linear-gradient(90deg,var(--accent),#d4583c)}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.88rem}
+.flow span{background:var(--paper-2);border:1px solid var(--rule);padding:.45rem .8rem;border-radius:8px;font-weight:600}
+.flow i{font-style:normal;color:var(--ink-3)}
+.flow span.hl{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.axis{position:relative;height:5.6rem;margin:2.4rem .6rem .6rem;border-top:2px solid var(--ink-2)}
+.tick{position:absolute;top:-.5rem;transform:translateX(-50%);text-align:center;font-size:.8rem;line-height:1.35;width:8rem}
+.tick::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--ink-2);margin:0 auto .5rem;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ink-2)}
+.tick b{display:block;font-family:var(--mono);font-size:.95rem}
+.tick.hot::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tick.hot b{color:var(--accent)}
+.tick.ghost::before{background:var(--card);border-style:dashed}
+.axis-note{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-3);margin:0 .4rem}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.compare > div{border-radius:10px;padding:1.1rem 1.2rem;border:1px solid var(--rule);background:var(--paper)}
+.compare h5{margin:0 0 .5rem;font-size:.95rem}
+.compare p{margin:0;font-size:.88rem;color:var(--ink-2)}
+.compare .flow{margin-top:.6rem;font-size:.8rem}
+@media (max-width:640px){.compare{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr;gap:.3rem}}
+
+/* ---------- Tech glossary ---------- */
+.glossary{max-width:58rem;margin:0 auto 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1rem}
+.term{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.2rem 1.3rem;transition:border-color .2s ease,transform .2s ease}
+.term:hover{border-color:var(--indigo);transform:translateY(-2px)}
+.term h4{margin:0 0 .45rem;font-size:1rem;color:var(--indigo)}
+.term p{margin:0;font-size:.9rem;line-height:1.72;color:var(--ink-2)}
+
+/* ---------- Implications ---------- */
+.impl{max-width:58rem;margin:0 auto 2rem;display:grid;gap:1rem}
+.impl article{display:grid;grid-template-columns:3rem 1fr;gap:1rem;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.4rem}
+.impl .ic{font-family:var(--serif);font-size:1.6rem;font-weight:800;color:var(--accent);line-height:1}
+.impl h4{margin:0 0 .35rem;font-size:1.05rem}
+.impl p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.limits{max-width:58rem;margin:0 auto 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.limits div{border:1px dashed var(--ink-3);border-radius:12px;padding:1.1rem 1.2rem}
+.limits h4{margin:0 0 .4rem;font-size:.95rem}
+.limits p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* ---------- Checklist ---------- */
+.checklist{max-width:var(--measure);margin:0 auto 3rem;list-style:none;padding:0}
+.checklist li{position:relative;padding:.85rem 1rem .85rem 3rem;border-bottom:1px solid var(--rule)}
+.checklist li::before{content:"";position:absolute;left:1rem;top:1.15rem;width:1.1rem;height:1.1rem;border:2px solid var(--green);border-radius:4px}
+.checklist li::after{content:"";position:absolute;left:1.38rem;top:1.28rem;width:.32rem;height:.6rem;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* ---------- Share ---------- */
+.share{max-width:52rem;margin:0 auto 3rem;background:linear-gradient(135deg,var(--accent-soft),var(--indigo-soft));border-radius:18px;padding:2rem 2.2rem;border:1px solid var(--rule)}
+.share h3{font-family:var(--serif);margin:0 0 .4rem;font-size:1.35rem}
+.share > p{margin:0 0 1rem;color:var(--ink-2);font-size:.95rem}
+.copy{font-family:var(--sans);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.2rem;font-size:.93rem;line-height:1.75;white-space:pre-wrap;margin:0 0 .8rem;user-select:all;-webkit-user-select:all;cursor:text}
+.copy-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin:.8rem 0 .35rem}
+
+/* ---------- Info table / details ---------- */
+.info{max-width:52rem;margin:3rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.info div{background:var(--card);padding:1rem 1.2rem}
+.info dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 .2rem}
+.info dd{margin:0;font-size:.95rem;font-weight:600;line-height:1.5}
+.watch{max-width:52rem;margin:1rem auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem}
+.watch a{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:8px;font-size:.92rem;transition:transform .2s ease}
+.watch a:hover{transform:translateY(-1px);color:#fff}
+.watch a::before{content:"";width:0;height:0;border-left:.6rem solid #fff;border-top:.38rem solid transparent;border-bottom:.38rem solid transparent}
+.watch p{margin:0;font-size:.9rem;color:var(--ink-2)}
+details.notes{max-width:var(--measure);margin:0 auto 2rem;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+details.notes summary{cursor:pointer;padding:1rem 1.3rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::after{content:"+";font-size:1.3rem;color:var(--accent);transition:transform .2s ease}
+details.notes[open] summary::after{transform:rotate(45deg)}
+details.notes .body{padding:0 1.3rem 1.2rem;font-size:.92rem;color:var(--ink-2)}
+details.notes .body p{margin:0 0 .8rem}
+
+/* ---------- Ending ---------- */
+.ending{margin-top:4rem;padding:4.5rem 0 3rem;background:var(--paper-2);border-top:1px solid var(--rule)}
+.ending h2{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.35;margin:.5rem 0 1.2rem}
+.ending p{font-family:var(--serif);font-size:1.1rem;color:var(--ink-2);line-height:1.9}
+footer{padding:2.5rem 0 3.5rem;font-size:.82rem;color:var(--ink-3);border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.back-top{display:inline-block;margin-top:1rem;font-size:.85rem;font-weight:700;text-decoration:none}
+
+@media (max-width:640px){
+  body{font-size:1rem}
+  .hero{padding-top:3rem}
+  .abstract{padding:1.8rem 1.4rem}
+  .share{padding:1.6rem 1.3rem}
+  .axis{height:7rem}
+  .tick{width:5.5rem;font-size:.72rem}
+}
+@media print{
+  .toc,.share,.watch,.back-top{display:none}
+  .findings{background:none;color:var(--ink)}
+  .finding{border-color:var(--rule)}
+  .scene,.pair{break-inside:avoid}
+}
+</style>
 <meta property="og:type" content="article">
 <meta property="og:title" content="EP 126. RSA가 뚫린다면? 암호 파훼 루머, 퍼플렉시티와 프론티어 속도 조절">
 <meta property="og:description" content="EP 126. RSA가 뚫린다면? 암호 파훼 루머, 퍼플렉시티와 프론티어 속도 조절 영상 정보 채널 : AI Frontier Korea (노정석) 게시일 : 2026 12 06 길이 : 1시간 10분 7초 (4,207초) 출연 : 노정석, 최승준 / 편집: 김유진 녹화 시점 : 2026년 12월 5일(토) 아침 (도입부 발언 기준) 링크 : https://www.youtube.com/watch?v=BllieBy8unc &lt;div">
@@ -31,122 +296,711 @@
 <meta name="twitter:image" content="https://hanminy.github.io/marktl-blog/marktl/s/levw4g/assets/bllieby8unc-ts-00-00-45.jpg">
 <link rel="canonical" href="https://hanminy.github.io/marktl-blog/marktl/yt-ep-126-rsa%EA%B0%80-%EB%9A%AB%EB%A6%B0%EB%8B%A4%EB%A9%B4-%EC%95%94%ED%98%B8-%ED%8C%8C%ED%9B%BC-%EB%A3%A8%EB%A8%B8-%ED%8D%BC%ED%94%8C%EB%A0%89%EC%8B%9C%ED%8B%B0%EC%99%80-%ED%94%84%EB%A1%A0%ED%8B%B0%EC%96%B4-%EC%86%8D%EB%8F%84-%EC%A1%B0%EC%A0%88-%EC%9A%94%EC%95%BD/">
 </head>
-<body>
-<main data-template="editorial">
-<article>
-<pre class="frontmatter">title: &quot;EP 126. RSA가 뚫린다면? 암호 파훼 루머, 퍼플렉시티와 프론티어 속도 조절&quot;
-tags:
-  - youtube
-  - 연구자료
-  - 암호
-  - RSA
-  - 타원곡선
-  - 양자내성암호
-  - perplexity
-  - 프론티어속도조절
-  - ECI
-  - 행렬곱셈
-source: &quot;https://www.youtube.com/watch?v=BllieBy8unc&quot;
-channel: &quot;AI Frontier Korea (노정석)&quot;
-video_id: &quot;BllieBy8unc&quot;
-date: 2026-12-06</pre>
-<h1>EP 126. RSA가 뚫린다면? 암호 파훼 루머, 퍼플렉시티와 프론티어 속도 조절</h1>
-<h2>영상 정보</h2>
-<ul><li><strong>채널</strong>: AI Frontier Korea (노정석)</li><li><strong>게시일</strong>: 2026-12-06</li><li><strong>길이</strong>: 1시간 10분 7초 (4,207초)</li><li><strong>출연</strong>: 노정석, 최승준 / 편집: 김유진</li><li><strong>녹화 시점</strong>: 2026년 12월 5일(토) 아침 (도입부 발언 기준)</li><li><strong>링크</strong>: https://www.youtube.com/watch?v=BllieBy8unc</li></ul>
-<p>&lt;div relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;&quot;&gt; &lt;iframe absolute; top: 0; left: 0; width: 100%; height: 100%;&quot; src=&quot;https://www.youtube.com/embed/BllieBy8unc&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt; &lt;/div&gt;</p>
-<h2>한줄 요약</h2>
-<p>&quot;프론티어 랩이 RSA 2048을 푼 것 같다&quot;는 루머로 암호화폐 시장이 흔들린 한 주를 계기로, 20대에 보안 사업을 했던 노정석이 <strong>대칭키·공개키·RSA·타원곡선·전자서명·TLS/SSH</strong>를 직관적으로 풀어 설명한다. 요지는 현대 암호가 &quot;수학적으로 완전한 안전&quot;이 아니라 <strong>&quot;계산이 오래 걸린다&quot;는 계산적 안전성</strong>에 기대고 있으며, 리만 가설까지 푸는 AI라면 알고리즘적 지름길을 찾을 수도 있다고 시장이 판단하기 시작했다는 것이다. 후반에는 최승준이 OpenAI Jakub Pachocki의 「퍼플렉시티와 지능」과 Anthropic Jared Kaplan의 「프런티어의 속도 조절을 위한 모델 역량 측정」을 비교하며, <strong>사전학습 손실이 아직 바닥 없이 내려가고 있고 Compute Multiplier(알고리즘 효율)가 쌓이고 있다</strong>는 그래프가 &quot;속도 조절&quot; 담론의 진짜 메시지라고 정리한다. 두 사람은 모델 역량에 밀려 &quot;내가 무엇을 익혔는가&quot;가 희미해진 연말의 피로감을 털어놓으면서도, 코딩 다음 지식노동이 들어오면 token 수요는 훨씬 커질 것이라고 마무리한다.</p>
-<aside class="callout callout-info"><div class="callout-title">자료 출처와 한계</div><div class="callout-body"><ul><li>자막: YouTube <strong>한국어 수동 자막</strong>(화자 표기 포함, 중복 제거 후 1,441 cue)을 사용했다. 발언 요약과 인용은 이 자막에 근거한다.</li><li>장면: 로그인 쿠키 없이 <strong>1080p(1920×1080, H.264, 영상 전용 스트림) 영상</strong>을 받았다. 설치된 yt-dlp 2026.07.04는 영상 다운로드에서 HTTP 403이 나서, 임시 작업 폴더에 yt-dlp 2026.12.06을 따로 받아 <code>--js-runtimes node</code>로 내려받았다. 5초 간격 그리드(841장)와 장면 전환 검출(임계값 0.25, 39개)로 후보를 만들었다. 슬라이드가 애니메이션으로 조금씩 쌓이는 구성이라 전환 검출이 적게 잡혀, 그리드를 직접 훑어 빌드가 끝난 시점 42장을 원본 해상도로 뽑았다. 각 후보에 밝기·분산, ±1초 프레임과의 차이, 직전 후보와의 차이로 픽셀 검사를 했다. 흑화면·단색 화면은 없었다. 전환 의심 5건(38:55, 39:10, 41:20, 1:02:25, 1:02:50)은 ±10초 안에서 2fps로 가장 안정된 시점(38:52, 41:29, 1:02:30, 1:02:52)으로 바꿨고, 코드 화면만 남은 39:09는 뺐다. 같은 퍼플렉시티 차트에 강조만 바뀐 중복 장면(38:15)과 빌드 중간 장면(19:10 → 19:14), 차트가 뜨기 직전 본문 화면(43:15 → 43:23)을 정리했다. 얼굴만 나오는 대담 화면은 도입 1장과 자막 캡션이 붙은 2장만 남겼다. 최종 <strong>40장</strong>이다.</li><li>암호 설명 슬라이드 하단에는 &quot;AI 생성 설명 그래픽&quot;이라는 표기가 붙어 있다. 노정석은 &quot;오래돼서 수식은 까먹었다&quot;고 여러 번 밝히며 직관 위주로 설명했다. 발언 중 수학적으로 느슨한 부분은 슬라이드 내용을 기준으로 정리했고, 어긋나는 곳(예: 2,048비트의 십진 자릿수)은 본문에 함께 적었다.</li><li>RSA 2048 파훼 루머, Satoshi 지갑 이동설, NSA 권고, Pachocki·Amodei·Kaplan의 글, 행렬 곱셈 지수 2.25 증명, Opus 5.6·Sonnet 5.6, OpenAI·Anthropic ARR 등은 출연자 발언과 화면에 나온 그대로이며, 이 노트에서 따로 검증하지 않았다. 출연자들도 루머는 &quot;확인되지 않았다&quot;고 반복해서 말한다.</li></ul></div></aside>
-<h2>핵심 장면 분석</h2>
-<h3>00:00:45 — 2026년 12월의 첫 녹화</h3>
-<p><img src="assets/bllieby8unc-ts-00-00-45.jpg" alt="BllieBy8unc_ts_00-00-45.jpg"> 노정석(왼쪽)과 최승준(오른쪽)의 대담 화면이다. 노정석은 2026년 후반에 모델 발표 주기가 짧아지고 RL environment와 데이터셋이 늘면서 &quot;한 모델이 나올 때마다 기능을 추가하듯 능력이 늘었다&quot;고 돌아본다. Navier-Stokes에서 리만 가설까지 수학이 연달아 풀렸고, 최근에는 프론티어 랩 하나가 현존 암호 알고리즘을 파훼한 것 같다는 루머가 돌았다. Cloudflare 대표가 호들갑을 떨고 Elon Musk가 거들면서 암호화폐 시장이 크게 빠지고 있다고 전한다.</p>
-<h3>00:03:20 — 오늘의 노트: 예측과 압축 그리고 조절</h3>
-<p><img src="assets/bllieby8unc-ts-00-03-20.jpg" alt="BllieBy8unc_ts_00-03-20.jpg"> 최승준이 준비한 노트 페이지다. 제목은 &quot;예측과 압축 그리고 조절&quot;, 날짜는 2026년 12월 5일 토요일이다. 맨 위에 노란 표시로 &quot;이런저런 소회 먼저…&quot;가 있고, 그 아래 NSA 양자내성암호 권고 링크와 &quot;퍼플렉시티와 지능(2026년 11월 23일)&quot; 항목이 이어진다. 최승준은 1년 전 Opus 4.5와 Claude Code가 막 타오를 때를 떠올리며 &quot;모델의 역량은 어마어마하게 늘었는데 개인인 나는 얼마나 성장했나&quot;라고 묻는다. &quot;내가 했다&quot;가 아니라 &quot;하게 했다&quot;고 말하게 됐고, 연초에 안 되던 일이 지금 되는 건 내 역량이 아니라 때가 돼서 모델이 풀어 준 것 같다는 우울감도 털어놓는다.</p>
-<h3>00:12:45 — NSA: 양자내성암호로 즉시 전환하라</h3>
-<p><img src="assets/bllieby8unc-ts-00-12-45.jpg" alt="BllieBy8unc_ts_00-12-45.jpg"> NSA 웹사이트의 보도자료 화면이다. &quot;IMMEDIATE ACTIONS TO PUSH TOWARD POST-QUANTUM / CYBERSECURITY ADVISORY&quot; 배너 아래, 2026년 12월 2일자 &quot;NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems&quot; 제목이 노랗게 강조돼 있다. 본문 하단에는 &quot;Frontier AI companies have engaged with the U.S. government to responsibly disclose recent discoveries…&quot;라는 문장이 일부 보인다. 노정석은 RSA 2048이나 ECDSA 256이 완전히 깨졌다고 보지는 않지만, &quot;양자컴퓨터 없이도 알고리즘적으로 풀릴 수 있겠구나&quot;라는 느낌이 시장에 퍼졌다고 해석한다. 이어서 암호의 원리를 설명하기 시작한다.</p>
-<h3>00:15:45 — 대칭키 암호: 빠르지만 키를 주고받을 때 샌다</h3>
-<p><img src="assets/bllieby8unc-ts-00-15-45.jpg" alt="BllieBy8unc_ts_00-15-45.jpg"> &quot;대칭 암호화(Enigma)&quot; 슬라이드다. 같은 키(7) 두 개 옆에 &quot;✓ 빠름&quot;과 &quot;✗ 키 유출 위험(키를 주고받을 때)&quot;이 적혀 있다. 노정석은 &quot;둘이 7이라는 숫자를 약속하고, 메시지에 7을 세 번 더하고 곱하고 나눈 값을 주고받는다&quot;는 예로 대칭키를 설명한다. 연산이 가볍고 빠르지만, 처음에 7을 전달하는 과정에서 도청이나 패킷 스니핑을 당하면 통신 전체가 노출된다. 최승준은 &quot;제2차 세계대전, Enigma 얘기네요&quot;라고 받는다.</p>
-<h3>00:16:30 — 공개키: 자물쇠는 나눠 주고 열쇠는 나만 갖는다</h3>
-<p><img src="assets/bllieby8unc-ts-00-16-30.jpg" alt="BllieBy8unc_ts_00-16-30.jpg"> &quot;공개키 · 비대칭 암호화 · RSA&quot; 슬라이드다. 노정석만 빨간 private key를 갖고, 다른 사람들에게는 public key가 자물쇠 모양으로 배포된다. 상단 태그에는 &quot;암호화&quot;와 &quot;서명&quot;이 함께 있다. 노정석은 공개키 방식이 키 전달 문제를 해결했고, 같은 구조로 콘텐츠 암호화와 &quot;내가 만든 게 확실하다&quot;는 서명이 모두 돌아간다고 설명한다. 최승준은 &quot;공인인증서가 그거죠&quot;라고 연결한다.</p>
-<h3>00:17:15 — 열쇠와 자물쇠: 남이 잠근 상자는 나만 연다</h3>
-<p><img src="assets/bllieby8unc-ts-00-17-15.jpg" alt="BllieBy8unc_ts_00-17-15.jpg"> &quot;열쇠와 자물쇠&quot; 슬라이드다. 다른 사람이 노정석의 자물쇠로 잠근 상자를 보내면, 열쇠가 없는 최승준은 열 수 없고 노정석만 열 수 있다. &quot;노정석만 봐야지 최승준이 보면 안 되는&quot; 메시지를 노정석이 배포한 자물쇠로 잠가 보내는 구조다.</p>
-<h3>00:18:10 — RSA의 출발점: p × q = n</h3>
-<p><img src="assets/bllieby8unc-ts-00-18-10.jpg" alt="BllieBy8unc_ts_00-18-10.jpg"> &quot;RSA&quot; 슬라이드다. 상단에 <code>p × q = n</code>, 아래에 247을 2, 3, 5, 7, 11로 차례로 나눠 보다가 13에서 나머지 0이 나오는 과정과 <code>247 = 13 × 19</code>가 있다. 소인수분해 옆에는 &quot;✓ 쉬움&quot;이 적혀 있다. 노정석은 세 자리 수는 학교에서 배운 &quot;2부터 차례로 나눠 보기&quot;로 금방 소인수분해된다고 설명한다.</p>
-<h3>00:18:40 — 큰 소수: 2¹⁰²⁴, 약 300자리</h3>
-<p><img src="assets/bllieby8unc-ts-00-18-40.jpg" alt="BllieBy8unc_ts_00-18-40.jpg"> &quot;큰 소수&quot; 슬라이드다. 점으로 가득 찬 상자 옆에 &quot;2¹⁰²⁴ 정도, 약 300자리&quot;가 적혀 있고, &quot;소인수분해 ✗ 어려움&quot;과 &quot;소수 판별 ✓ 가능&quot;이 대비된다. 하단에는 <code>p (1,024-bit) × q (1,024-bit)</code>가 놓인다. 어떤 수가 소수인지 판별하는 알고리즘은 있지만, 1,024비트짜리 두 소수를 곱한 2,048비트 수를 다시 쪼개는 일은 어렵다는 비대칭이 RSA의 핵심이다.</p>
-<h3>00:19:14 — 페르마의 소정리에서 오일러 정리로</h3>
-<p><img src="assets/bllieby8unc-ts-00-19-14.jpg" alt="BllieBy8unc_ts_00-19-14.jpg"> &quot;페르마의 소정리&quot; 슬라이드다. 위 상자에는 <code>a^(p−1) ÷ p → 나머지 1</code>(a가 p의 배수가 아닐 때), 아래 상자에는 &quot;두 소수의 곱 n = p × q로 일반화&quot;한 오일러 정리 <code>a^((p−1)(q−1)) ÷ n → 나머지 1</code>이 있고, 오른쪽에 &quot;RSA · 오일러 정리 기반&quot; 자물쇠 아이콘이 붙어 있다. 노정석은 &quot;수학자들이 소수의 성질을 정말 예술적으로 변형했다&quot;며, RSA 체계가 전부 이 정리 위에 얹혀 있다고 말한다.</p>
-<h3>00:21:20 — RSA 키 만들기: e = 65,537</h3>
-<p><img src="assets/bllieby8unc-ts-00-21-20.jpg" alt="BllieBy8unc_ts_00-21-20.jpg"> &quot;RSA 키 만들기&quot; 흐름도가 완성된 화면이다. 비밀 보관 영역에 p, q(각 1,024-bit)와 오일러 함수 <code>φ = (p−1)(q−1)</code>이 있고, <code>e × d ÷ φ → 나머지 1</code> 관계로 <strong>개인키 d</strong>를 꺼낸다. 공개 영역에는 <code>n(2,048-bit)</code>과 <code>e = 65,537</code>이 있다. 암호화는 <code>c = m^e mod n</code>, 복호화는 개인키로 <code>m = c^d mod n</code>이다. 위쪽 빨간 점선은 &quot;소인수분해&quot;로 n에서 p, q를 되찾으면 개인키가 바로 나온다는 공격 경로를 표시한다. 노정석의 설명대로 공개 지수 e는 모두가 65,537을 쓰고, 이 체계를 지켜 주는 유일한 원리는 <strong>p와 q가 충분히 크다</strong>는 사실이다. 발언에서는 φ와 나머지 관계가 다소 느슨하게 표현됐는데, 이 노트는 슬라이드의 식을 따랐다.</p>
-<h3>00:21:50 — RSA 2048: 617자리</h3>
-<p><img src="assets/bllieby8unc-ts-00-21-50.jpg" alt="BllieBy8unc_ts_00-21-50.jpg"> &quot;RSA 2048&quot; 슬라이드다. <code>n = 2,048-bit = p(1,024-bit) × q(1,024-bit)</code>, 그리고 &quot;617자리, 소인수분해에 어마어마하게 오래 걸림&quot;, &quot;개인키 d ✓ 안전&quot;이 표시된다. 노정석은 말로는 &quot;600~700자리 정도&quot;라고 했지만 슬라이드는 <strong>617자리</strong>로 정확히 적었다. 최승준이 &quot;RSA가 사람 이름 세 명인가요?&quot;라고 묻자 노정석은 그렇다고 답하며, 1970년대에 개발된 이 알고리즘이 90년대 Phil Zimmermann의 PGP 공개로 대중화됐다고 회상한다. &quot;해를 검증하기는 쉬운데 계산하기는 어렵다&quot;는 점에서 P–NP의 성질을 띤다고도 덧붙인다.</p>
-<h3>00:24:00 — 타원곡선: 몇 번 반복했는지 거꾸로 찾기 어렵다</h3>
-<p><img src="assets/bllieby8unc-ts-00-24-00.jpg" alt="BllieBy8unc_ts_00-24-00.jpg"> &quot;타원곡선&quot; 슬라이드다. <code>y² = x³ + ax + b</code> 곡선 위의 출발점 G와 결과점 kG가 있다. 오른쪽 위 &quot;계산한 사람&quot;은 G를 k번 반복해 kG를 얻으므로 정방향 계산이 쉽다. 아래 &quot;밖에서 보는 사람&quot;은 kG만 보고 &quot;몇 번째인가?&quot;를 역추적해야 하므로 매우 어렵다. 노정석은 곡선이 x축에 대칭이고, 두 점을 잇는 직선의 교점을 다시 x축 대칭으로 넘기는 과정을 반복한다고 설명한다.</p>
-<h3>00:24:20 — 키 길이 비교: 같은 보안 수준에 1/12 길이</h3>
-<p><img src="assets/bllieby8unc-ts-00-24-20.jpg" alt="BllieBy8unc_ts_00-24-20.jpg"> &quot;키 길이 비교(동일한 128-bit 보안 수준 기준)&quot; 슬라이드다. RSA는 3,072-bit, 타원곡선은 256-bit(약 1/12 길이)로 &quot;✓ 같은 보안 수준 · 충분&quot;이 적혀 있다. 하단 설명은 &quot;곱셈 난이도가 높아 짧은 키로도 같은 수준의 보안&quot;이다. 노정석은 타원곡선이 기하학적 성질을 써서 256비트 정도의 키로도 충분하다는 합의가 있다고 말한다.</p>
-<h3>00:24:40 — 계산적 안전성: 수학적으로 완전한 안전이 아니다</h3>
-<p><img src="assets/bllieby8unc-ts-00-24-40.jpg" alt="BllieBy8unc_ts_00-24-40.jpg"> &quot;계산적 안전성&quot; 슬라이드다. &quot;✗ 수학적으로 완전한 안전(이론상 깨는 길은 존재)&quot;에 X가 쳐져 있고, 그 아래 &quot;현대 컴퓨터 → 계산이 오래 걸림(너무 오래 걸리는 계산 문제) → 자물쇠&quot; 흐름이 있다. 노정석은 이것이 <strong>&quot;long story short&quot;</strong> 결론이라고 말한다. 현대 암호는 현재 컴퓨터로는 너무 오래 걸린다는 이유로 어느 기간 동안 안전할 뿐이다.</p>
-<h3>00:25:15 — RSA 키 길이와 정정 박스</h3>
-<p><img src="assets/bllieby8unc-ts-00-25-15.jpg" alt="BllieBy8unc_ts_00-25-15.jpg"> &quot;RSA 키 길이&quot; 슬라이드다. 512-bit는 &quot;90년대에 깨짐&quot;, 2,048-bit는 &quot;현재 표준 · 장기 대비 논의&quot;, 4,096-bit는 ×2로 늘린 키이고, 하단에 &quot;4,096-bit = post-quantum?&quot;이라는 질문이 있다. 오른쪽 위에 빨간 <strong>&quot;정정&quot;</strong> 박스가 따로 붙어 있다. &quot;현재 권고는 키 늘리기가 아닌 양자 내성 암호 전환&quot;, &quot;AI가 찾은 격자 공격은 이론상 결과, 권고 유지&quot;라는 내용이다. 노정석이 발언 중에 &quot;RSA 4096으로 늘리라는 게 권고안&quot;이라고 말한 부분을 편집 단계에서 바로잡은 것으로 보인다. 최승준이 &quot;4096이 포스트 퀀텀이냐&quot;고 묻자 노정석도 &quot;그건 아니다&quot;라고 답한다.</p>
-<h3>00:25:55 — Shor 알고리즘: 키를 늘려도 못 막는다</h3>
-<p><img src="assets/bllieby8unc-ts-00-25-55.jpg" alt="BllieBy8unc_ts_00-25-55.jpg"> &quot;Shor algorithm&quot; 슬라이드다. 비트로 계산하는 디지털 컴퓨터와 큐비트를 쓰는 양자 컴퓨터가 ≠로 대비된다. 디지털 컴퓨터 쪽에서는 RSA 512-bit만 깨지고 2,048·4,096-bit는 &quot;키 길이로 막힘&quot;이지만, 양자 컴퓨터 쪽 화살표는 셋 모두를 &quot;뚫림(키 길이와 무관)&quot;으로 표시한다. 상단 참고 박스는 &quot;Shor 알고리즘(1994): 양자컴퓨터로 RSA·타원곡선을 모두 풀 수 있어 키를 늘려도 못 막는다&quot;이다.</p>
-<h3>00:26:55 — 암호화와 서명은 방향이 반대다</h3>
-<p><img src="assets/bllieby8unc-ts-00-26-55.jpg" alt="BllieBy8unc_ts_00-26-55.jpg"> 위아래 두 흐름을 비교하는 슬라이드다. <strong>암호화(비밀 유지)</strong>는 &quot;public 잠금 → private 열기&quot;다. 최승준이 노정석의 public key로 내용을 잠가 보내면 노정석만 private key로 연다. <strong>서명(보낸 사람 확인)</strong>은 &quot;private 서명 → public 검증&quot;이다. 노정석이 내용의 해시를 private key로 계산한 signature를 붙여 보내면, 받는 사람이 public key로 검증해 &quot;✓ 일치&quot;를 확인한다. 노정석은 서명이 <strong>부인 방지</strong> 용도로 만들어진 시스템이라고 설명한다.</p>
-<h3>00:28:25 — TLS·SSH: 공개키로 대칭키를 안전하게 만든다</h3>
-<p><img src="assets/bllieby8unc-ts-00-28-25.jpg" alt="BllieBy8unc_ts_00-28-25.jpg"> &quot;TLS · SSH&quot; 슬라이드다. 상단 단계는 <code>public key 교환 → 서명으로 검증 → Diffie-Hellman → 대칭키 암호화</code>이다. 노정석과 서버 양쪽에 같은 키(7)가 생기고, 중간에는 &quot;✓ 실제: 대칭키로 빠르게 암호화 통신&quot;이 적혀 있다. 하단 점선 박스의 &quot;보낼 때마다 public key로 encrypt&quot;는 실제로 그렇게 동작하지 않는다는 오해를 표시한 것이다. 최승준은 &quot;처음 난이도가 높은 게 뚫리면 그다음은 상대적으로 쉬워진다는 얘기&quot;라고 정리한다.</p>
-<h3>00:29:45 — ECDSA·Ed25519: RSA와 다른 공략 경로</h3>
-<p><img src="assets/bllieby8unc-ts-00-29-45.jpg" alt="BllieBy8unc_ts_00-29-45.jpg"> 타원곡선 슬라이드의 마지막 상태다. 곡선(기하학)과 RSA(<code>p × q = n</code>, 소인수분해)가 ≠로 놓여 있다. 노정석은 RSA 2048 루머를 다시 꺼내며, GitHub에 키를 올리거나 <code>ssh-keygen</code>을 할 때 나오는 <strong>Ed25519</strong>와 ECDSA가 타원곡선 방식이라고 짚는다. 이 방식은 기하학 알고리즘을 쓰기 때문에 RSA와는 다른 알고리즘적 공략이 통할 개연성이 더 있다고 본다. 과거 512비트가 풀렸듯 &quot;2048에도 다른 형태의 알고리즘 혁신이 있을 수 있겠다&quot;는 것이 시장의 생각이라고 전한다.</p>
-<h3>00:30:45 — Bitcoin·Ethereum: 공개된 public key에서 private key로?</h3>
-<p><img src="assets/bllieby8unc-ts-00-30-45.jpg" alt="BllieBy8unc_ts_00-30-45.jpg"> &quot;Ethereum · Bitcoin&quot; 슬라이드다. public network 위 거래 원장 블록에 public key가 기록되고, 그 아래 &quot;superintelligence → 기존 복잡도 → ? → private key&quot;와 &quot;다른 파훼 경로 가능성?&quot;이 점선 화살표로 이어진다. 왼쪽 아래 타원곡선 아이콘에는 &quot;미확인 · 안 풀렸을 가능성&quot;이 적혀 있다. 노정석은 트랜잭션을 한 번 만들면 그 사람의 public key가 체인에 남는다고 설명한다. 그래서 public key에서 private key를 계산하는 길을 초지능이 찾아낼 개연성이 있다는 것이 현재 시장의 판단이다. 실제로 풀렸는지는 &quot;저도 답을 못 한다, 아마 안 풀렸을 가능성이 있다&quot;고 선을 긋는다.</p>
-<h3>00:32:20 — Satoshi 지갑 이동설과 시장 급락</h3>
-<p><img src="assets/bllieby8unc-ts-00-32-20.jpg" alt="BllieBy8unc_ts_00-32-20.jpg"> 대담 화면 하단에 &quot;Satoshi 시절 지갑 · 총량의 약 5% · 십몇 년 만에 움직임?&quot;이라는 캡션이 붙어 있다. 노정석에 따르면 Bitcoin은 루머 직후 <strong>7,600만 원 → 7,000만 원</strong>으로 떨어졌고, 하루 뒤 한 번 더 빠져 <strong>6,000만 원대</strong>, 약 5년 전 가격으로 돌아갔다. Satoshi 시절 공개 키가 노출된 지갑에서 코인이 움직인다는 주장이 Twitter에서 돌고 있지만, 노정석도 그 지갑이 진짜인지 확인할 방법은 없다고 말한다. 그는 &quot;AGI pill을 맞은 사람으로서&quot; 진전 가능성이 낮지 않다고 보고 암호화폐 포지션을 잠깐 줄였다고 밝힌다. 최승준은 데이터센터·GPU 때처럼 공포가 선반영되는 기시감이 있다고 덧붙인다.</p>
-<h3>00:34:30 — Jakub Pachocki, 「퍼플렉시티와 지능」</h3>
-<p><img src="assets/bllieby8unc-ts-00-34-30.jpg" alt="BllieBy8unc_ts_00-34-30.jpg"> OpenAI의 &quot;Base model log-perplexity&quot; 그래프다(노트 날짜 2026년 11월 23일). 세로축은 0.7~1.05 로그 퍼플렉시티, 가로축은 2022~2026년이다. 점선 기준선이 위에서부터 &quot;Fluent conversation&quot;, &quot;Benefits from thinking before answering&quot;, &quot;Useful coder&quot;, &quot;Cybersecurity expert&quot;, &quot;Solved a Millennium Prize math problem&quot; 순으로 그어져 있다. 모델 점은 GPT-3.5 → GPT-4 → GPT-4 Turbo → GPT-4o/o1 → GPT-4.5 → GPT-4.1/o3 → GPT-5/5.1 → GPT-5.2 → GPT-5.3-Codex/5.4 → GPT-5.5 → GPT-5.6 Sol → GPT-6 Astra → GPT-6.2 Astra 순서다. 맨 아래 0.75 밑에 &quot;Internal model&quot;이 찍혀 있다. 최승준은 GPT-4.5에서 크게 내려갔다가 GPT-4.1/o3에서 한 번 거꾸로 올라간 뒤, 올해 중순 이후 급격히 떨어졌다고 짚는다. 약 0.75에서 Millennium Prize급 문제(Navier-Stokes, 리만)가 풀리기 시작했고, 내부 모델은 그보다 더 아래에 있다. &quot;여기서부터는 속도를 조절해야 하지 않느냐&quot;는 것이 Pachocki 글의 제안이며, 이런 숫자를 공개했다는 점에서 투명성을 높였다는 평가도 받았다고 한다.</p>
-<h3>00:35:55 — loss, e^loss, perplexity</h3>
-<p><img src="assets/bllieby8unc-ts-00-35-55.jpg" alt="BllieBy8unc_ts_00-35-55.jpg"> 퍼플렉시티 개념 설명 슬라이드다. <code>loss → e^loss = perplexity ↓ 더 많이 학습</code>, &quot;≈ log-perplexity, 다음 token 예측(cross-entropy loss)&quot;이 위에 있다. 아래에는 다음 token &quot;?&quot;가 여러 후보로 갈라지고 &quot;몇 개 중에서 고르나 = perplexity&quot;, &quot;4개 → 3개 중에서 = 확신 ↑&quot;가 적혀 있다. 하단 요약은 &quot;pre-training loss ↓ → perplexity ↓ → 후보 축소 · 예측 확신 ↑&quot;이다. 노정석은 &quot;다음 단어를 대략 몇 개 안에서 고르느냐&quot;로 퍼플렉시티를 설명하고, 이 그래프가 RL 전 <strong>base model</strong> 기준이라는 점을 짚는다. 그는 &quot;pre-training도 한계 없이 계속 내려가네요&quot;라고 반응한다.</p>
-<h3>00:38:52 — GPT-4의 실제 학습 FLOPs 추정 놀이</h3>
-<p><img src="assets/bllieby8unc-ts-00-38-52.jpg" alt="BllieBy8unc_ts_00-38-52.jpg"> &quot;We found the real training FLOPs of GPT-4, which is actually released by OpenAI.&quot;라는 제목의 웹페이지다. 본문은 &quot;GPT-4&#39;s training compute is 1.235 × 10²⁵ FLOP&quot;이라고 밝히고, 숫자 카드에 <code>9/9</code>(정확히 맞춘 소형 모델), <code>142,969</code>(PF-days), <code>1.24 × 10²⁵</code>(GPT-4 FLOP), <code>14,160×</code>(가장 큰 소형 모델 대비 GPT-4)가 표시된다. 아래에는 Observable 노트북 코드가 보인다. 최승준은 GPT-4 시절 OpenAI 글에 들어 있던 인터랙티브 노트북에서 숫자를 역산해 &quot;GPT-4가 10²⁵ FLOPs 정도로 학습됐다&quot;는 추정이 타임라인에서 돌았다고 소개한다. &quot;GPT-4.5 때 pre-training을 계속했으면 여기까지 갔을 것&quot;이라는 농담도 있었다고 한다. 최승준은 이런 숫자를 공개하는 이유를 &quot;RSI가 코앞이거나 이미 일어나고 있으니 속도 조절의 의제를 먼저 설정하려는 것&quot;으로 읽는다. 노정석은 미국 두 회사가 멈춘다고 중국이 멈추지는 않는다고 응수한다.</p>
-<h3>00:41:29 — Dario Amodei, 「We Must Pace the Frontier, Part 2」</h3>
-<p><img src="assets/bllieby8unc-ts-00-41-29.jpg" alt="BllieBy8unc_ts_00-41-29.jpg"> 11월 30일 공개된 Dario Amodei 글의 한국어 번역 화면이다. 노란 강조 문단은 <strong>&quot;AI를 안전하게 개발할 수 있다는 믿음의 근거는 무엇인가?&quot;</strong>이다. 본문에는 &quot;그들은 한편으로는 위험을 줄이는 방향으로, 다른 한편으로는 타임라인을 가속하는 방향으로 동시에 움직이고 있다&quot; 같은 문장이 보인다. 최승준은 &quot;멈춘다고 하고서는 가속하는 것 아니냐, 당신들 말을 어떻게 믿느냐&quot;는 반응이 많아 세간의 평이 좋지 않았다고 전한다.</p>
-<h3>00:43:23 — Sam McCandlish: 10²⁶ FLOPs 미만, RL 포함</h3>
-<p><img src="assets/bllieby8unc-ts-00-43-23.jpg" alt="BllieBy8unc_ts_00-43-23.jpg"> Kaplan 글 도입부에 인용된 Sam McCandlish 관련 내용과 &quot;복습: 컴퓨트 멀티플라이어&quot; 차트가 함께 보인다. 상단에는 &quot;네, 사전학습과 강화학습(RL)을 모두 포함한 전체 학습 과정의 연산량입니다&quot;라는 답변이 있다. 차트는 2024.7 → 2025.4 → 2026.1 → 2026.10으로 갈수록 가파르게 오르며, 캡션은 &quot;사전학습 컴퓨트 멀티플라이어 추이(코드 영역) — 효율을 찾아내는 속도 자체가 빨라지고 있다&quot;이다. 최승준은 McCandlish가 &quot;프런티어를 한 단계 끌어올린 모델들도 <strong>10²⁶ FLOPs 미만</strong>으로 학습됐다&quot;며, 10²⁶ 이상에만 적용되는 규제는 강력한 모델을 놓칠 수 있다고 말했다고 전한다. 댓글로 확인해 보니 이 FLOPs는 <strong>RL까지 포함한 총연산량</strong>이었다.</p>
-<h3>00:44:30 — Compute Multiplier: 멀티플라이어는 서로 곱해진다</h3>
-<p><img src="assets/bllieby8unc-ts-00-44-30.jpg" alt="BllieBy8unc_ts_00-44-30.jpg"> IPO 때 화제가 된 Compute Multiplier 개념을 다시 그린 도식이다. <code>컴퓨팅 단위(C) × 멀티플라이어(M) = 유효 컴퓨팅 단위(C×M)</code>이고, 작은 격자가 점점 큰 격자로 불어난다. 하단에는 &quot;멀티플라이어는 서로 곱해진다&quot;가 적혀 있다. 최승준은 같은 하드웨어로도 알고리즘 혁신이 유효 연산을 키우며, 오토 리서치가 효율적으로 돌아가는 수준까지 왔다고 설명한다. 노정석은 DeepSeek의 sparse attention과 sliding window처럼 메모리와 연산을 줄이는 혁신이 여러 영역에 쌓인 것이 바로 이 Multiplier라고 덧붙인다.</p>
-<h3>00:45:35 — Jared Kaplan, 「프런티어의 속도 조절을 위한 모델 역량 측정」</h3>
-<p><img src="assets/bllieby8unc-ts-00-45-35.jpg" alt="BllieBy8unc_ts_00-45-35.jpg"> Anthropic 글의 한국어판 첫 화면이다. &quot;글: 재러드 캐플런(Jared Kaplan), Anthropic 공동창업자 겸 최고과학책임자(CSO)&quot;, &quot;게시일: 2026년 12월 4일&quot;, &quot;주제: 스케일링 법칙 · 벤치마크 · 학습&quot;이 적혀 있다. 목차는 ① 손실과 ECI의 시간에 따른 추세, ② 속도 조절 지표로서 손실의 장점, ③ 속도 조절 지표로서 손실의 단점, ④ 우리의 제안이다. 최승준은 OpenAI 최고과학자(Pachocki)에 이어 scaling law 제1저자인 Kaplan이 답한 셈이라 &quot;주거니 받거니 하는 느낌&quot;이라고 말한다.</p>
-<h3>00:46:00 — OpenAI 사전학습 손실: GPT-3.5에서 GPT-6.2 Astra까지</h3>
-<p><img src="assets/bllieby8unc-ts-00-46-00.jpg" alt="BllieBy8unc_ts_00-46-00.jpg"> Kaplan 글의 그림 1 중 OpenAI 패널이다. 세로축은 &quot;OpenAI 코드베이스 기준 손실(로그 척도)&quot; 0.70~1.00이다. GPT-3.5(약 0.98)에서 GPT-4, GPT-4.5(약 0.88)로 내려갔다가 GPT-5/5.1에서 한 번 올라가고, 2026년에 GPT-6.2 Astra(약 0.76)까지 가파르게 떨어진다. 그 아래에 &quot;미출시 내부 모델&quot;이 이중 원으로 찍혀 있다. 캡션은 &quot;데이터셋과 단위가 다르므로 OpenAI와 Anthropic 사이에 높이를 비교할 수 없다&quot;고 밝힌다. 최승준은 OpenAI 쪽은 한 번 올라갔다 떨어지지만 Anthropic 쪽은 그냥 쭉 떨어진다고 비교한다.</p>
-<h3>00:46:20 — ECI: Anthropic과 OpenAI를 한 축에</h3>
-<p><img src="assets/bllieby8unc-ts-00-46-20.jpg" alt="BllieBy8unc_ts_00-46-20.jpg"> &quot;Anthropic과 OpenAI&quot; ECI 그래프다. 세로축은 Anthropic ECI(약 120~190), 범례는 Anthropic 최고 출시 모델, OpenAI 최고 출시 모델, Anthropic 기타 출시 모델, Anthropic 내부 모델이다. Claude 2·GPT-4에서 시작해 o1, Opus 4, GPT-5를 거쳐 GPT-6.2 Astra 근처까지 오르고, 맨 위에 Anthropic 내부 모델들이 있다. 최승준은 <strong>ECI(Epoch Capability Index)</strong>가 Epoch AI의 종합 역량 지표이며, OpenAI도 자체 버전이 있는 것 같고 Anthropic은 AECI라는 표현을 반복해 쓴다고 설명한다.</p>
-<h3>00:46:45 — 손실이 같아도 ECI는 달라진다</h3>
-<p><img src="assets/bllieby8unc-ts-00-46-45.jpg" alt="BllieBy8unc_ts_00-46-45.jpg"> OpenAI 출시 모델을 가로축 사전학습 손실(0.95 → 0.75), 세로축 Anthropic ECI로 다시 그린 그래프다. GPT-4에서 GPT-5.2로 가는 구간에서는 손실이 크게 줄지 않았는데도 ECI가 가파르게 오른다. 이후 GPT-5.5, GPT-6.2 Astra로 이어지고, 오른쪽 끝에는 &quot;미출시 모델(ECI 없음)&quot;이 표시돼 있다. 최승준이 정리한 Kaplan의 요지는 이렇다. <strong>loss·perplexity는 사전학습의 진전만 반영하고, RL 등으로 손실이 같아도 역량(ECI)이 높아지는 경우가 있으므로</strong>, OpenAI가 설정한 손실 지표만으로 속도를 조절해서는 안 되고 종합 지표를 함께 봐야 한다.</p>
-<h3>00:47:15 — 더 큰 모델일수록 더 잘 정렬된 것으로 평가됨</h3>
-<p><img src="assets/bllieby8unc-ts-00-47-15.jpg" alt="BllieBy8unc_ts_00-47-15.jpg"> 같은 글의 다른 그래프다. 제목은 &quot;더 큰 모델일수록 더 잘 정렬된 것으로 평가됨(낮을수록 좋음)&quot;, 세로축은 비정렬 행동 점수(1–10 척도)다. <strong>Haiku 5.5: 3.19 → Sonnet 5.5: 3.10 → Opus 5.5: 2.79 → Fable 5.2: 2.67</strong>로, 작은 사전학습 모델에서 큰 모델로 갈수록 점수가 낮아진다. 위 본문에는 &quot;다만 이는 시사적인 증거에 그칠 수밖에 없다. 각 실행이 동일하지 않았고, Fable 5.2는 평가 인식 점수가 가장 높기 때문이다&quot;라는 단서가 보인다. 대담에서는 이 그래프를 따로 논의하지 않았다. 최승준은 아직 충분히 소화하지 못했으니 반응을 더 봐야 한다고 말하고, 두 사람 모두 프론티어 랩의 &quot;규제해야 한다/말아야 한다&quot;는 혼란스러운 메시지에 피로감을 느낀다고 털어놓는다.</p>
-<h3>00:49:40 — OpenAI ARR 정체와 시장 폭락</h3>
-<p><img src="assets/bllieby8unc-ts-00-49-40.jpg" alt="BllieBy8unc_ts_00-49-40.jpg"> 대담 화면 하단에 &quot;OpenAI ARR 약 500억 달러 / Anthropic 연말 예측 약 1,000억 달러&quot; 캡션이 붙어 있다. 노정석은 속도 조절 담론 뒤에 선한 이타주의와 상업주의가 공존한다고 본다. 주가는 미래 현금흐름을 할인한 값이라 성장 내러티브가 깨지면 무너지고, 지금은 더 적은 지분을 더 비싸게 팔아 자본을 조달하는 중이다. 전날 미국 증시 폭락의 이유로는 <strong>OpenAI ARR이 약 500억 달러에서 3개월째 성장하지 못했다</strong>는 내러티브를 꼽는다. Anthropic 연말 ARR 예측이 1,000억 달러, IPO 시점 컨센서스가 800억 달러였던 것과 대비되면서 &quot;TAM이 지구 전체라더니 그 정도는 아니네&quot;라는 판단이 퍼졌다는 것이다. 다만 리만 가설, Google의 Med-Gemini·Cell-Gemini, 장수 연구를 보면 반대 방향도 있어 &quot;버블이 터지는 건지 혁명이 일어나는 건지 모르겠다, 둘 다 0은 아니다&quot;라고 정리한다.</p>
-<h3>00:56:35 — 퍼플렉시티의 바닥: 인간의 언어 vs 코딩</h3>
-<p><img src="assets/bllieby8unc-ts-00-56-35.jpg" alt="BllieBy8unc_ts_00-56-35.jpg"> &quot;예측과 압축 그리고 조절&quot; 노트의 도식이다. 왼쪽 &quot;인간의 언어&quot;는 다음 단어가 여러 갈래로 갈라져 선택 공간이 넓다. 오른쪽 &quot;coding&quot;은 <code>if</code> 다음에 <code>else</code>/<code>then</code>만 오므로 &quot;perplexity ↓ 선택 공간이 작음&quot;이다. 최승준은 cross-entropy에는 데이터 고유의 엔트로피가 있어 손실이 끝없이 0으로 갈 수 없고, 어딘가에 임계가 있다고 말한다. 노정석은 인간 언어의 퍼플렉시티 바닥이 4 정도라는 이야기를 들은 적이 있다며, 코딩처럼 정형화된 도메인은 바닥이 훨씬 낮고 <strong>도메인마다 바닥이 따로 있다</strong>고 해석한다.</p>
-<h3>00:57:20 — 예측 = 압축</h3>
-<p><img src="assets/bllieby8unc-ts-00-57-20.jpg" alt="BllieBy8unc_ts_00-57-20.jpg"> &quot;예측 ? 압축&quot; 도식이다. 많은 숫자를 다 외우면 저장 부담이 크다. 압축하면 &quot;공식 하나(일반화 = 압축)&quot;가 되고, 그 공식으로 다 생성할 수 있으며 &quot;아직 안 본 값까지 예측&quot;할 수 있다. 최승준은 엄청난 압축은 데이터를 담는 게 아니라 일반화할 수 있는 무언가를 담는 것이고, 그게 곧 예측이라고 설명한다. 노정석은 &quot;예측과 압축이 사실상 똑같은 얘기였네요&quot;라고 받는다. 최승준은 Chollet 등이 오래 해 온 이야기이고, 그 능력이 이제 &quot;조절하자&quot;고 할 만큼 커졌다는 점에서 방향성은 일관되지만 시장이 어떻게 열릴지는 훨씬 혼란스럽다고 말한다.</p>
-<h3>00:59:15 — 행렬 곱셈 지수 ω = 9/4: 상한과 하한이 맞물리다</h3>
-<p><img src="assets/bllieby8unc-ts-00-59-15.jpg" alt="BllieBy8unc_ts_00-59-15.jpg"> &quot;The matrix multiplication exponent is nine fourths&quot; 도식이다. 복잡도 지수 ω 축에 3(n³, 단순 곱셈), 2.807(Strassen 1969), 2.25가 있다. 오른쪽 위 상자는 <strong>상한(ω ≤ 9/4 = 2.25)</strong>으로 &quot;2026년 10월 · 이 지수로 푸는 알고리즘 존재&quot;, 아래 빨간 상자는 <strong>하한(ω ≥ 9/4 = 2.25)</strong>으로 &quot;OpenAI · 산술 회로에서 2.25 미만 불가 주장&quot;이다. 결론은 &quot;상한과 하한이 9/4(2.25)에서 맞물림&quot;이다. 최승준은 2×2 행렬 곱셈을 8번에서 7번 곱셈으로 줄인 Strassen 이래의 흐름을 설명한다. 상한은 &quot;얼마나 빠른 알고리즘을 발견할 수 있느냐&quot;, 하한은 &quot;얼마나 빠른 알고리즘이 존재할 수 있느냐&quot;의 문제다. 하한은 Lean으로는 나왔지만 커뮤니티 전체가 공인했는지는 아직 모르겠다고 덧붙인다. 수학자들은 이론적 지수를 2로 전망했는데, 계산 복잡도 수학이 아닌 <strong>텐서 기하</strong> 쪽에서 창의적으로 풀었다고 한다.</p>
-<h3>01:00:45 — &quot;계산(의 한계)이란 무엇인지 알아가는 여정&quot;</h3>
-<p><img src="assets/bllieby8unc-ts-01-00-45.jpg" alt="BllieBy8unc_ts_01-00-45.jpg"> OpenAI의 &quot;is nine fourths&quot;(November 24, 2026) 글을 정리한 노트다. 상한·하한의 의미가 한국어로 풀어져 있고, 최승준의 메모가 노랗게 강조돼 있다. &quot;계산 복잡도에 관한 이야기가 반복되는 느낌. 계산(의 한계)이란 무엇인지를 알아가는 여정?&quot;이다. 그는 올해 &quot;무엇이 안 되는지, 얼마까지 가능한지&quot;를 증명하는 결과가 암호를 포함해 여기저기서 반복된다고 본다. 비슷한 방법론으로 산술 관련 다른 수학을 돌파한 프리프린트도 여럿 있다. 그는 &quot;<strong>Lean이 문제인 것 같다. 증명 도구를 줘서 검증 가능해진 게 문제적이게 됐다</strong>&quot;고 말하고, 노정석은 &quot;검증 가능한 게 생기면 그건 끝난다&quot;는 평소 주장을 되풀이한다. 2.25가 당장 GPU를 빠르게 하지는 않지만, compute가 묶여 있어도 알고리즘 발전은 계속될 것이라는 신호로 읽는다.</p>
-<h3>01:02:30 — Opus 5.6·Sonnet 5.6 하이프와 화려해진 발표 자료</h3>
-<p><img src="assets/bllieby8unc-ts-01-02-30.jpg" alt="BllieBy8unc_ts_01-02-30.jpg"> &quot;The Longest Second&quot;라는 웹 기반 발표물 화면이다. 어두운 우주 배경 위로 빛줄기가 지나가고 &quot;Then as light, through a glass thread…&quot;라는 문구가 흐른다. 최승준은 Opus 5.6·Sonnet 5.6(Next)을 둘러싼 타임라인 하이프와 함께, 지난주 바이럴된 &quot;The Last Boring Slide&quot;처럼 요즘 발표 자료가 GPU를 많이 쓰며 화려해졌다고 소개한다.</p>
-<h3>01:02:52 — Codevember 2026</h3>
-<p><img src="assets/bllieby8unc-ts-01-02-52.jpg" alt="BllieBy8unc_ts_01-02-52.jpg"> 11월 창작 코딩 행사 <strong>Codevember 2026</strong> 작품 그리드다. 6번(Orrery)부터 25번(Veil)까지 Hollow, Tesseract, Membrane, Caustic, Rust, Feather, Labyrinth, Tension, Mirage, Spore, Kelp, Pendulum, Erosion, Cocoon, Bolt, Echo, Magma, Nest 같은 제목의 3D·생성 그래픽이 나열돼 있다. 최승준은 1월 Genuary, 11월 Codevember 같은 행사에서 올해 작품의 품질이 작년보다 확연히 올라갔다고 말한다. 라우팅된 모델이 아니라 Opus 5.5나 Fable 5.2 수준에서 나온 예시도 기가 막힌다고 한다. 같은 역량을 가진 사람들이 1년 만에 전혀 다른 결과를 내는 것을 보며, 결국 모델 역량이 결정적이고 내 프롬프팅의 비중은 작다는 고민이 12월 말에 깊어진다고 털어놓는다.</p>
-<h3>01:06:30 — 반향정위: 검증이 싼 곳과 비싼 곳의 격차</h3>
-<p><img src="assets/bllieby8unc-ts-01-06-30.jpg" alt="BllieBy8unc_ts_01-06-30.jpg"> &quot;반향정위(echolocation)&quot; 도식이다. 왼쪽 <strong>창작</strong>은 박쥐 떼가 동굴을 훑어 내부가 드러난 상태이고 &quot;verification 저렴&quot;이 적혀 있다. 오른쪽 <strong>교육</strong>은 검은 덩어리에 &quot;?&quot;만 있고 &quot;verification 어려움&quot;이며, 둘 사이에 빨간 화살표로 <strong>&quot;도메인 격차&quot;</strong>가 표시된다. 최승준은 새 모델이 나오면 바로 다음 날부터 떼로 실험해 가능한 공간을 알아차리는 영역(창작 등)이 있고, 교육처럼 짧은 시간에 많은 실험을 할 수 없는 영역이 있다고 말한다. 그 격차가 지금 어마어마하게 벌어지고 있다는 것이다. 노정석은 이를 &quot;verification이 저렴한 곳과 어려운 곳의 갈림길&quot;로 번역한다.</p>
-<h2>주요 내용 요약</h2>
-<h3>핵심 포인트</h3>
-<ul><li><strong>루머의 실체보다 시장 반응이 핵심이다.</strong> &quot;프론티어 랩이 RSA 2048을 푼 것 같다&quot;는 루머는 확인되지 않았다. 그런데도 리만 가설까지 푸는 AI라면 가능하다는 인식 때문에 시장이 심각하게 반응했다. 노정석에 따르면 Bitcoin은 7,600만 원에서 6,000만 원대로 떨어졌고, Satoshi 지갑 이동설까지 돌았다. NSA는 12월 2일 양자내성암호로 즉시 전환하라고 권고했다.</li><li><strong>현대 암호는 계산적 안전성에 기댄다.</strong> RSA는 큰 두 소수의 곱을 소인수분해하기 어렵다는 점에, 타원곡선은 kG에서 k를 역추적하기 어렵다는 점에 기대고 있다. 둘 다 &quot;수학적으로 완전한 안전&quot;이 아니라 &quot;지금 컴퓨터로 너무 오래 걸린다&quot;는 안전이다. 과거에도 512비트가 90년대에 깨져 키 길이를 늘려 왔다.</li><li><strong>키 길이를 늘리는 것은 답이 아니다.</strong> Shor 알고리즘(1994)은 양자컴퓨터로 RSA와 타원곡선을 키 길이와 무관하게 깬다. 영상의 정정 박스도 &quot;현재 권고는 키 늘리기가 아닌 양자 내성 암호 전환&quot;이라고 밝힌다. 노정석은 기하학 기반인 타원곡선(ECDSA, Ed25519, 암호화폐 서명)이 RSA와 다른 알고리즘적 공략에 더 노출될 수 있다고 본다.</li><li><strong>사전학습 손실은 아직 바닥이 보이지 않는다.</strong> Pachocki의 그래프(OpenAI)와 Kaplan의 그래프(Anthropic) 모두 2025~2026년에 손실이 가파르게 떨어지고, 내부 모델은 출시 모델보다 더 아래에 있다. OpenAI 그래프에는 log-perplexity 0.75 부근에 &quot;Solved a Millennium Prize math problem&quot; 기준선이 있다.</li><li><strong>속도 조절 지표를 두고 OpenAI와 Anthropic이 주고받는다.</strong> OpenAI는 손실·퍼플렉시티를 기준으로 제안했다. Anthropic은 손실만으로는 RL 등에서 나오는 역량을 놓친다며 ECI 같은 종합 지표를 함께 쓰자고 답했다. McCandlish는 프런티어 모델도 RL을 포함해 10²⁶ FLOPs 미만으로 학습됐다며, FLOPs 기준 규제의 허점을 지적했다.</li><li><strong>알고리즘 효율이 곱셈으로 쌓인다.</strong> Compute Multiplier는 같은 하드웨어에서도 유효 연산을 키우고, 그 효율을 찾아내는 속도 자체가 빨라지고 있다. compute가 묶여 있어도 발전은 계속될 수 있다는 근거다.</li><li><strong>검증 가능한 영역부터 끝난다.</strong> 행렬 곱셈 지수 ω = 9/4는 상한(2026년 10월)과 하한(OpenAI, Lean)이 맞물린 결과로 소개됐다. 최승준은 Lean 같은 증명 도구가 검증을 싸게 만든 것이 &quot;문제적&quot;이라고 표현한다. 창작처럼 검증이 싼 도메인과 교육처럼 검증이 비싼 도메인 사이의 격차도 벌어지고 있다.</li><li><strong>인간 포트폴리오는 하락하고 있다.</strong> 노정석은 AI가 불과 4~5년 만에 인간 고유의 지적 능력을 거의 다 가져갔다고 본다. 사람들은 추상화 계층 위로 계속 쫓겨나고, &quot;목적 설정·평가·의사결정은 인간이 한다&quot;던 역할도 autonomous company가 덮을 것이라고 전망한다. 인간끼리만 하는 영역(스포츠·예술)에 경제적 가치를 부여하자는 논의와 UBI가 좌우 없이 거론되고, 학부 졸업생 취업은 거의 불가능해졌다고 말한다.</li><li><strong>그래도 token 수요는 늘어난다.</strong> 노정석은 OpenAI·Anthropic 매출 정체를 코딩 인구가 들어올 만큼 다 들어왔기 때문으로 해석한다. 자기 회사에서 AI와 무관하던 직원들에게 워크플로에 연결된 에이전트를 주자 &quot;가혹하게 시켜 댄다&quot;며, 다른 지식노동이 들어오면 compute·RAM·CPU가 한참 더 필요할 것으로 본다.</li></ul>
-<h3>기술적 내용</h3>
-<ul><li><strong>대칭키</strong>: 송수신자가 같은 키와 알고리즘을 쓴다. 빠르지만 키를 처음 전달할 때 유출될 위험이 있다(예: Enigma).</li><li><strong>공개키(비대칭)</strong>: 자물쇠(public key)는 배포하고 열쇠(private key)는 혼자 갖는다. 암호화는 &quot;public으로 잠그고 private으로 연다&quot;, 서명은 &quot;private으로 서명하고 public으로 검증한다&quot;이며 서명은 부인 방지에 쓰인다.</li><li><strong>RSA</strong>: 1,024비트 소수 p, q로 <code>n = p × q</code>(2,048비트, 617자리)를 만든다. <code>φ = (p−1)(q−1)</code>, 공개 지수 <code>e = 65,537</code>, <code>e × d ≡ 1 (mod φ)</code>로 개인키 d를 구한다. 암호화는 <code>c = m^e mod n</code>, 복호화는 <code>m = c^d mod n</code>이며, 페르마의 소정리를 일반화한 오일러 정리에 기반한다. n을 소인수분해하면 d가 바로 나온다.</li><li><strong>타원곡선</strong>: <code>y² = x³ + ax + b</code> 위에서 G를 k번 더해 kG를 만든다. 정방향은 쉽고 역방향(이산로그)은 어렵다. 128비트 보안 수준에서 RSA 3,072비트에 해당하는 보안을 256비트 키로 얻는다(약 1/12).</li><li><strong>TLS·SSH</strong>: public key 교환 → 서명으로 검증 → Diffie-Hellman → 대칭키 암호화 순서다. 실제 통신은 대칭키로 빠르게 한다. 매번 public key로 암호화한다는 비유는 맞지 않는다.</li><li><strong>Shor 알고리즘(1994)</strong>: 양자컴퓨터에서 RSA와 타원곡선을 모두 효율적으로 푼다. 키 길이를 늘려도 막을 수 없어 양자내성암호(PQC)로 전환해야 한다.</li><li><strong>Perplexity</strong>: <code>perplexity = e^loss</code>(cross-entropy). 다음 token을 몇 개 후보 중에서 고르는지로 직관화할 수 있다. 데이터 고유 엔트로피 때문에 도메인마다 바닥이 있다(인간 언어 ≈ 4라는 설, 코딩은 더 낮음).</li><li><strong>GPT-4 학습 연산 추정</strong>: 1.235 × 10²⁵ FLOP(142,969 PF-days)라는 외부 역산이 있다. McCandlish에 따르면 Anthropic의 프런티어 모델은 RL 포함 총연산 10²⁶ FLOPs 미만이다.</li><li><strong>Compute Multiplier</strong>: <code>C × M = 유효 연산</code>이며, 멀티플라이어끼리는 곱해진다.</li><li><strong>ECI(Epoch Capability Index)</strong>: Epoch AI가 만든 종합 역량 지표다. Anthropic은 AECI를 쓴다. 손실이 같아도 ECI가 오를 수 있다.</li><li><strong>행렬 곱셈 지수</strong>: n³(3) → Strassen 1969(2.807) → 상한 ω ≤ 9/4(2026년 10월) → 하한 ω ≥ 9/4(OpenAI, 산술 회로, Lean)로 이어진다. 텐서 기하 쪽 방법으로 풀었다고 한다.</li></ul>
-<h2>시사점과 한계</h2>
-<ul><li><strong>암호 전환 일정이 바뀔 수 있다.</strong> 루머가 사실이 아니더라도 &quot;AI가 계산 복잡도의 지름길을 찾을 수 있다&quot;는 가능성만으로 NSA 권고와 시장 반응이 나왔다. 양자컴퓨터 상용화 시점만 보던 PQC 전환 일정을 AI 기반 암호 해석 가능성까지 넣어 다시 봐야 한다는 신호다. 특히 공개키가 체인에 영구히 남는 암호화폐와 Ed25519·ECDSA 기반 인프라(SSH, GitHub 키)의 노출을 점검할 필요가 있다.</li><li><strong>속도 조절 지표 논쟁은 규제 설계의 문제다.</strong> FLOPs, 손실, ECI 중 무엇을 기준으로 삼느냐에 따라 규제 범위가 크게 달라진다. RL 포함 10²⁶ FLOPs 미만으로도 프런티어가 가능하다면 연산량 기준 규제는 이미 늦었다는 함의가 있다.</li><li><strong>검증 비용이 AI 확산 속도를 가른다.</strong> 수학(Lean)·코딩·창작처럼 검증이 싼 영역은 빠르게 포화되고, 교육처럼 검증이 비싼 영역은 실험조차 어렵다. 연구 현장에서도 시뮬레이션·자동 평가로 검증 비용을 낮출 수 있는 문제부터 AI 효과가 크게 나타날 것으로 보인다.</li><li><strong>개인의 숙련이 사라진다는 문제가 있다.</strong> 모델에 맡긴 일이 &quot;척&quot;으로 남고 머리에 남지 않는다는 최승준의 고백은 AI를 많이 쓰는 연구자·엔지니어 모두에게 해당한다. 판단 틀과 관점은 남는다는 노정석의 반론도 있지만, 무엇을 직접 익힐지 의도적으로 고르는 일이 중요해졌다.</li><li><strong>한계 1: 루머와 시장 수치는 검증되지 않았다.</strong> RSA 2048 파훼 루머, Satoshi 지갑 이동설, Bitcoin 가격, OpenAI·Anthropic ARR은 모두 출연자 발언이나 캡션이며 공식 확인이 없다. 출연자도 &quot;아마 안 풀렸을 가능성이 있다&quot;고 말한다.</li><li><strong>한계 2: 암호 설명은 직관 위주다.</strong> 노정석은 수식을 상당 부분 잊었다고 밝혔고, 발언 중 φ와 나머지 관계나 2,048비트의 자릿수(&quot;600~700자리&quot;, 실제 617자리) 등이 느슨하다. 4096비트 권고 발언은 영상 안 정정 박스가 바로잡았다.</li><li><strong>한계 3: 글을 충분히 소화하지 못한 상태의 논의다.</strong> 최승준은 Pachocki·Amodei·Kaplan의 글을 &quot;꼼꼼히 읽지 못했다&quot;, &quot;반응을 더 봐야 한다&quot;고 여러 번 밝혔다. 행렬 곱셈 하한 증명도 커뮤니티 공인 여부가 미확인이다. 이 노트의 그래프 수치는 화면에서 읽은 대략값이다.</li></ul>
-</article>
+<body id="top">
+
+<header class="masthead">
+  <div class="wrap">
+    <b>AI Frontier Korea · 리서치 노트</b>
+    <span>EP 126 · 2026년 12월 6일 공개</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">Research Report · 암호와 프론티어 AI</span>
+    <h1>RSA가 뚫린다면?<br><em>계산이 오래 걸린다</em>는 안전이 흔들린 한 주</h1>
+    <p class="dek">"프론티어 랩이 RSA 2048을 푼 것 같다"는 루머 하나에 암호화폐 시장이 흔들렸다. 이 루머는 현대 암호가 무엇에 기대고 있는지를 드러냈다. 같은 주에 OpenAI와 Anthropic은 '프론티어 속도 조절'을 어떤 지표로 할지를 두고 글을 주고받았다. 두 이야기를 하나로 엮어 정리했다.</p>
+    <div class="byline">
+      <span>출연 노정석 · 최승준</span>
+      <span>편집 김유진</span>
+      <span>러닝타임 1시간 10분 7초</span>
+      <span>읽는 시간 약 25분</span>
+    </div>
+    <ul class="tags" aria-label="태그">
+      <li>#RSA</li><li>#타원곡선</li><li>#양자내성암호</li><li>#perplexity</li><li>#프론티어속도조절</li><li>#ECI</li><li>#행렬곱셈</li>
+    </ul>
+    <figure class="hero-figure">
+      <img src="assets/bllieby8unc-ts-00-00-45.jpg" alt="노정석(왼쪽)과 최승준(오른쪽)이 마주 앉은 대담 화면" width="1920" height="1080">
+      <figcaption>00:00:45 — 2026년 12월 5일 아침에 녹화한 대담. 왼쪽이 노정석, 오른쪽이 최승준이다.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="abstract">
+      <p>20대에 보안 사업을 했던 노정석은 <strong>대칭키, 공개키, RSA, 타원곡선, 전자서명, TLS/SSH</strong>를 차례로 직관적으로 풀어 설명한다. 결론은 하나다. 현대 암호는 "수학적으로 완전한 안전"이 아니라 <strong>"계산이 오래 걸린다"는 계산적 안전성</strong>에 기대고 있다. 리만 가설까지 푸는 AI라면 알고리즘적 지름길을 찾을 수도 있다고 시장이 판단하기 시작한 것이다.</p>
+      <p>후반에 최승준은 OpenAI Jakub Pachocki의 「퍼플렉시티와 지능」과 Anthropic Jared Kaplan의 「프런티어의 속도 조절을 위한 모델 역량 측정」을 나란히 놓고 읽는다. 그는 <strong>사전학습 손실이 아직 바닥 없이 내려가고 있고, Compute Multiplier(알고리즘 효율)가 쌓이고 있다</strong>는 그래프를 속도 조절 담론의 진짜 메시지로 본다. 두 사람은 모델 역량에 밀려 "내가 무엇을 익혔는가"가 흐려진 연말의 피로감을 털어놓는다. 그래도 코딩 다음으로 다른 지식노동이 들어오면 token 수요는 훨씬 커질 것이라는 말로 대담을 맺는다.</p>
+    </div>
+
+    <dl class="info">
+      <div><dt>채널</dt><dd>AI Frontier Korea (노정석)</dd></div>
+      <div><dt>게시일</dt><dd>2026-12-06</dd></div>
+      <div><dt>녹화 시점</dt><dd>2026년 12월 5일(토) 아침</dd></div>
+      <div><dt>길이</dt><dd>1:10:07 (4,207초)</dd></div>
+    </dl>
+    <div class="watch">
+      <p>원본 영상은 YouTube에서 볼 수 있다. 이 페이지는 외부 콘텐츠를 불러오지 않는다.</p>
+      <a rel="noopener">YouTube에서 보기</a>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <h2>Contents · 목차</h2>
+      <ol>
+        <li><a href="#findings"><b>★</b><span>핵심 발견<small>9가지 요점</small></span></a></li>
+        <li><a href="#part1"><b>01</b><span>루머와 NSA 권고<small>00:00 – 13:00</small></span></a></li>
+        <li><a href="#part2"><b>02</b><span>현대 암호 다시 읽기<small>15:45 – 29:45</small></span></a></li>
+        <li><a href="#part3"><b>03</b><span>암호화폐와 시장의 공포<small>30:45 – 32:20</small></span></a></li>
+        <li><a href="#part4"><b>04</b><span>퍼플렉시티와 속도 조절<small>34:30 – 49:40</small></span></a></li>
+        <li><a href="#part5"><b>05</b><span>예측, 압축, 계산의 한계<small>56:35 – 1:00:45</small></span></a></li>
+        <li><a href="#part6"><b>06</b><span>창작, 검증, 그리고 나<small>1:02:30 – 1:06:30</small></span></a></li>
+        <li><a href="#tech"><b>07</b><span>기술 노트<small>용어와 수식 정리</small></span></a></li>
+        <li><a href="#implications"><b>08</b><span>시사점과 한계<small>무엇을 다시 봐야 하나</small></span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ========== KEY FINDINGS ========== -->
+<section class="findings" id="findings">
+  <div class="wrap">
+    <span class="label">Key Findings</span>
+    <h2>이번 회차에서 가져갈 아홉 가지</h2>
+    <div class="grid-findings">
+      <div class="finding"><div class="n">01</div><h3>루머의 진위보다 시장 반응이 핵심이다</h3><p>RSA 2048 파훼는 확인되지 않았다. 그런데도 "리만 가설을 푸는 AI라면 가능하다"는 인식 때문에 Bitcoin이 7,600만 원에서 6,000만 원대로 떨어졌다. NSA는 12월 2일 양자내성암호(PQC)로 즉시 전환하라고 권고했다.</p></div>
+      <div class="finding"><div class="n">02</div><h3>현대 암호는 계산적 안전성에 기댄다</h3><p>RSA는 소인수분해가, 타원곡선은 kG에서 k를 역추적하는 일이 오래 걸린다는 점에 기댄다. 512비트는 90년대에 이미 깨졌다.</p></div>
+      <div class="finding"><div class="n">03</div><h3>키를 늘리는 것은 답이 아니다</h3><p>Shor 알고리즘(1994)은 키 길이와 무관하게 RSA와 타원곡선을 깬다. 그래서 현재 권고는 키를 늘리는 것이 아니라 PQC로 전환하는 것이다.</p></div>
+      <div class="finding"><div class="n">04</div><h3>사전학습 손실은 아직 바닥이 보이지 않는다</h3><p>OpenAI와 Anthropic의 그래프 모두 2025~2026년에 손실이 가파르게 떨어지고, 내부 모델은 출시 모델보다 더 아래에 있다.</p></div>
+      <div class="finding"><div class="n">05</div><h3>속도 조절 지표를 두고 두 회사가 글을 주고받는다</h3><p>OpenAI는 손실·퍼플렉시티를 기준으로 제안했고, Anthropic은 RL로 얻는 역량까지 담으려면 ECI 같은 종합 지표를 함께 봐야 한다고 답했다.</p></div>
+      <div class="finding"><div class="n">06</div><h3>FLOPs 기준 규제에는 구멍이 있다</h3><p>McCandlish에 따르면 프런티어를 끌어올린 모델도 RL을 포함한 총연산량이 10²⁶ FLOPs 미만이었다.</p></div>
+      <div class="finding"><div class="n">07</div><h3>알고리즘 효율은 서로 곱해진다</h3><p>Compute Multiplier는 같은 하드웨어로도 유효 연산을 키운다. 효율을 찾아내는 속도도 빨라지고 있어서, compute가 묶여 있어도 발전은 이어질 수 있다.</p></div>
+      <div class="finding"><div class="n">08</div><h3>검증할 수 있는 영역부터 끝난다</h3><p>행렬 곱셈 지수 ω = 9/4는 상한과 하한이 맞물린 결과로 소개됐다. Lean처럼 검증을 싸게 만드는 도구가 있는 영역부터 빠르게 포화된다.</p></div>
+      <div class="finding"><div class="n">09</div><h3>그래도 token 수요는 늘어난다</h3><p>OpenAI·Anthropic 매출이 정체한 것은 코딩 인구가 들어올 만큼 다 들어왔기 때문이라는 해석이다. 다른 지식노동이 들어오면 compute가 한참 더 필요해진다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PART 1 ========== -->
+<section class="part" id="part1">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 01 · 루머와 권고</span>
+      <h2>"한 모델이 나올 때마다 기능을 추가하듯" 능력이 늘어난 해</h2>
+      <p class="lede">Navier-Stokes에 이어 리만 가설까지 수학 난제가 연달아 풀렸다. 그다음으로 돈 루머가 "현존 암호 알고리즘이 파훼됐다"는 것이었다.</p>
+    </header>
+
+    <div class="prose">
+      <p>노정석은 2026년 후반을 이렇게 돌아본다. 모델 발표 주기가 짧아지고 RL environment와 데이터셋이 늘면서, 새 모델이 나올 때마다 기능을 추가하듯 능력이 늘었다. 그러던 중 프론티어 랩 하나가 현존 암호 알고리즘을 파훼한 것 같다는 루머가 돌았다. Cloudflare 대표가 호들갑을 떨고 Elon Musk가 거들면서 암호화폐 시장이 크게 빠졌다.</p>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:03:20</span>오늘의 노트: 예측과 압축 그리고 조절</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-03-20.jpg" alt="최승준의 노트 페이지. 제목 '예측과 압축 그리고 조절', 2026년 12월 5일 토요일" loading="lazy" width="1920" height="1080">
+        <figcaption>노트 맨 위에 노란 표시로 "이런저런 소회 먼저…"가 있고, 그 아래로 NSA 양자내성암호 권고 링크와 "퍼플렉시티와 지능(2026년 11월 23일)" 항목이 이어진다.</figcaption>
+      </figure>
+      <p>최승준은 1년 전 Opus 4.5와 Claude Code가 막 뜨던 때를 떠올리며 묻는다. "모델의 역량은 어마어마하게 늘었는데, 개인인 나는 얼마나 성장했나." 이제는 "내가 했다"가 아니라 "하게 했다"고 말하게 됐다고 한다. 연초에 안 되던 일이 지금 되는 것도 내 역량이 늘어서가 아니라 때가 돼서 모델이 풀어 준 것 같다며, 그 우울감도 털어놓는다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:12:45</span>NSA: 양자내성암호로 즉시 전환하라</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-12-45.jpg" alt="NSA 보도자료. 'NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems' 제목이 노랗게 강조되어 있다" loading="lazy" width="1920" height="1080">
+        <figcaption>"IMMEDIATE ACTIONS TO PUSH TOWARD POST-QUANTUM / CYBERSECURITY ADVISORY" 배너 아래 2026년 12월 2일자 보도자료가 있다. 본문 하단에 "Frontier AI companies have engaged with the U.S. government to responsibly disclose recent discoveries…"라는 문장이 일부 보인다.</figcaption>
+      </figure>
+      <p>노정석은 RSA 2048이나 ECDSA 256이 완전히 깨졌다고 보지는 않는다. 다만 "양자컴퓨터 없이도 알고리즘적으로 풀릴 수 있겠구나"라는 느낌이 시장에 퍼졌다고 해석한다. 여기서부터 암호의 원리를 처음부터 설명하기 시작한다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PART 2 ========== -->
+<section class="part" id="part2">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 02 · 암호의 원리</span>
+      <h2>자물쇠는 나눠 주고, 열쇠는 나만 갖는다</h2>
+      <p class="lede">대칭키에서 공개키로, RSA에서 타원곡선으로 이어지는 설명이다. 슬라이드 하단에는 "AI 생성 설명 그래픽"이라는 표기가 있다. 노정석은 수식은 오래돼서 잊었다고 밝히고 직관 위주로 설명했다.</p>
+    </header>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">00:15:45</span>대칭키: 빠르지만 키를 건넬 때 샌다</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-15-45.jpg" alt="대칭 암호화(Enigma) 슬라이드. 같은 키 7 두 개, 빠름과 키 유출 위험 표시" loading="lazy" width="1920" height="1080">
+          <figcaption>"✓ 빠름" / "✗ 키 유출 위험(키를 주고받을 때)"</figcaption>
+        </figure>
+        <p>둘이 7이라는 숫자를 약속하고, 메시지에 7을 더하고 곱하고 나눈 값을 주고받는 방식이다. 연산은 가볍지만 처음에 7을 전달하다 도청당하면 통신 전체가 노출된다. 최승준은 "제2차 세계대전, Enigma 얘기네요"라고 받는다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">00:16:30</span>공개키: 자물쇠를 배포한다</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-16-30.jpg" alt="공개키·비대칭 암호화·RSA 슬라이드. 빨간 private key와 자물쇠 모양 public key" loading="lazy" width="1920" height="1080">
+          <figcaption>상단 태그에 "암호화"와 "서명"이 함께 있다.</figcaption>
+        </figure>
+        <p>공개키 방식은 키 전달 문제를 해결했다. 같은 구조로 콘텐츠 암호화와 "내가 만든 게 확실하다"는 서명이 모두 돌아간다. 최승준은 "공인인증서가 그거죠"라고 연결한다.</p>
+      </article>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:17:15</span>열쇠와 자물쇠: 남이 잠근 상자는 나만 연다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-17-15.jpg" alt="열쇠와 자물쇠 슬라이드. 노정석의 자물쇠로 잠근 상자를 노정석만 열 수 있다" loading="lazy" width="1920" height="1080">
+      </figure>
+      <p>다른 사람이 노정석의 자물쇠로 잠근 상자를 보내면, 열쇠가 없는 최승준은 열 수 없고 노정석만 열 수 있다. 노정석만 봐야 하고 최승준은 보면 안 되는 메시지를, 노정석이 배포한 자물쇠로 잠가 보내는 구조다.</p>
+    </article>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">00:18:10</span>RSA의 출발점: p × q = n</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-18-10.jpg" alt="247을 2, 3, 5, 7, 11, 13으로 차례로 나눠 247 = 13 × 19를 찾는 슬라이드" loading="lazy" width="1920" height="1080">
+          <figcaption><code>247 = 13 × 19</code>, "✓ 쉬움"</figcaption>
+        </figure>
+        <p>세 자리 수는 학교에서 배운 대로 2부터 차례로 나눠 보면 금방 소인수분해된다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">00:18:40</span>큰 소수: 2¹⁰²⁴, 약 300자리</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-18-40.jpg" alt="큰 소수 슬라이드. 소인수분해 어려움, 소수 판별 가능, p 1,024-bit × q 1,024-bit" loading="lazy" width="1920" height="1080">
+          <figcaption>"소인수분해 ✗ 어려움" / "소수 판별 ✓ 가능"</figcaption>
+        </figure>
+        <p>어떤 수가 소수인지 판별하는 알고리즘은 있다. 하지만 1,024비트 소수 두 개를 곱한 2,048비트 수를 다시 쪼개기는 어렵다. 이 비대칭이 RSA의 핵심이다.</p>
+      </article>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:19:14</span>페르마의 소정리에서 오일러 정리로</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-19-14.jpg" alt="페르마의 소정리 a^(p−1) mod p = 1과 이를 n = p×q로 일반화한 오일러 정리 슬라이드" loading="lazy" width="1920" height="1080">
+        <figcaption>위: <code>a^(p−1) ÷ p → 나머지 1</code>(a가 p의 배수가 아닐 때). 아래: <code>a^((p−1)(q−1)) ÷ n → 나머지 1</code>(n = p × q로 일반화).</figcaption>
+      </figure>
+      <p>노정석은 "수학자들이 소수의 성질을 정말 예술적으로 변형했다"고 말한다. RSA 체계 전체가 이 정리 위에 얹혀 있다.</p>
+    </article>
+
+    <article class="scene wide">
+      <h3><span class="ts">00:21:20</span>RSA 키 만들기: e = 65,537</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-21-20.jpg" alt="RSA 키 생성 흐름도. 비밀 영역의 p, q, φ에서 개인키 d를 얻고 공개 영역에 n과 e=65,537을 둔다" loading="lazy" width="1920" height="1080">
+        <figcaption>위쪽 빨간 점선은 "소인수분해"로 n에서 p, q를 되찾으면 개인키가 바로 나온다는 공격 경로다.</figcaption>
+      </figure>
+      <p>비밀 보관 영역에는 p, q(각 1,024비트)와 <code>φ = (p−1)(q−1)</code>이 있고, <code>e × d ÷ φ → 나머지 1</code> 관계로 <strong>개인키 d</strong>를 꺼낸다. 공개 영역에는 <code>n</code>(2,048비트)과 <code>e = 65,537</code>을 둔다. 암호화는 <code>c = m^e mod n</code>, 복호화는 <code>m = c^d mod n</code>이다. 공개 지수 e는 모두가 65,537을 쓰기 때문에, 이 체계를 지켜 주는 원리는 <strong>p와 q가 충분히 크다</strong>는 사실 하나뿐이다.</p>
+    </article>
+
+    <div class="diagram" role="img" aria-label="RSA 키 생성과 공격 경로 요약 흐름">
+      <h4>RSA 한눈에 보기</h4>
+      <p class="sub">정방향(키 생성)은 쉽고, 역방향(n → p, q)이 어렵다는 데서 안전이 나온다.</p>
+      <div class="flow">
+        <span>p, q (각 1,024-bit)</span><i>→</i><span>n = p × q (2,048-bit)</span><i>→</i><span>φ = (p−1)(q−1)</span><i>→</i><span>e·d ≡ 1 (mod φ)</span><i>→</i><span class="hl">개인키 d</span>
+      </div>
+      <div class="flow">
+        <span>공격: n 소인수분해</span><i>→</i><span>p, q 복원</span><i>→</i><span>d 즉시 계산</span>
+      </div>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:21:50</span>RSA 2048: 617자리</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-21-50.jpg" alt="RSA 2048 슬라이드. n = 2,048-bit, 617자리, 소인수분해에 어마어마하게 오래 걸림, 개인키 d 안전" loading="lazy" width="1920" height="1080">
+        <figcaption>"617자리, 소인수분해에 어마어마하게 오래 걸림" · "개인키 d ✓ 안전"</figcaption>
+      </figure>
+      <p>노정석은 말로는 "600~700자리 정도"라고 했지만, 슬라이드에는 <strong>617자리</strong>로 정확히 적혀 있다. 최승준이 "RSA가 사람 이름 세 명인가요?"라고 묻자 노정석은 그렇다고 답한다. 1970년대에 개발된 이 알고리즘이 90년대 Phil Zimmermann의 PGP 공개로 대중화됐다고 회상하고, "해를 검증하기는 쉬운데 계산하기는 어렵다"는 점에서 P–NP의 성질을 띤다고 덧붙인다.</p>
+    </article>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">00:24:00</span>타원곡선: 몇 번 반복했는지 모른다</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-24-00.jpg" alt="타원곡선 y² = x³ + ax + b 위 출발점 G와 결과점 kG. 계산한 사람은 쉽고 밖에서 보는 사람은 어렵다" loading="lazy" width="1920" height="1080">
+          <figcaption><code>y² = x³ + ax + b</code> 위의 G와 kG</figcaption>
+        </figure>
+        <p>계산한 사람은 G를 k번 반복해 kG를 얻으니 쉽다. 밖에서 보는 사람은 kG만 보고 "몇 번째인가?"를 역추적해야 하니 매우 어렵다. 곡선은 x축에 대칭이고, 두 점을 잇는 직선의 교점을 다시 x축 대칭으로 넘기는 과정을 반복한다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">00:24:20</span>같은 보안 수준에 1/12 길이</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-24-20.jpg" alt="키 길이 비교 슬라이드. 128-bit 보안 수준에서 RSA 3,072-bit, 타원곡선 256-bit" loading="lazy" width="1920" height="1080">
+          <figcaption>"곱셈 난이도가 높아 짧은 키로도 같은 수준의 보안"</figcaption>
+        </figure>
+        <p>타원곡선은 기하학적 성질을 쓰기 때문에 256비트 정도의 키로도 충분하다는 합의가 있다.</p>
+      </article>
+    </div>
+
+    <div class="diagram" role="img" aria-label="128비트 보안 수준에서 RSA 3072비트와 타원곡선 256비트 키 길이 비교 막대">
+      <h4>동일 보안 수준(128-bit)에서의 키 길이</h4>
+      <p class="sub">막대 길이는 비트 수에 비례한다. 타원곡선은 RSA의 약 1/12이다.</p>
+      <div class="bars">
+        <div class="bar-row"><span>RSA</span><div class="bar-track"><div class="bar-fill rsa">3,072-bit</div></div></div>
+        <div class="bar-row"><span>타원곡선</span><div class="bar-track"><div class="bar-fill ec">256-bit</div></div></div>
+      </div>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:24:40</span>계산적 안전성: long story short</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-24-40.jpg" alt="계산적 안전성 슬라이드. 수학적으로 완전한 안전에 X, 현대 컴퓨터로 계산이 오래 걸림이 자물쇠로 이어진다" loading="lazy" width="1920" height="1080">
+        <figcaption>"✗ 수학적으로 완전한 안전(이론상 깨는 길은 존재)" → "현대 컴퓨터 → 계산이 오래 걸림 → 자물쇠"</figcaption>
+      </figure>
+      <p>노정석은 이것을 "long story short" 결론이라고 부른다. 현대 암호는 지금 컴퓨터로 너무 오래 걸린다는 이유로 일정 기간 동안 안전할 뿐이다.</p>
+    </article>
+  </div>
+
+  <figure class="pull">
+    <blockquote>현대 암호는 수학적으로 완전히 안전한 게 아니다. 지금의 컴퓨터로는 계산이 너무 오래 걸려서, 그 기간 동안 안전할 뿐이다.</blockquote>
+    <cite>— 노정석의 "long story short" 요지</cite>
+  </figure>
+
+  <div class="wrap">
+    <article class="scene">
+      <h3><span class="ts">00:25:15</span>RSA 키 길이와 '정정' 박스</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-25-15.jpg" alt="RSA 키 길이 슬라이드. 512-bit는 90년대에 깨짐, 2,048-bit 현재 표준, 4,096-bit. 오른쪽 위 빨간 정정 박스" loading="lazy" width="1920" height="1080">
+        <figcaption>하단의 질문 "4,096-bit = post-quantum?"과 오른쪽 위의 빨간 "정정" 박스</figcaption>
+      </figure>
+      <p>512비트는 90년대에 깨졌고, 2,048비트는 현재 표준이며 장기 대비가 논의되고 있다. 4,096비트는 키를 두 배로 늘린 것이다. 오른쪽 위 정정 박스에는 "현재 권고는 키 늘리기가 아닌 양자 내성 암호 전환", "AI가 찾은 격자 공격은 이론상 결과, 권고 유지"라고 적혀 있다. 노정석이 발언 중 "RSA 4096으로 늘리라는 게 권고안"이라고 한 부분을 편집 단계에서 바로잡은 것으로 보인다. 최승준이 "4096이 포스트 퀀텀이냐"고 묻자 노정석도 "그건 아니다"라고 답한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:25:55</span>Shor 알고리즘: 키를 늘려도 못 막는다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-25-55.jpg" alt="Shor algorithm 슬라이드. 디지털 컴퓨터는 RSA 512만 깨지만 양자 컴퓨터는 키 길이와 무관하게 모두 뚫는다" loading="lazy" width="1920" height="1080">
+        <figcaption>"Shor 알고리즘(1994): 양자컴퓨터로 RSA·타원곡선을 모두 풀 수 있어 키를 늘려도 못 막는다"</figcaption>
+      </figure>
+      <p>비트로 계산하는 디지털 컴퓨터는 RSA 512비트까지만 깨고, 2,048·4,096비트는 "키 길이로 막힘"이다. 큐비트를 쓰는 양자 컴퓨터는 셋 모두 "뚫림(키 길이와 무관)"으로 표시된다.</p>
+    </article>
+
+    <div class="table-wrap">
+      <table>
+        <caption>공격자별 RSA 키 길이 내성<small>Shor 알고리즘 슬라이드(00:25:55)를 표로 옮겼다.</small></caption>
+        <thead><tr><th>키 길이</th><th>디지털 컴퓨터</th><th>양자 컴퓨터(Shor)</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><th>512-bit</th><td><span class="pill no">뚫림</span></td><td><span class="pill no">뚫림</span></td><td>90년대에 깨짐</td></tr>
+          <tr><th>2,048-bit</th><td><span class="pill ok">키 길이로 막힘</span></td><td><span class="pill no">뚫림</span></td><td>현재 표준. 루머의 대상</td></tr>
+          <tr><th>4,096-bit</th><td><span class="pill ok">키 길이로 막힘</span></td><td><span class="pill no">뚫림</span></td><td>post-quantum이 아님</td></tr>
+          <tr><th>PQC</th><td><span class="pill ok">—</span></td><td><span class="pill q">권고 대상</span></td><td>NSA 즉시 전환 권고</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:26:55</span>암호화와 서명은 방향이 반대다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-26-55.jpg" alt="암호화(public 잠금 → private 열기)와 서명(private 서명 → public 검증)을 위아래로 비교한 슬라이드" loading="lazy" width="1920" height="1080">
+      </figure>
+      <div class="compare">
+        <div><h5>암호화 · 비밀 유지</h5><p>최승준이 노정석의 public key로 잠가 보내면, 노정석만 private key로 연다.</p><div class="flow"><span>public 잠금</span><i>→</i><span class="hl">private 열기</span></div></div>
+        <div><h5>서명 · 보낸 사람 확인</h5><p>노정석이 해시를 private key로 계산한 signature를 붙여 보내면, 받는 쪽이 public key로 검증한다.</p><div class="flow"><span>private 서명</span><i>→</i><span class="hl">public 검증 ✓</span></div></div>
+      </div>
+      <p>노정석은 서명이 <strong>부인 방지</strong> 용도로 만들어진 시스템이라고 설명한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:28:25</span>TLS·SSH: 공개키로 대칭키를 안전하게 만든다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-28-25.jpg" alt="TLS·SSH 슬라이드. public key 교환, 서명 검증, Diffie-Hellman, 대칭키 암호화 순서. 양쪽에 같은 키 7" loading="lazy" width="1920" height="1080">
+        <figcaption>하단 점선 박스의 "보낼 때마다 public key로 encrypt"는 실제로 그렇게 동작하지 않는다는 오해를 표시한 것이다.</figcaption>
+      </figure>
+      <div class="flow"><span>public key 교환</span><i>→</i><span>서명으로 검증</span><i>→</i><span>Diffie-Hellman</span><i>→</i><span class="hl">대칭키 암호화</span></div>
+      <p>실제 통신은 양쪽에 같은 대칭키(7)를 만든 뒤 그 키로 빠르게 한다. 최승준은 "처음 난이도가 높은 게 뚫리면 그다음은 상대적으로 쉬워진다는 얘기"라고 정리한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:29:45</span>ECDSA·Ed25519: RSA와 다른 공략 경로</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-29-45.jpg" alt="타원곡선(기하학)과 RSA(p × q = n, 소인수분해)가 ≠로 놓인 슬라이드" loading="lazy" width="1920" height="1080">
+      </figure>
+      <p>GitHub에 키를 올리거나 <code>ssh-keygen</code>을 돌릴 때 나오는 <strong>Ed25519</strong>와 ECDSA는 타원곡선 방식이다. 노정석은 이 방식이 기하학 알고리즘을 쓰기 때문에 RSA와는 다른 알고리즘적 공략이 통할 가능성이 더 크다고 본다. 과거 512비트가 풀렸듯 "2048에도 다른 형태의 알고리즘 혁신이 있을 수 있겠다"는 것이 지금 시장의 생각이라고 전한다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== PART 3 ========== -->
+<section class="part" id="part3">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 03 · 암호화폐</span>
+      <h2>체인에 영구히 남는 public key</h2>
+      <p class="lede">트랜잭션을 한 번이라도 만들면 그 사람의 public key는 원장에 남는다. 초지능이 거기서 private key로 가는 길을 찾을 수 있다고 시장은 걱정하기 시작했다.</p>
+    </header>
+
+    <article class="scene">
+      <h3><span class="ts">00:30:45</span>Bitcoin·Ethereum: public key에서 private key로?</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-30-45.jpg" alt="Ethereum·Bitcoin 슬라이드. 원장 블록의 public key에서 superintelligence를 거쳐 private key로 가는 점선 화살표, '미확인 · 안 풀렸을 가능성' 표시" loading="lazy" width="1920" height="1080">
+        <figcaption>"superintelligence → 기존 복잡도 → ? → private key" / "다른 파훼 경로 가능성?" / 타원곡선 아이콘의 "미확인 · 안 풀렸을 가능성"</figcaption>
+      </figure>
+      <p>노정석은 실제로 풀렸는지에 대해 "저도 답을 못 한다, 아마 안 풀렸을 가능성이 있다"고 선을 긋는다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:32:20</span>Satoshi 지갑 이동설과 시장 급락</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-32-20.jpg" alt="대담 화면 하단에 'Satoshi 시절 지갑 · 총량의 약 5% · 십몇 년 만에 움직임?' 캡션" loading="lazy" width="1920" height="1080">
+        <figcaption>캡션: "Satoshi 시절 지갑 · 총량의 약 5% · 십몇 년 만에 움직임?"</figcaption>
+      </figure>
+      <p>노정석에 따르면 Bitcoin은 루머 직후 <strong>7,600만 원에서 7,000만 원</strong>으로 떨어졌고, 하루 뒤 한 번 더 빠져 <strong>6,000만 원대</strong>가 됐다. 약 5년 전 가격이다. 공개 키가 노출된 Satoshi 시절 지갑에서 코인이 움직인다는 주장이 Twitter에서 돌고 있지만, 그 지갑이 진짜인지 확인할 방법은 없다.</p>
+      <p>그는 "AGI pill을 맞은 사람으로서" 진전 가능성이 낮지 않다고 보고 암호화폐 포지션을 잠깐 줄였다고 밝힌다. 최승준은 데이터센터·GPU 때처럼 공포가 먼저 가격에 반영되는 기시감이 있다고 덧붙인다.</p>
+    </article>
+
+    <div class="callout warn">
+      <span class="ct">⚠ 검증 상태</span>
+      <p>RSA 2048 파훼 루머, Satoshi 지갑 이동설, Bitcoin 가격은 모두 출연자의 발언이나 캡션에 나온 내용이며, 이 리포트에서 따로 검증하지 않았다. 출연자들도 루머가 "확인되지 않았다"고 여러 번 말한다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PART 4 ========== -->
+<section class="part" id="part4">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 04 · 속도 조절</span>
+      <h2>퍼플렉시티 0.75 아래에서 벌어지는 일</h2>
+      <p class="lede">OpenAI 최고과학자가 손실 그래프를 공개했고, scaling law 제1저자인 Kaplan이 답글을 냈다. 최승준은 이 흐름을 두고 "주거니 받거니 하는 느낌"이라고 말한다.</p>
+    </header>
+
+    <article class="scene wide">
+      <h3><span class="ts">00:34:30</span>Jakub Pachocki, 「퍼플렉시티와 지능」</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-34-30.jpg" alt="OpenAI Base model log-perplexity 그래프. 2022~2026년, 0.7~1.05 범위, 능력 기준선과 모델 점들, 맨 아래 Internal model" loading="lazy" width="1920" height="1080">
+        <figcaption>점선 기준선(위에서부터): Fluent conversation → Benefits from thinking before answering → Useful coder → Cybersecurity expert → Solved a Millennium Prize math problem</figcaption>
+      </figure>
+      <p>모델 점은 GPT-3.5 → GPT-4 → GPT-4 Turbo → GPT-4o/o1 → GPT-4.5 → GPT-4.1/o3 → GPT-5/5.1 → GPT-5.2 → GPT-5.3-Codex/5.4 → GPT-5.5 → GPT-5.6 Sol → GPT-6 Astra → GPT-6.2 Astra 순서로 찍혀 있다. 맨 아래 0.75 밑에 "Internal model"이 있다. 최승준은 손실이 GPT-4.5에서 크게 내려갔다가 GPT-4.1/o3에서 한 번 거꾸로 올라갔고, 올해 중순 이후 급격히 떨어졌다고 짚는다.</p>
+      <p>약 0.75에서 Millennium Prize급 문제(Navier-Stokes, 리만)가 풀리기 시작했는데, 내부 모델은 그보다 더 아래에 있다. "여기서부터는 속도를 조절해야 하지 않느냐"는 것이 Pachocki 글의 제안이다. 이런 숫자를 공개한 것 자체가 투명성을 높였다는 평가도 받았다고 한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:35:55</span>loss, e^loss, perplexity</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-35-55.jpg" alt="퍼플렉시티 개념 슬라이드. loss → e^loss = perplexity, 다음 token 후보 수, 4개 → 3개 중에서 = 확신 증가" loading="lazy" width="1920" height="1080">
+        <figcaption>"pre-training loss ↓ → perplexity ↓ → 후보 축소 · 예측 확신 ↑"</figcaption>
+      </figure>
+      <p>노정석은 퍼플렉시티를 "다음 단어를 대략 몇 개 안에서 고르느냐"로 설명한다. 이 그래프는 RL 전 <strong>base model</strong> 기준이라는 점도 짚는다. 그래프를 보고 그는 "pre-training도 한계 없이 계속 내려가네요"라고 반응한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:38:52</span>GPT-4의 실제 학습 FLOPs를 역산하다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-38-52.jpg" alt="'We found the real training FLOPs of GPT-4' 웹페이지. 숫자 카드 9/9, 142,969 PF-days, 1.24 × 10²⁵ FLOP, 14,160×" loading="lazy" width="1920" height="1080">
+        <figcaption>"GPT-4's training compute is 1.235 × 10²⁵ FLOP" — 카드: <code>9/9</code>, <code>142,969</code> PF-days, <code>1.24 × 10²⁵</code>, <code>14,160×</code></figcaption>
+      </figure>
+      <p>GPT-4 시절 OpenAI 글에 들어 있던 인터랙티브 노트북에서 숫자를 역산해 "GPT-4는 10²⁵ FLOPs 정도로 학습됐다"는 추정이 타임라인에 돌았다. "GPT-4.5 때 pre-training을 계속했으면 여기까지 갔을 것"이라는 농담도 있었다고 한다.</p>
+      <p>최승준은 이런 숫자를 공개하는 이유를 "RSI가 코앞이거나 이미 일어나고 있으니 속도 조절의 의제를 먼저 설정하려는 것"으로 읽는다. 노정석은 미국 두 회사가 멈춘다고 중국이 멈추지는 않는다고 응수한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:41:29</span>Dario Amodei, 「We Must Pace the Frontier, Part 2」</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-41-29.jpg" alt="Dario Amodei 글의 한국어 번역 화면. 'AI를 안전하게 개발할 수 있다는 믿음의 근거는 무엇인가?'가 노랗게 강조됨" loading="lazy" width="1920" height="1080">
+        <figcaption>11월 30일 공개. 노란 강조: "AI를 안전하게 개발할 수 있다는 믿음의 근거는 무엇인가?"</figcaption>
+      </figure>
+      <p>본문에는 "그들은 한편으로는 위험을 줄이는 방향으로, 다른 한편으로는 타임라인을 가속하는 방향으로 동시에 움직이고 있다" 같은 문장이 보인다. 최승준은 "멈춘다고 하고서는 가속하는 것 아니냐, 당신들 말을 어떻게 믿느냐"는 반응이 많아 세간의 평이 좋지 않았다고 전한다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:43:23</span>Sam McCandlish: 10²⁶ FLOPs 미만, RL 포함</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-43-23.jpg" alt="Kaplan 글 도입부의 McCandlish 관련 답변과 '복습: 컴퓨트 멀티플라이어' 차트. 2024.7부터 2026.10까지 가파르게 상승" loading="lazy" width="1920" height="1080">
+        <figcaption>"사전학습 컴퓨트 멀티플라이어 추이(코드 영역) — 효율을 찾아내는 속도 자체가 빨라지고 있다"</figcaption>
+      </figure>
+      <p>최승준에 따르면 McCandlish는 "프런티어를 한 단계 끌어올린 모델들도 <strong>10²⁶ FLOPs 미만</strong>으로 학습됐다"며, 10²⁶ 이상에만 적용되는 규제는 강력한 모델을 놓칠 수 있다고 말했다. 댓글로 확인해 보니 이 숫자는 <strong>RL까지 포함한 총연산량</strong>이었다. 화면 상단의 "네, 사전학습과 강화학습(RL)을 모두 포함한 전체 학습 과정의 연산량입니다"가 그 답변이다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:44:30</span>Compute Multiplier: 멀티플라이어는 서로 곱해진다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-44-30.jpg" alt="컴퓨팅 단위 C × 멀티플라이어 M = 유효 컴퓨팅 단위. 작은 격자가 큰 격자로 불어나는 도식" loading="lazy" width="1920" height="1080">
+        <figcaption><code>C × M = 유효 컴퓨팅 단위</code> — "멀티플라이어는 서로 곱해진다"</figcaption>
+      </figure>
+      <p>IPO 때 화제가 된 개념이다. 최승준은 같은 하드웨어로도 알고리즘 혁신이 유효 연산을 키우며, 지금은 오토 리서치가 효율적으로 돌아가는 수준까지 왔다고 설명한다. 노정석은 DeepSeek의 sparse attention과 sliding window처럼 메모리와 연산을 줄이는 혁신이 여러 영역에 쌓인 것이 바로 이 Multiplier라고 덧붙인다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:45:35</span>Jared Kaplan, 「프런티어의 속도 조절을 위한 모델 역량 측정」</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-45-35.jpg" alt="Anthropic 글 한국어판 첫 화면. 재러드 캐플런, 게시일 2026년 12월 4일, 목차 네 항목" loading="lazy" width="1920" height="1080">
+        <figcaption>목차: ① 손실과 ECI의 시간에 따른 추세 ② 속도 조절 지표로서 손실의 장점 ③ 손실의 단점 ④ 우리의 제안</figcaption>
+      </figure>
+    </article>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">00:46:00</span>OpenAI 사전학습 손실 곡선</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-46-00.jpg" alt="Kaplan 글 그림 1의 OpenAI 패널. 손실 0.70~1.00, GPT-3.5 약 0.98에서 GPT-6.2 Astra 약 0.76, 그 아래 미출시 내부 모델" loading="lazy" width="1920" height="1080">
+          <figcaption>"데이터셋과 단위가 다르므로 OpenAI와 Anthropic 사이에 높이를 비교할 수 없다"</figcaption>
+        </figure>
+        <p>GPT-3.5(약 0.98)에서 GPT-4.5(약 0.88)로 내려갔다가 GPT-5/5.1에서 한 번 올라가고, GPT-6.2 Astra(약 0.76)까지 가파르게 떨어진다. 최승준은 Anthropic 쪽 곡선은 이런 반등 없이 쭉 떨어진다고 비교한다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">00:46:20</span>ECI: 두 회사를 한 축에</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-46-20.jpg" alt="Anthropic ECI 그래프(약 120~190). Claude 2·GPT-4에서 GPT-6.2 Astra까지, 맨 위에 Anthropic 내부 모델" loading="lazy" width="1920" height="1080">
+          <figcaption>Anthropic 최고 출시·OpenAI 최고 출시·기타·내부 모델</figcaption>
+        </figure>
+        <p><strong>ECI(Epoch Capability Index)</strong>는 Epoch AI의 종합 역량 지표다. OpenAI도 자체 버전을 가진 것 같고, Anthropic은 AECI라는 표현을 반복해서 쓴다.</p>
+      </article>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:46:45</span>손실이 같아도 ECI는 달라진다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-46-45.jpg" alt="가로축 사전학습 손실 0.95→0.75, 세로축 Anthropic ECI. GPT-4에서 GPT-5.2 구간은 손실 변화 대비 ECI 급등, 오른쪽 끝 미출시 모델(ECI 없음)" loading="lazy" width="1920" height="1080">
+        <figcaption>GPT-4에서 GPT-5.2로 가는 구간은 손실이 크게 줄지 않았는데도 ECI가 가파르게 오른다.</figcaption>
+      </figure>
+      <p>최승준이 정리한 Kaplan의 요지는 이렇다. <strong>loss와 perplexity는 사전학습의 진전만 반영한다.</strong> RL 등으로 손실이 같아도 역량(ECI)이 높아지는 경우가 있으므로, OpenAI가 설정한 손실 지표만으로 속도를 조절해서는 안 되고 종합 지표를 함께 봐야 한다.</p>
+    </article>
+
+    <div class="table-wrap">
+      <table>
+        <caption>속도 조절 지표 비교<small>대담에서 언급된 세 가지 후보를 정리했다.</small></caption>
+        <thead><tr><th>지표</th><th>무엇을 재나</th><th>제안·언급</th><th>약점(대담 기준)</th></tr></thead>
+        <tbody>
+          <tr><th>학습 FLOPs</th><td>총연산량</td><td>기존 규제 기준(10²⁶)</td><td>RL 포함 10²⁶ 미만으로도 프런티어 도달(McCandlish)</td></tr>
+          <tr><th>Loss / Perplexity</th><td>사전학습 진전</td><td>OpenAI · Pachocki</td><td>RL 등 사후 학습으로 얻는 역량을 놓친다</td></tr>
+          <tr><th>ECI / AECI</th><td>종합 역량</td><td>Anthropic · Kaplan</td><td>미출시 모델은 ECI가 없다(그래프 표기)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">00:47:15</span>더 큰 모델일수록 더 잘 정렬된 것으로 평가됨</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-47-15.jpg" alt="비정렬 행동 점수 그래프(낮을수록 좋음). Haiku 5.5 3.19, Sonnet 5.5 3.10, Opus 5.5 2.79, Fable 5.2 2.67" loading="lazy" width="1920" height="1080">
+        <figcaption>비정렬 행동 점수(1–10, 낮을수록 좋음): Haiku 5.5 3.19 → Sonnet 5.5 3.10 → Opus 5.5 2.79 → Fable 5.2 2.67</figcaption>
+      </figure>
+      <p>본문에는 "다만 이는 시사적인 증거에 그칠 수밖에 없다. 각 실행이 동일하지 않았고, Fable 5.2는 평가 인식 점수가 가장 높기 때문이다"라는 단서가 붙어 있다. 대담에서는 이 그래프를 따로 논의하지 않았다. 최승준은 아직 충분히 소화하지 못했으니 반응을 더 봐야 한다고 말한다. 두 사람 모두 프론티어 랩이 내는 "규제해야 한다/말아야 한다"는 엇갈린 메시지에 피로감을 느낀다고 털어놓는다.</p>
+    </article>
+
+    <article class="scene">
+      <h3><span class="ts">00:49:40</span>OpenAI ARR 정체와 시장 폭락</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-49-40.jpg" alt="대담 화면 하단 캡션 'OpenAI ARR 약 500억 달러 / Anthropic 연말 예측 약 1,000억 달러'" loading="lazy" width="1920" height="1080">
+        <figcaption>"OpenAI ARR 약 500억 달러 / Anthropic 연말 예측 약 1,000억 달러"</figcaption>
+      </figure>
+      <p>노정석은 속도 조절 담론 뒤에 선한 이타주의와 상업주의가 함께 있다고 본다. 주가는 미래 현금흐름을 할인한 값이라 성장 내러티브가 깨지면 무너진다. 그는 전날 미국 증시가 폭락한 이유로 <strong>OpenAI ARR이 약 500억 달러에서 3개월째 늘지 않았다</strong>는 내러티브를 꼽는다. Anthropic 연말 ARR 예측(1,000억 달러), IPO 시점 컨센서스(800억 달러)와 대비되면서 "TAM이 지구 전체라더니 그 정도는 아니네"라는 판단이 퍼졌다는 것이다.</p>
+      <p>반대 방향의 신호도 있다. 리만 가설, Google의 Med-Gemini·Cell-Gemini, 장수 연구가 그렇다. 그래서 그의 결론은 "버블이 터지는 건지 혁명이 일어나는 건지 모르겠다, 둘 다 0은 아니다"이다.</p>
+    </article>
+  </div>
+
+  <figure class="pull">
+    <blockquote>버블이 터지는 건지 혁명이 일어나는 건지 모르겠다. 둘 다 0은 아니다.</blockquote>
+    <cite>— 노정석, 00:49:40 무렵</cite>
+  </figure>
+</section>
+
+<!-- ========== PART 5 ========== -->
+<section class="part" id="part5">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 05 · 예측과 압축</span>
+      <h2>계산의 한계를 알아 가는 여정</h2>
+      <p class="lede">예측은 압축이고, 압축은 일반화다. 올해 여러 분야에서 반복된 결과는 "무엇이 안 되는지, 얼마까지 가능한지"를 증명하는 것이었다.</p>
+    </header>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">00:56:35</span>퍼플렉시티의 바닥</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-56-35.jpg" alt="인간의 언어는 다음 단어가 여러 갈래로 갈라지고, coding은 if 다음에 else/then만 와서 perplexity가 낮다는 도식" loading="lazy" width="1920" height="1080">
+          <figcaption>"coding — perplexity ↓ 선택 공간이 작음"</figcaption>
+        </figure>
+        <p>cross-entropy에는 데이터 고유의 엔트로피가 있어서 손실이 0까지 끝없이 내려갈 수는 없다. 노정석은 인간 언어의 퍼플렉시티 바닥이 4 정도라는 이야기를 들은 적이 있다며, <strong>도메인마다 바닥이 따로 있다</strong>고 해석한다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">00:57:20</span>예측 = 압축</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-00-57-20.jpg" alt="많은 숫자를 외우는 대신 공식 하나로 압축하면 아직 안 본 값까지 예측할 수 있다는 도식" loading="lazy" width="1920" height="1080">
+          <figcaption>"공식 하나(일반화 = 압축)" → "아직 안 본 값까지 예측"</figcaption>
+        </figure>
+        <p>엄청난 압축은 데이터를 담는 게 아니라 일반화할 수 있는 무언가를 담는 것이고, 그게 곧 예측이다. 노정석은 "예측과 압축이 사실상 똑같은 얘기였네요"라고 받는다.</p>
+      </article>
+    </div>
+
+    <div class="prose">
+      <p>최승준은 이것이 Chollet 등이 오래 해 온 이야기라고 말한다. 그 능력이 이제 "조절하자"고 할 만큼 커졌다는 점에서 방향은 일관되지만, 시장이 어떻게 열릴지는 훨씬 혼란스럽다는 것이다.</p>
+    </div>
+
+    <article class="scene wide">
+      <h3><span class="ts">00:59:15</span>행렬 곱셈 지수 ω = 9/4: 상한과 하한이 맞물리다</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-00-59-15.jpg" alt="'The matrix multiplication exponent is nine fourths' 도식. ω 축에 3, 2.807, 2.25. 상한 ω ≤ 9/4(2026년 10월), 하한 ω ≥ 9/4(OpenAI)" loading="lazy" width="1920" height="1080">
+        <figcaption>결론: "상한과 하한이 9/4(2.25)에서 맞물림"</figcaption>
+      </figure>
+      <p>최승준은 2×2 행렬 곱셈을 8번에서 7번으로 줄인 Strassen 이후의 흐름을 설명한다. 상한은 "얼마나 빠른 알고리즘을 발견할 수 있느냐", 하한은 "얼마나 빠른 알고리즘이 존재할 수 있느냐"의 문제다. 수학자들은 이론적 지수를 2로 내다봤는데, 이번에는 계산 복잡도 이론이 아니라 <strong>텐서 기하</strong> 쪽 방법으로 풀었다고 한다. 하한 증명은 Lean으로 나왔지만 커뮤니티 전체가 인정했는지는 아직 모른다고 덧붙인다.</p>
+    </article>
+
+    <div class="diagram" role="img" aria-label="행렬 곱셈 지수 ω의 변천: 3, 2.807, 2.25, 그리고 예상치 2">
+      <h4>행렬 곱셈 복잡도 지수 ω의 이동</h4>
+      <p class="sub">오른쪽으로 갈수록 빠르다. 점선 점은 수학자들이 예상해 온 이론값이다.</p>
+      <div class="axis">
+        <div class="tick"><b>3</b>n³<br>단순 곱셈</div>
+        <div class="tick"><b>2.807</b>Strassen<br>1969</div>
+        <div class="tick hot"><b>2.25</b>ω = 9/4<br>상한 = 하한</div>
+        <div class="tick ghost"><b>2</b>이론적<br>예상치</div>
+      </div>
+      <div class="axis-note"><span>← 느림</span><span>빠름 →</span></div>
+    </div>
+
+    <article class="scene">
+      <h3><span class="ts">01:00:45</span>"계산(의 한계)이란 무엇인지 알아 가는 여정"</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-01-00-45.jpg" alt="OpenAI 'is nine fourths'(November 24, 2026) 글을 정리한 노트. 최승준의 메모가 노랗게 강조되어 있다" loading="lazy" width="1920" height="1080">
+        <figcaption>노란 메모: "계산 복잡도에 관한 이야기가 반복되는 느낌. 계산(의 한계)이란 무엇인지를 알아가는 여정?"</figcaption>
+      </figure>
+      <p>최승준은 올해 "무엇이 안 되는지, 얼마까지 가능한지"를 증명하는 결과가 암호를 포함해 여기저기서 반복된다고 본다. 비슷한 방법론으로 산술 관련 다른 수학 문제를 돌파한 프리프린트도 여럿 나왔다. 2.25가 당장 GPU를 빠르게 하지는 않는다. 하지만 compute가 묶여 있어도 알고리즘 발전은 계속될 것이라는 신호로 읽는다.</p>
+    </article>
+  </div>
+
+  <figure class="pull">
+    <blockquote>Lean이 문제인 것 같다. 증명 도구를 줘서 검증 가능해진 게 문제적이게 됐다.</blockquote>
+    <cite>— 최승준. 노정석은 "검증 가능한 게 생기면 그건 끝난다"는 평소 주장으로 받는다.</cite>
+  </figure>
+</section>
+
+<!-- ========== PART 6 ========== -->
+<section class="part" id="part6">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 06 · 창작과 검증</span>
+      <h2>1년 만에 전혀 다른 결과를 내는 같은 사람들</h2>
+      <p class="lede">창작 코딩 작품의 질이 1년 사이 확연히 올랐다. 그 변화를 보며 최승준은 결과를 가른 것이 결국 모델 역량이고, 자신의 프롬프팅은 작은 몫이었다고 고민한다.</p>
+    </header>
+
+    <div class="pair">
+      <article class="scene">
+        <h3><span class="ts">01:02:30</span>"The Longest Second"</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-01-02-30.jpg" alt="웹 기반 발표물 'The Longest Second'. 어두운 우주 배경 위의 빛줄기와 'Then as light, through a glass thread…' 문구" loading="lazy" width="1920" height="1080">
+          <figcaption>"Then as light, through a glass thread…"</figcaption>
+        </figure>
+        <p>최승준은 Opus 5.6·Sonnet 5.6(Next)을 둘러싼 타임라인 하이프와 함께, 지난주 바이럴된 "The Last Boring Slide"처럼 요즘 발표 자료가 GPU를 많이 쓰며 화려해졌다고 소개한다.</p>
+      </article>
+      <article class="scene">
+        <h3><span class="ts">01:02:52</span>Codevember 2026</h3>
+        <figure>
+          <img src="assets/bllieby8unc-ts-01-02-52.jpg" alt="Codevember 2026 작품 그리드. Orrery부터 Veil까지 3D·생성 그래픽 썸네일" loading="lazy" width="1920" height="1080">
+          <figcaption>6번 Orrery부터 25번 Veil까지: Hollow, Tesseract, Membrane, Caustic, Rust, Feather, Labyrinth…</figcaption>
+        </figure>
+        <p>1월 Genuary, 11월 Codevember 같은 행사에서 올해 작품의 품질이 작년보다 확연히 올라갔다. 라우팅된 모델이 아니라 Opus 5.5나 Fable 5.2 수준에서 나온 예시도 기가 막히다고 한다.</p>
+      </article>
+    </div>
+
+    <article class="scene wide">
+      <h3><span class="ts">01:06:30</span>반향정위: 검증이 싼 곳과 비싼 곳의 격차</h3>
+      <figure>
+        <img src="assets/bllieby8unc-ts-01-06-30.jpg" alt="반향정위(echolocation) 도식. 왼쪽 창작은 박쥐 떼가 동굴을 훑어 verification 저렴, 오른쪽 교육은 검은 덩어리와 ? 표시로 verification 어려움, 사이에 '도메인 격차'" loading="lazy" width="1920" height="1080">
+        <figcaption>왼쪽 <strong>창작</strong>: "verification 저렴" · 오른쪽 <strong>교육</strong>: "verification 어려움" · 둘 사이 빨간 화살표: "도메인 격차"</figcaption>
+      </figure>
+      <p>창작 같은 영역에서는 새 모델이 나오면 바로 다음 날부터 사람들이 떼로 실험해 무엇이 가능한지 금방 알아낸다. 교육처럼 짧은 시간에 많은 실험을 할 수 없는 영역도 있다. 최승준은 그 격차가 지금 어마어마하게 벌어지고 있다고 말하고, 노정석은 이를 "verification이 저렴한 곳과 어려운 곳의 갈림길"이라고 바꿔 말한다.</p>
+    </article>
+
+    <div class="callout gold">
+      <span class="ct">인간 포트폴리오에 대한 대화</span>
+      <p>노정석은 AI가 불과 4~5년 만에 인간 고유의 지적 능력을 거의 다 가져갔다고 본다. 사람은 추상화 계층 위로 계속 밀려나고, "목적 설정·평가·의사결정은 인간이 한다"던 역할도 autonomous company가 덮을 것이라고 전망한다. 인간끼리만 하는 영역(스포츠·예술)에 경제적 가치를 부여하자는 논의와 UBI가 진영을 가리지 않고 거론되며, 학부 졸업생 취업은 거의 불가능해졌다고 말한다.</p>
+      <p>그래도 그는 token 수요가 늘어난다고 본다. 자기 회사에서 AI와 무관하던 직원들에게 워크플로에 연결된 에이전트를 주자 "가혹하게 시켜 댄다"는 것이다. 코딩 다음으로 다른 지식노동이 들어오면 compute·RAM·CPU가 한참 더 필요해질 것이라고 전망한다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TECH ========== -->
+<section class="part" id="tech">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 07 · Technical Notes</span>
+      <h2>용어와 수식 한 장 정리</h2>
+      <p class="lede">대담과 슬라이드에 나온 개념을 참고용으로 압축했다. 수식은 슬라이드를 기준으로 했다.</p>
+    </header>
+    <div class="glossary">
+      <div class="term"><h4>대칭키</h4><p>송신자와 수신자가 같은 키와 알고리즘을 쓴다. 빠르지만 키를 처음 전달할 때 유출될 위험이 있다(예: Enigma).</p></div>
+      <div class="term"><h4>공개키(비대칭)</h4><p>자물쇠(public key)는 배포하고 열쇠(private key)는 혼자 갖는다. 암호화는 public으로 잠그고 private으로 연다. 서명은 private으로 서명하고 public으로 검증하며, 부인 방지에 쓰인다.</p></div>
+      <div class="term"><h4>RSA</h4><p>1,024비트 소수 p, q로 <code>n = p × q</code>(2,048비트, 617자리)를 만든다. <code>φ = (p−1)(q−1)</code>, <code>e = 65,537</code>, <code>e·d ≡ 1 (mod φ)</code>. 암호화는 <code>c = m^e mod n</code>, 복호화는 <code>m = c^d mod n</code>이다.</p></div>
+      <div class="term"><h4>타원곡선</h4><p><code>y² = x³ + ax + b</code> 위에서 G를 k번 더해 kG를 만든다. 역방향(이산로그)이 어렵다. 256비트 키로 RSA 3,072비트와 같은 128비트 보안 수준을 얻는다.</p></div>
+      <div class="term"><h4>TLS · SSH</h4><p>public key 교환 → 서명으로 검증 → Diffie-Hellman → 대칭키 암호화 순서로 진행된다. 실제 통신은 대칭키로 한다.</p></div>
+      <div class="term"><h4>Shor 알고리즘(1994)</h4><p>양자컴퓨터에서 RSA와 타원곡선을 모두 효율적으로 푼다. 키 길이를 늘려도 막을 수 없어 PQC로 전환해야 한다.</p></div>
+      <div class="term"><h4>Perplexity</h4><p><code>perplexity = e^loss</code>(cross-entropy). 다음 token을 몇 개 후보 중에서 고르는지로 이해할 수 있다. 도메인마다 바닥이 있다(인간 언어 ≈ 4라는 설이 있고, 코딩은 더 낮다).</p></div>
+      <div class="term"><h4>학습 연산량</h4><p>GPT-4는 1.235 × 10²⁵ FLOP(142,969 PF-days)이라는 외부 역산이 있다. Anthropic의 프런티어 모델은 RL을 포함해 10²⁶ FLOPs 미만이라고 한다(McCandlish).</p></div>
+      <div class="term"><h4>Compute Multiplier</h4><p><code>C × M = 유효 연산</code>. 멀티플라이어끼리는 곱해지고, 효율을 찾아내는 속도도 빨라지고 있다.</p></div>
+      <div class="term"><h4>ECI</h4><p>Epoch Capability Index. Epoch AI가 만든 종합 역량 지표이며, Anthropic은 AECI를 쓴다. 손실이 같아도 ECI는 오를 수 있다.</p></div>
+      <div class="term"><h4>행렬 곱셈 지수 ω</h4><p>3 → 2.807(Strassen, 1969) → 상한 ω ≤ 9/4(2026년 10월) → 하한 ω ≥ 9/4(OpenAI, 산술 회로, Lean). 텐서 기하 쪽 방법으로 풀었다고 한다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== IMPLICATIONS ========== -->
+<section class="part" id="implications">
+  <div class="wrap">
+    <header class="part-head">
+      <span class="label">Part 08 · Implications</span>
+      <h2>무엇을 다시 봐야 하나</h2>
+      <p class="lede">루머가 사실이 아니더라도, 가능성이 거론되는 것만으로 권고가 나오고 시장이 움직였다.</p>
+    </header>
+
+    <div class="impl">
+      <article><div class="ic">①</div><div><h4>암호 전환 일정을 다시 잡아야 한다</h4><p>양자컴퓨터 상용화 시점만 보던 PQC 전환 일정에 AI 기반 암호 해석 가능성까지 넣어야 한다. 특히 공개키가 체인에 영구히 남는 암호화폐와 Ed25519·ECDSA 기반 인프라(SSH, GitHub 키)를 점검할 필요가 있다.</p></div></article>
+      <article><div class="ic">②</div><div><h4>속도 조절 지표 논쟁은 규제 설계의 문제다</h4><p>FLOPs, 손실, ECI 중 무엇을 기준으로 삼느냐에 따라 규제 범위가 크게 달라진다. RL을 포함해 10²⁶ FLOPs 미만으로도 프런티어에 도달할 수 있다면, 연산량 기준 규제는 이미 늦었다.</p></div></article>
+      <article><div class="ic">③</div><div><h4>검증 비용이 AI 확산 속도를 가른다</h4><p>수학(Lean)·코딩·창작처럼 검증이 싼 영역은 빠르게 포화되고, 교육처럼 검증이 비싼 영역은 실험조차 어렵다. 시뮬레이션이나 자동 평가로 검증 비용을 낮출 수 있는 문제에서 AI 효과가 먼저 크게 나타날 것이다.</p></div></article>
+      <article><div class="ic">④</div><div><h4>개인의 숙련이 사라질 수 있다</h4><p>모델에 맡긴 일은 해 본 "척"만 남고 머리에 남지 않는다는 최승준의 고백은 AI를 많이 쓰는 연구자와 엔지니어 모두에게 해당한다. 판단 틀과 관점은 남는다는 노정석의 반론도 있지만, 무엇을 직접 익힐지 의도적으로 고르는 일이 중요해졌다.</p></div></article>
+    </div>
+
+    <div class="limits">
+      <div><h4>한계 1 · 검증되지 않은 수치</h4><p>RSA 2048 루머, Satoshi 지갑 이동설, Bitcoin 가격, OpenAI·Anthropic ARR은 출연자 발언이나 캡션에 나온 것이며 공식 확인이 없다.</p></div>
+      <div><h4>한계 2 · 직관 위주의 암호 설명</h4><p>φ와 나머지 관계, 2,048비트의 자릿수("600~700자리", 실제 617자리) 등이 발언에서는 느슨했다. 4,096비트 권고 발언은 영상 속 정정 박스가 바로잡았다.</p></div>
+      <div><h4>한계 3 · 충분히 소화되지 않은 글</h4><p>최승준은 Pachocki·Amodei·Kaplan의 글을 "꼼꼼히 읽지 못했다"고 여러 번 밝혔다. 행렬 곱셈 하한 증명도 커뮤니티 공인 여부가 확인되지 않았다. 그래프 수치는 화면에서 읽은 대략값이다.</p></div>
+    </div>
+
+    <header class="part-head">
+      <span class="label">Takeaways</span>
+      <h2>읽고 나서 점검할 것</h2>
+    </header>
+    <ul class="checklist">
+      <li>내 서비스와 인프라의 공개키 알고리즘(RSA, ECDSA, Ed25519)이 어디에 쓰이는지 목록으로 만들어 둔다.</li>
+      <li>"키를 늘리면 된다"가 아니라 <strong>PQC 전환</strong>이 현재 권고라는 점을 팀 안에서 공유한다.</li>
+      <li>모델 역량 뉴스를 볼 때 손실(사전학습), ECI(종합 역량), FLOPs(연산량) 중 무엇을 말하는지 구분한다.</li>
+      <li>내 업무 영역의 검증 비용이 싼지 비싼지 따져 보고, 싼 영역부터 자동화할 계획을 세운다.</li>
+      <li>AI에 맡기더라도 직접 익힐 기술 한두 가지를 의도적으로 정해 둔다.</li>
+    </ul>
+
+    <details class="notes">
+      <summary>자료 출처와 장면 선정 방법</summary>
+      <div class="body">
+        <p><strong>자막.</strong> YouTube 한국어 수동 자막(화자 표기 포함, 중복 제거 후 1,441 cue)을 사용했다. 발언 요약과 인용은 이 자막에 근거한다.</p>
+        <p><strong>장면.</strong> 1080p(1920×1080, H.264, 영상 전용 스트림) 영상을 받아 5초 간격 그리드(841장)와 장면 전환 검출(임계값 0.25, 39개)로 후보를 만들었다. 슬라이드가 애니메이션으로 조금씩 쌓이는 구성이라 전환 검출에 적게 잡혀서, 그리드를 직접 훑어 슬라이드가 완성된 시점을 골랐다. 전환 중으로 의심되는 프레임은 ±10초 안에서 가장 안정된 시점으로 바꿨고, 중복 장면과 빌드 중간 장면은 정리했다. 얼굴만 나오는 대담 화면은 도입 1장과 자막 캡션이 붙은 2장만 남겼다. 최종 40장이다.</p>
+        <p><strong>표기.</strong> 암호 설명 슬라이드 하단에는 "AI 생성 설명 그래픽"이라는 표기가 있다. 발언 중 수학적으로 느슨한 부분은 슬라이드 내용을 기준으로 정리했다.</p>
+        <p><strong>검증 범위.</strong> RSA 2048 파훼 루머, Satoshi 지갑 이동설, NSA 권고, Pachocki·Amodei·Kaplan의 글, 행렬 곱셈 지수 2.25 증명, Opus 5.6·Sonnet 5.6, OpenAI·Anthropic ARR 등은 출연자 발언과 화면에 나온 그대로이며 따로 검증하지 않았다.</p>
+      </div>
+    </details>
+
+    <div class="share" id="share">
+      <h3>이 글을 공유한다면</h3>
+      <p>아래 문구는 바로 복사해서 쓸 수 있다. 박스를 클릭하면 전체가 선택된다.</p>
+      <div class="copy-label">한 줄 소개</div>
+      <p class="copy">RSA가 뚫린다면? 현대 암호는 '완전한 안전'이 아니라 '계산이 오래 걸린다'는 안전에 기대고 있다. 그리고 사전학습 손실은 아직 바닥이 보이지 않는다. AI Frontier Korea EP 126 리서치 노트.</p>
+      <div class="copy-label">스레드용 요약</div>
+      <p class="copy">1/ "프론티어 랩이 RSA 2048을 풀었다"는 루머(미확인)에 Bitcoin이 6,000만 원대로 떨어졌고, NSA는 PQC 즉시 전환을 권고했다.
+2/ RSA도 타원곡선도 '계산적 안전성'에 기댄다. Shor 알고리즘 앞에서는 키를 늘려도 소용없다.
+3/ OpenAI는 퍼플렉시티로, Anthropic은 ECI로 '속도 조절' 지표를 제안했다. 손실 곡선은 아직 바닥이 없다.
+4/ 검증이 싼 영역부터 끝난다. 행렬 곱셈 지수 ω = 9/4가 그 예다.</p>
+      <div class="copy-label">해시태그</div>
+      <p class="copy">#RSA #양자내성암호 #PQC #프론티어속도조절 #ECI #AIFrontierKorea</p>
+    </div>
+  </div>
+</section>
+
+<section class="ending">
+  <div class="wrap measure">
+    <span class="label">Closing</span>
+    <h2>자물쇠가 아니라 시간이 우리를 지켜 왔다</h2>
+    <p>RSA 2048이 정말 깨졌는지는 아직 아무도 모른다. 다만 이번 일로 분명해진 것이 있다. 우리가 '안전하다'고 불러 온 것은 수학적 확실성이 아니라 계산에 걸리는 시간이었다. 그 시간을 줄이는 힘은 양자컴퓨터만이 아니라 바닥 없이 내려가는 손실 곡선에서도 올 수 있다.</p>
+    <p>그래서 질문은 둘로 갈린다. 시스템 차원에서는 어떤 자물쇠로 언제 갈아탈지를 정해야 한다. 개인 차원에서는 모델이 대신 풀어 주는 동안 무엇을 직접 익힐지를 골라야 한다. 이번 회차는 어느 쪽에도 정답을 주지 않는다. 대신 연말에 그 질문을 미루지 말라고 말한다.</p>
+    <a class="back-top" href="#top">↑ 처음으로 돌아가기</a>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>출처: AI Frontier Korea (노정석) · EP 126 · <a rel="noopener">youtube.com/watch?v=BllieBy8unc</a></span>
+    <span>장면 이미지 40장 · 한국어 수동 자막 기반 정리 · 루머·시장 수치 미검증</span>
+  </div>
+</footer>
 
 </body>
 </html>
